@@ -45,7 +45,7 @@ nella fase di test.
 ## 5. Come segnalare
 1. Riproduci il bug su Amoy (RPC pubblico, chainId 80002).
 2. Invia: descrizione, passi di riproduzione, tx di esempio, impatto stimato.
-3. Canale: **gptok-mail@proton.me** (email ufficiale del progetto, anonima)
+3. Canale: **gptok-mail@proton.me** (email ufficiale del progetto, anonima) | Telegram: https://t.me/GPTOK_official
 4. Risposta del team entro 72 ore; triage entro 7 giorni.
 
 ## 6. Regole
