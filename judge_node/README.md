@@ -83,6 +83,10 @@ Per testare senza AI: imposta `"aiMode": "mock"` nel config. Il judge node gener
 - `registerMiner: could not decode result data`: il contratto non è ancora deployato o l'indirizzo è sbagliato
 - `scan error`: controlla che `rpc` sia raggiungibile e `escrowAddress` corretto
 
+## Community
+
+- 📣 Canale Telegram ufficiale: https://t.me/GPTOK_official
+- ✉️ Contatti: gptok-mail@proton.me
 ## Licenza
 
 MIT — vedi LICENSE nel repo principale.
