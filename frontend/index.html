@@ -296,17 +296,18 @@
 </section>
 <section class="tab" id="tab-staking">
 <div class="section">
-<h2>Staking GPTOK</h2>
+<h2 data-i18n="st_title">Staking GPTOK</h2>
 <div class="row">
-<div><label>Quantita da stake (GPTOK)</label><input id="stAmount" type="text" placeholder="100"></div>
+<div><label data-i18n="st_amount">Amount to stake (GPTOK)</label><input id="stAmount" type="text" placeholder="100"></div>
 </div>
 <div class="row">
-<button class="btn" id="stStakeBtn">Stake</button>
-<button class="btn" id="stClaimBtn">Claim ricompense</button>
-<button class="btn danger" id="stWithdrawBtn">Withdraw tutto</button>
-<button class="btn" id="stRefreshBtn">Aggiorna stato</button>
+<button class="btn" id="stStakeBtn" data-i18n="st_stake">Stake</button>
+<button class="btn" id="stClaimBtn" data-i18n="st_claim">Claim rewards</button>
+<button class="btn danger" id="stWithdrawBtn" data-i18n="st_withdraw">Withdraw all</button>
+<button class="btn" id="stRefreshBtn" data-i18n="st_refresh">Refresh status</button>
 </div>
-<div class="hint" id="stInfo">Connetti il wallet per vedere lo stato della pool.</div>
+<div class="hint" id="stInfo" data-i18n="st_hint">Connect wallet to see pool status.</div>
+<div class="hint" id="stInfo2" data-i18n="st_info2">Rewards accrue per second at the contract reward rate. The estimated APR is computed on-chain: more GPTOK staked = more rewards. Claim anytime, withdraw your stake whenever you want.</div>
 </div>
 </section>
 
@@ -330,6 +331,14 @@ zh:{connect:"连接 MetaMask",notConnected:"未连接",connected:"已连接",tab
 };
 Object.assign(I18N.en, {mediation_title:"Free Mediation & Auto Judge", open_mediation_free_btn:"Open FREE Mediation", register_judge_btn:"Register as Judge", auto_judge_btn:"Auto-Judge (Ollama)", auto_judge_hint:"Local AI (Ollama) reads the dispute and submits the verdict on-chain automatically. Requires your wallet to be an assigned judge.", registering_judge:"Registering as judge...", judge_registered:"Judge registered!", judge_activated:"Judge activated!", opening_mediation_free:"Opening FREE mediation...", mediation_free_opened:"FREE mediation opened!", dispute_id_set:"Dispute ID set: {id}", judges_assigned:"5 judges assigned!", assignment_failed:"Assignment failed: {m}", invalid_dispute_id:"Invalid dispute ID", auto_judging:"Auto-judging with Ollama...", ollama_verdict_raw:"Ollama verdict: {v}", verdict_submitted_auto:"Verdict submitted automatically!", video_proof_label:"Video proof (optional)", dispute_id:"Dispute ID", upload_proof_title:"Upload video proof (dispute)", upload_proof_btn:"Upload proof", video_file_label:"Video file", request_proof_title:"Request proof from the other party", req_desc:"Description", req_addr:"Address of the party", request_proof_btn:"Request proof", judge_title:"Judge (verdict)", confidence:"Confidence (0-100)", reasoning:"Reasoning (max 3 lines)", for_buyer:"Refund to buyer", submit_verdict_btn:"Submit verdict", contest_verdict_btn:"Contest verdict (appeal)", dispute_status_title:"Dispute status", view_dispute_btn:"View dispute", select_video:"Select a video file first", uploading_proof:"Uploading proof...", proof_uploaded:"Proof uploaded (hash {h})", proof_requested:"Proof requested", requesting_proof:"Requesting proof...", verdict_submitted:"Verdict submitted", verdict_contested:"Verdict contested (appeal)", submitting_verdict:"Submitting verdict...", contesting_verdict:"Contesting verdict...", proofs_count:"{n} proofs", verdicts_count:"{n} verdicts", requests_count:"{n} requests"});
 Object.assign(I18N.it, {mediation_title:"Mediazione gratuita &amp; Giudice automatico", open_mediation_free_btn:"Apri mediazione FREE", register_judge_btn:"Registrati come giudice", auto_judge_btn:"Auto-giudica (Ollama)", auto_judge_hint:"L'AI locale (Ollama) legge la disputa e invia il verdetto on-chain automaticamente. Richiede che il tuo wallet sia giudice assegnato.", registering_judge:"Registrazione come giudice...", judge_registered:"Giudice registrato!", judge_activated:"Giudice attivato!", opening_mediation_free:"Apertura mediazione FREE...", mediation_free_opened:"Mediazione FREE aperta!", dispute_id_set:"Dispute ID impostato: {id}", judges_assigned:"5 giudici assegnati!", assignment_failed:"Assegnazione fallita: {m}", invalid_dispute_id:"Dispute ID non valido", auto_judging:"Auto-giudizio con Ollama...", ollama_verdict_raw:"Verdetto Ollama: {v}", verdict_submitted_auto:"Verdetto inviato automaticamente!", video_proof_label:"Prova video (facoltativa)", dispute_id:"ID disputa", upload_proof_title:"Carica prova video (disputa)", upload_proof_btn:"Carica prova", video_file_label:"File video", request_proof_title:"Richiedi prova all'altra parte", req_desc:"Descrizione", req_addr:"Indirizzo della parte", request_proof_btn:"Richiedi prova", judge_title:"Giudice (verdetto)", confidence:"Confidenza (0-100)", reasoning:"Motivazione (max 3 righe)", for_buyer:"Rimborso all'acquirente", submit_verdict_btn:"Invia verdetto", contest_verdict_btn:"Contesta verdetto (appello)", dispute_status_title:"Stato disputa", view_dispute_btn:"Vedi disputa", select_video:"Seleziona prima un file video", uploading_proof:"Carico prova...", proof_uploaded:"Prova caricata (hash {h})", proof_requested:"Prova richiesta", requesting_proof:"Richiedo prova...", verdict_submitted:"Verdetto inviato", verdict_contested:"Verdetto contestato (appello)", submitting_verdict:"Invio verdetto...", contesting_verdict:"Contesto verdetto...", proofs_count:"{n} prove", verdicts_count:"{n} verdetti", requests_count:"{n} richieste"});
+Object.assign(I18N.en,{st_title:"Staking GPTOK",st_amount:"Amount to stake (GPTOK)",st_stake:"Stake",st_claim:"Claim rewards",st_withdraw:"Withdraw all",st_refresh:"Refresh status",st_hint:"Connect wallet to see pool status.",st_info2:"Rewards accrue per second at the contract reward rate. The estimated APR is computed on-chain: more GPTOK staked = more rewards. Claim anytime, withdraw your stake whenever you want.",st_need_wallet:"Connect MetaMask first",st_need_amount:"Enter an amount > 0",st_no_stake:"Nothing staked",st_done_stake:"Stake done",st_done_claim:"Rewards claimed",st_done_withdraw:"Stake withdrawn",st_pool_missing:"StakingPool not configured (empty address in ADDR)",st_error:"Error: {m}",st_status:"Staked: {a} GPTOK | Pending rewards: {r} GPTOK | Reward rate: {rate}/s | Estimated APR: {apr}%"});
+Object.assign(I18N.it,{st_title:"Staking GPTOK",st_amount:"Quantita da stake (GPTOK)",st_stake:"Stake",st_claim:"Riscuoti ricompense",st_withdraw:"Ritira tutto",st_refresh:"Aggiorna stato",st_hint:"Connetti il wallet per vedere lo stato della pool.",st_info2:"Le ricompense maturano al secondo secondo il reward rate del contratto. L'APR stimato e calcolato on-chain: piu GPTOK in stake = piu ricompense. Riscuoti quando vuoi, ritira lo stake quando vuoi.",st_need_wallet:"Connetti prima MetaMask",st_need_amount:"Inserisci una quantita > 0",st_no_stake:"Niente in stake",st_done_stake:"Stake effettuato",st_done_claim:"Ricompense riscosse",st_done_withdraw:"Stake ritirato",st_pool_missing:"StakingPool non configurato (indirizzo vuoto in ADDR)",st_error:"Errore: {m}",st_status:"In stake: {a} GPTOK | Da riscuotere: {r} GPTOK | Reward rate: {rate}/s | APR stimato: {apr}%"});
+Object.assign(I18N.es,{st_title:"Staking GPTOK",st_amount:"Cantidad a stake (GPTOK)",st_stake:"Stake",st_claim:"Reclamar recompensas",st_withdraw:"Retirar todo",st_refresh:"Actualizar estado",st_hint:"Conecta la wallet para ver el estado de la pool.",st_info2:"Las recompensas se acumulan por segundo segun el reward rate del contrato. El APR estimado se calcula on-chain: mas GPTOK en stake = mas recompensas. Reclama cuando quieras.",st_need_wallet:"Conecta MetaMask primero",st_need_amount:"Introduce una cantidad > 0",st_no_stake:"Nada en stake",st_done_stake:"Stake realizado",st_done_claim:"Recompensas reclamadas",st_done_withdraw:"Stake retirado",st_pool_missing:"StakingPool no configurado (direccion vacia en ADDR)",st_error:"Error: {m}",st_status:"En stake: {a} GPTOK | Pendiente: {r} GPTOK | Reward rate: {rate}/s | APR estimado: {apr}%"});
+Object.assign(I18N.fr,{st_title:"Staking GPTOK",st_amount:"Quantite a staker (GPTOK)",st_stake:"Staker",st_claim:"Reclamer les recompenses",st_withdraw:"Tout retirer",st_refresh:"Actualiser l'etat",st_hint:"Connectez le wallet pour voir l'etat de la pool.",st_info2:"Les recompenses s'accumulent chaque seconde au taux du contrat. L'APR estime est calcule on-chain: plus de GPTOK stakes = plus de recompenses. Reclamez quand vous voulez.",st_need_wallet:"Connectez MetaMask d'abord",st_need_amount:"Entrez une quantite > 0",st_no_stake:"Rien en stake",st_done_stake:"Stake effectue",st_done_claim:"Recompenses reclamees",st_done_withdraw:"Stake retire",st_pool_missing:"StakingPool non configure (adresse vide dans ADDR)",st_error:"Erreur: {m}",st_status:"En stake: {a} GPTOK | A reclamer: {r} GPTOK | Reward rate: {rate}/s | APR estime: {apr}%"});
+Object.assign(I18N.de,{st_title:"Staking GPTOK",st_amount:"Zu stakender Betrag (GPTOK)",st_stake:"Staken",st_claim:"Belohnungen abrufen",st_withdraw:"Alles abheben",st_refresh:"Status aktualisieren",st_hint:"Wallet verbinden, um den Pool-Status zu sehen.",st_info2:"Belohnungen wachsen pro Sekunde nach dem Contract-Rate. Der geschatzte APR wird on-chain berechnet: mehr GPTOK gestakt = mehr Belohnungen. Jederzeit abrufbar.",st_need_wallet:"Verbinde zuerst MetaMask",st_need_amount:"Gib einen Betrag > 0 ein",st_no_stake:"Nichts gestakt",st_done_stake:"Stake ausgefuhrt",st_done_claim:"Belohnungen abgerufen",st_done_withdraw:"Stake abgehoben",st_pool_missing:"StakingPool nicht konfiguriert (leere Adresse in ADDR)",st_error:"Fehler: {m}",st_status:"Gestakt: {a} GPTOK | Ausstehend: {r} GPTOK | Reward rate: {rate}/s | Geschatzter APR: {apr}%"});
+Object.assign(I18N.pt,{st_title:"Staking GPTOK",st_amount:"Quantidade para stake (GPTOK)",st_stake:"Stake",st_claim:"Resgatar recompensas",st_withdraw:"Retirar tudo",st_refresh:"Atualizar estado",st_hint:"Conecte a wallet para ver o estado da pool.",st_info2:"As recompensas acumulam por segundo conforme o reward rate do contrato. O APR estimado e calculado on-chain: mais GPTOK em stake = mais recompensas. Resgate quando quiser.",st_need_wallet:"Conecte o MetaMask primeiro",st_need_amount:"Insira uma quantidade > 0",st_no_stake:"Nada em stake",st_done_stake:"Stake realizado",st_done_claim:"Recompensas resgatadas",st_done_withdraw:"Stake retirado",st_pool_missing:"StakingPool nao configurado (endereco vazio em ADDR)",st_error:"Erro: {m}",st_status:"Em stake: {a} GPTOK | A resgatar: {r} GPTOK | Reward rate: {rate}/s | APR estimado: {apr}%"});
+Object.assign(I18N.ru,{st_title:"Стейкинг GPTOK",st_amount:"Сумма для стейка (GPTOK)",st_stake:"Стейкнуть",st_claim:"Забрать награды",st_withdraw:"Вывести всё",st_refresh:"Обновить статус",st_hint:"Подключите кошелёк, чтобы увидеть состояние пула.",st_info2:"Награды начисляются посекундно по reward rate контракта. Ожидаемый APR вычисляется on-chain: больше GPTOK в стейке = больше наград. Забирайте когда угодно.",st_need_wallet:"Сначала подключите MetaMask",st_need_amount:"Введите сумму > 0",st_no_stake:"Ничего в стейке",st_done_stake:"Стейк выполнен",st_done_claim:"Награды получены",st_done_withdraw:"Стейк выведен",st_pool_missing:"StakingPool не настроен (пустой адрес в ADDR)",st_error:"Ошибка: {m}",st_status:"В стейке: {a} GPTOK | К получению: {r} GPTOK | Reward rate: {rate}/с | Ожидаемый APR: {apr}%"});
+Object.assign(I18N.zh,{st_title:"GPTOK 质押",st_amount:"质押数量 (GPTOK)",st_stake:"质押",st_claim:"领取奖励",st_withdraw:"全部提取",st_refresh:"刷新状态",st_hint:"连接钱包以查看池状态。",st_info2:"奖励按合约奖励速率每秒累积。预计年化收益率由链上计算：质押越多奖励越多。随时可领取。",st_need_wallet:"请先连接 MetaMask",st_need_amount:"请输入数量 > 0",st_no_stake:"没有质押",st_done_stake:"质押成功",st_done_claim:"奖励已领取",st_done_withdraw:"质押已提取",st_pool_missing:"StakingPool 未配置（ADDR 中地址为空）",st_error:"错误：{m}",st_status:"已质押：{a} GPTOK | 待领取：{r} GPTOK | 奖励速率：{rate}/秒 | 预计年化：{apr}%"});
 Object.assign(I18N.en,{judge_ai_note:"The verdict is issued by the AI model with a fixed prompt hard-coded in the software, unchangeable by anyone: the local model only assists mediation. Human judges provide GPU compute and reputation, they do not vote by feeling."});Object.assign(I18N.it,{judge_ai_note:"Il verdetto e emesso dal modello AI con prompt fisso scritto nel software, immodificabile da chiunque: il modello locale serve solo per la mediazione. I giudici umani forniscono GPU e reputazione, non votano a sentimento."});Object.assign(I18N.es,{judge_ai_note:"El veredicto lo emite el modelo de IA con un prompt fijo en el software, inmodificable por todos: el modelo local solo asiste en la mediacion. Los jueces humanos aportan GPU y reputacion, no votan por sentimiento."});Object.assign(I18N.fr,{judge_ai_note:"Le verdict est emis par le modele IA avec un prompt fixe inscrit dans le logiciel, inmodifiable par tous : le modele local n'assiste que la mediation. Les juges humains fournissent GPU et reputation, ils ne votent pas au feeling."});Object.assign(I18N.de,{judge_ai_note:"Das Urteil wird vom KI-Modell mit einem fest im Programm hinterlegten Prompt gesprochen, fuer niemanden aenderbar: Das lokale Modell unterstuetzt nur die Mediation. Menschliche Richter stellen GPU und Reputation, sie stimmen nicht nach Gefuehl ab."});Object.assign(I18N.pt,{judge_ai_note:"O veredicto e emitido pelo modelo de IA com prompt fixo no software, imodificavel por todos: o modelo local apenas auxilia a mediacao. Os juizes humanos fornecem GPU e reputacao, nao votam por sentimento."});Object.assign(I18N.ru,{judge_ai_note:"Вердикт выносит ИИ-модель с фиксированным промптом, записанным в ПО и неизменяемым для всех: локальная модель лишь помогает в медиации. Судьи-люди дают GPU и репутацию, а не голосуют по настроению."});Object.assign(I18N.zh,{judge_ai_note:"裁决由AI模型以软件中固定的提示词生成，任何人都无法更改：本地模型仅协助调解。人类法官提供GPU算力与声誉，而非凭感觉投票。"})
 let LANG = localStorage.getItem('gptok_lang') || 'en';
 function t(k, vars){
@@ -1270,37 +1279,39 @@ log(t('loaded_msg'));
 // === STAKING ===
 async function refreshStaking() {
   const el = document.getElementById('stInfo');
-  if (!staking) { if (el) el.textContent = 'StakingPool non configurato (indirizzo vuoto in ADDR)'; return; }
+  if (!staking) { if (el) el.textContent = t('st_pool_missing'); return; }
   try {
     const [st, rate, funded, pending, apr] = await Promise.all([
       staking.stakeOf(userAddr), staking.rewardRate(), staking.rewardPoolFunded(),
       staking.pendingRewards(userAddr), staking.estimatedAprBps()
     ]);
-    if (el) el.textContent = 'Stake: ' + ethers.utils.formatUnits(st,18).slice(0,12) + ' GPTOK | Da riscuotere: ' + ethers.utils.formatUnits(pending,18).slice(0,10) + ' GPTOK | Reward rate: ' + ethers.utils.formatUnits(rate,18).slice(0,8) + '/s | APR stimato: ' + (Number(apr)/100).toFixed(2) + '%';
-  } catch(e) { log(t('error',{m:friendlyErr(e)}),'e'); }
+    if (el) el.textContent = t('st_status', {a: ethers.utils.formatUnits(st,18).slice(0,12), r: ethers.utils.formatUnits(pending,18).slice(0,10), rate: ethers.utils.formatUnits(rate,18).slice(0,8), apr: (Number(apr)/100).toFixed(2)});
+  } catch(e) { log(t('st_error',{m:friendlyErr(e)}),'e'); }
 }
 document.getElementById('stStakeBtn').onclick = async () => {
   try {
+    if (!staking) { log(t('st_need_wallet'),'e'); return; }
     const amt = ethers.utils.parseEther(document.getElementById('stAmount').value || '0');
-    if (amt.isZero()) { log('Inserisci una quantita > 0','e'); return; }
+    if (amt.isZero()) { log(t('st_need_amount'),'e'); return; }
     await gptok.approve(ADDR.StakingPool, amt);
     await staking.stake(amt);
-    log('Stake effettuato','s');
+    log(t('st_done_stake'),'s');
     await refreshStaking();
-  } catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+  } catch(e){ log(t('st_error',{m:friendlyErr(e)}),'e'); }
 };
 document.getElementById('stClaimBtn').onclick = async () => {
-  try { await staking.claim(); log('Ricompense riscosse','s'); await refreshStaking(); }
-  catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+  try { if (!staking) { log(t('st_need_wallet'),'e'); return; } await staking.claim(); log(t('st_done_claim'),'s'); await refreshStaking(); }
+  catch(e){ log(t('st_error',{m:friendlyErr(e)}),'e'); }
 };
 document.getElementById('stWithdrawBtn').onclick = async () => {
   try {
+    if (!staking) { log(t('st_need_wallet'),'e'); return; }
     const st = await staking.stakeOf(userAddr);
-    if (st.isZero()) { log('Niente in stake','e'); return; }
+    if (st.isZero()) { log(t('st_no_stake'),'e'); return; }
     await staking.withdraw(st);
-    log('Stake ritirato','s');
+    log(t('st_done_withdraw'),'s');
     await refreshStaking();
-  } catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+  } catch(e){ log(t('st_error',{m:friendlyErr(e)}),'e'); }
 };
 document.getElementById('stRefreshBtn').onclick = () => refreshStaking();
 
