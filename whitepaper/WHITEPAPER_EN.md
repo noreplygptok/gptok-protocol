@@ -123,6 +123,5 @@ Payable only after mainnet launch.
 
 ---
 
-5. **Phase 5 (roadmap)** — XMR support: acceptance of wXMR (wrapped Monero) as an alternative payment currency. Not yet active: escrow currently accepts USDC only (GPTOK is used for staking and rewards).
 
 *The rules described in this whitepaper are the ones enforced by the on-chain contracts. In case of discrepancy between this document and the deployed code, the code prevails.*

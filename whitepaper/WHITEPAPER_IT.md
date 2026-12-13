@@ -142,6 +142,5 @@ Perché il valore del token può cambiare nel tempo. Se una ricompensa fosse "50
 3. **Fase 3** — Lancio community: giudici volontari, referral, prime transazioni reali.
 4. **Fase 4** — Utility avanzate: staking pubblico, reward pool crescente, burn da fee.
 
-5. **Fase 5 (roadmap)** — Supporto XMR: accettazione di wXMR (Monero wrapped) come valuta di pagamento alternativa. Non ancora attivo: l'escrow accetta attualmente solo USDC (GPTOK serve per staking e reward).
 
 *Le regole descritte in questo whitepaper sono quelle applicate dai contratti on-chain. In caso di discrepanza tra questo documento e il codice deployato, fa fede il codice.*
