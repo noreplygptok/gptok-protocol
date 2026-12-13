@@ -95,7 +95,7 @@ La sicurezza di GPTOK è la nostra priorità. Se trovi una vulnerabilità nei no
 | **Media** (Problema di funzionamento) | **1.000 USD in GPTOK** |
 | **Bassa** (Piccolo errore estetico/testuale) | **100 USD in GPTOK** |
 
-Segnalazioni: **gptok-mail@proton.me** (email ufficiale del progetto).
+Segnalazioni: **gptok-mail@proton.me** (email ufficiale del progetto). | Telegram: https://t.me/GPTOK_official
 
 ## 9. ECONOMIA E SICUREZZA (GPTOK Token)
 - **Deflazione (Burn):** il 50% delle fee prelevate dal **contratto dentro il wallet escrow** viene **distrutto (bruciato)**. Meno token in circolazione = più valore.
