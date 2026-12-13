@@ -1,0 +1,25 @@
+# Segreti — MAI committare
+*.bin
+pw.txt
+*.key
+.env
+secrets*
+wallet*
+
+# Node
+node_modules/
+cache/
+artifacts/
+typechain/
+
+# Log e backup
+*.log
+*.bak*
+*_log.txt
+
+# Config con chiave privata giudice - usare config.example.json come modello
+judge_node/config.json
+
+# Stato runtime judge node
+judge_node/judge_state.json
+judge_node/status.json

@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- JARVIS-MARKER-77 -->
+<title>GPTOK — Console</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<script src="abis.js"></script>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#131826; --panel2:#1a2136; --border:#2a3352;
+    --text:#e6e9f2; --muted:#8b93ad; --accent:#6c8cff; --accent2:#9b6cff;
+    --ok:#3ddc84; --warn:#ffb454; --err:#ff5c7a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; min-height:100vh}
+  header{display:flex; align-items:center; justify-content:space-between; padding:14px 22px; background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10}
+  header h1{font-size:1.15rem; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .wallet-box{display:flex; gap:8px; align-items:center}
+  .badge{padding:4px 10px; border-radius:20px; font-size:.75rem; border:1px solid var(--border); background:var(--panel2); color:var(--muted)}
+  .badge.ok{color:var(--ok); border-color:var(--ok)}
+  .badge.err{color:var(--err); border-color:var(--err)}
+  select#langSel{background:var(--panel2); border:1px solid var(--border); color:var(--text); padding:6px 10px; border-radius:8px; font-size:.85rem; cursor:pointer}
+  nav{display:flex; gap:4px; padding:10px 22px 0; background:var(--panel); border-bottom:1px solid var(--border); flex-wrap:wrap}
+  nav button{background:none; border:none; color:var(--muted); padding:10px 18px; cursor:pointer; font-size:.9rem; border-bottom:2px solid transparent}
+  nav button.active{color:var(--text); border-bottom-color:var(--accent)}
+.blink{animation:blinkGlow 1s ease-in-out infinite;border-radius:8px}
+@keyframes blinkGlow{0%,100%{box-shadow:0 0 4px var(--accent);filter:brightness(1)}50%{box-shadow:0 0 22px var(--accent);filter:brightness(1.35)}}
+  main{padding:22px; max-width:1100px; margin:0 auto}
+  .tab{display:none} .tab.active{display:block}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:20px}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px}
+  .card h3{font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:8px}
+  .card .value{font-size:1.35rem; font-weight:600; word-break:break-all}
+  .card .sub{font-size:.75rem; color:var(--muted); margin-top:6px}
+  .section{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px}
+  .section h2{font-size:1rem; margin-bottom:12px; color:var(--accent)}
+  label{display:block; font-size:.78rem; color:var(--muted); margin:10px 0 4px}
+  input,select,textarea{width:100%; background:var(--panel2); border:1px solid var(--border); color:var(--text); padding:9px 12px; border-radius:8px; font-size:.9rem}
+  input:focus,select:focus,textarea:focus{outline:none; border-color:var(--accent)}
+  .row{display:flex; gap:10px; flex-wrap:wrap} .row>*{flex:1; min-width:160px}
+  button.btn{background:linear-gradient(90deg,var(--accent),var(--accent2)); border:none; color:#fff; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:.9rem; font-weight:600; margin-top:12px}
+  button.btn:hover{opacity:.9}
+  button.btn:disabled{opacity:.4; cursor:not-allowed}
+  button.btn.ghost{background:var(--panel2); border:1px solid var(--border); color:var(--text); font-weight:400}
+  button.btn.danger{background:linear-gradient(90deg,#ff5c7a,#ff8c5a)}
+  button.btn.small{padding:6px 12px; font-size:.78rem; margin:0}
+  table{width:100%; border-collapse:collapse; font-size:.82rem; margin-top:10px}
+  th{text-align:left; color:var(--muted); font-weight:500; padding:8px; border-bottom:1px solid var(--border)}
+  td{padding:8px; border-bottom:1px solid var(--border); word-break:break-all}
+  .status{padding:2px 8px; border-radius:10px; font-size:.72rem}
+  .st-0{background:#2a3352;color:var(--muted)} .st-1{background:#123c2a;color:var(--ok)}
+  .st-2{background:#12303c;color:#5ac8ff} .st-3{background:#3c1220;color:var(--err)} .st-4{background:#3c2a12;color:var(--warn)}
+  #log{background:#0a0d13; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:Consolas,monospace; font-size:.78rem; max-height:260px; overflow-y:auto; margin-top:10px}
+  #log div{padding:2px 0; border-bottom:1px dotted #1c2338}
+  #log .t{color:var(--muted)} #log .e{color:var(--err)} #log .s{color:var(--ok)}
+  .hint{font-size:.78rem; color:var(--muted); margin-top:8px}
+  .helpq{display:inline-block; width:16px; height:16px; line-height:16px; text-align:center; border-radius:50%; background:var(--panel2); border:1px solid var(--border); color:var(--accent); font-size:.7rem; cursor:pointer; margin-left:4px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>⬡ GPTOK Console</h1>
+  <a class="btn ghost" href="https://noreplygptok.github.io/gptok-protocol/" target="_blank" rel="noopener" style="margin-left:10px" title="Sito ufficiale del progetto GPTOK">&#127760; Sito GPTOK</a>
+  <div class="wallet-box">
+    <select id="langSel" onchange="setLang(this.value)">
+      <option value="en">🇬🇧 English</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="zh">🇨🇳 中文</option>
+    </select>
+    <span class="badge" id="netBadge">—</span>
+    <span class="badge" id="addrBadge">—</span>
+    <button class="btn" id="connectBtn" style="margin:0" data-i18n="connect">Connect MetaMask</button>
+  </div>
+</header>
+<nav>
+  <button class="active" data-tab="dashboard" data-i18n="tab_dashboard">Dashboard</button>
+  <button data-tab="gptok" data-i18n="tab_gptok">GPTOK</button>
+  <button data-tab="escrow" data-i18n="tab_escrow">Escrow</button>
+<button data-tab="proposals" data-i18n="tab_proposals">Proposals</button>
+  <button data-tab="market" data-i18n="tab_market">Market</button>
+  <button data-tab="referral" data-i18n="tab_referral">Referral</button>
+  <button data-tab="dispute" data-i18n="tab_dispute">Dispute</button>
+<button data-tab="staking" data-i18n="tab_staking">Staking</button>
+</nav>
+<main>
+
+<section class="tab active" id="tab-dashboard">
+  <div class="grid">
+    <div class="card"><h3 data-i18n="pol_gas">POL (gas)</h3><div class="value" id="polBal">—</div><div class="sub">Polygon Amoy (chainId 80002)</div></div>
+    <div class="card"><h3 data-i18n="gptok_balance">GPTOK balance</h3><div class="value" id="gptokBal">—</div><div class="sub" id="gptokSub">connect wallet</div></div>
+    <div class="card"><h3 data-i18n="usdc_balance">MockUSDC balance</h3><div class="value" id="usdcBal">—</div><div class="sub">6 decimals</div></div>
+    <div class="card"><h3 data-i18n="vesting_founder">Founder vesting</h3><div class="value" id="vestBal">—</div><div class="sub" data-i18n="vest_sub">75M over 24 months (3.125M/month)</div></div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="contracts">Contracts (Amoy)</h2>
+    <table id="contractsTable">
+      <tr><th data-i18n="contract">Contract</th><th data-i18n="address">Address</th><th></th></tr>
+    </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-gptok">
+  <div class="section">
+    <h2 data-i18n="send_gptok">Send GPTOK</h2>
+    <div class="row">
+      <div><label data-i18n="recipient">Recipient address</label><input id="gTo" placeholder="0x..."></div>
+      <div><label data-i18n="amount">Amount (GPTOK)</label><input id="gAmount" type="number" placeholder="100"></div>
+    </div>
+    <button class="btn" id="gSendBtn" data-i18n="send">Send</button>
+    <button class="btn ghost" id="gImportBtn" data-i18n="import_token">Add GPTOK to MetaMask</button>
+    <div class="hint" data-i18n="import_hint">Import adds the token to your MetaMask list so you can see it in the app.</div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="clawback_title">Founder vesting (clawback)</h2>
+    <p class="hint" data-i18n="clawback_hint">The founder (deployer address) can unlock 3.125M GPTOK per month by calling clawback(). Call monthly to unlock the full 75M over 24 months.</p>
+    <button class="btn" id="clawBtn" data-i18n="clawback_btn">Clawback (unlock monthly quota)</button>
+    <div class="hint" id="clawInfo">—</div>
+  </div>
+</section>
+<section class="tab" id="tab-escrow">
+  <div class="section">
+    <h2 data-i18n="escrow_process">Escrow process</h2>
+    <div class="hint" data-i18n="escrow_legend">Flow: PENDING (funds locked) &rarr; ACTIVE (you can ship) &rarr; COMPLETED or DISPUTED. The table below shows the real on-chain status of every transaction.</div>
+    <button class="btn ghost" id="eRefreshBtn" data-i18n="refresh">Refresh</button>
+    <button class="btn ghost" id="eTimeSkipBtn" style="display:none" title="Solo test locale: fa avanzare il tempo dell hardhat node di 400 giorni">&#8919; Test: salta 400 giorni</button>
+    <table id="txTable">
+      <thead><tr><th data-i18n="id">ID</th><th data-i18n="seller_col">Seller</th><th data-i18n="amount_col">USDC</th><th data-i18n="deadline_col">Deadline</th><th data-i18n="status_col">Status</th><th data-i18n="actions_col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-proposals">
+  <div class="section">
+    <h2 data-i18n="proposals_title">Proposals for you</h2>
+    <div class="hint" data-i18n="proposals_hint">Proposals created by sellers addressed to your wallet. Accepting creates a real on-chain escrow transaction: USDC is locked until completion or dispute.</div>
+    <button class="btn ghost" id="pRefreshBtn" data-i18n="refresh">Refresh</button>
+    <table id="proposalTable">
+      <thead><tr><th data-i18n="id">ID</th><th data-i18n="seller_col">Seller</th><th data-i18n="amount_col">USDC</th><th data-i18n="duration_days">Duration</th><th data-i18n="warranty_type">Warranty</th><th data-i18n="description">Description</th><th data-i18n="actions_col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-market">
+  <div class="section">
+    <h2 data-i18n="new_listing">Create listing (sell)</h2>
+    <div class="hint" data-i18n="steps_box"></div>
+    <div class="hint" data-i18n="faq_sell"></div>
+    <div class="hint" data-i18n="faq_buy"></div>
+<div class="hint" data-i18n="video_hint"></div><div class="hint" data-i18n="dh0"></div>
+    <div style="display:none">
+<div class="row">
+<div><label data-i18n="listing_title">Title</label><input id="mTitle" placeholder="e.g. Electric bike"></div>
+      <div><label data-i18n="price_usdc">Price (USDC)</label><input id="mPrice" type="number" placeholder="100"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="warranty_type">Warranty type</label>
+        <select id="mWarranty" onchange="updateDurationHint()">
+          <option value="0" data-i18n="w0">Delivery</option>
+          <option value="1" data-i18n="w1">Working condition</option>
+          <option value="3" data-i18n="w3">Service / work</option>
+        </select>
+      </div><div><label data-i18n="delivery_type">Delivery type</label><select id="mDelivery" onchange="updateDeliveryHint()"><option value="0" data-i18n="dt0">Physical</option><option value="1" data-i18n="dt1">Digital code</option><option value="2" data-i18n="dt2">Hand to hand</option></select></div><div><label data-i18n="delivery_channel">Canale consegna</label><input id="mChannel" placeholder="email / whatsapp / telegram / hand" maxlength="64"></div>
+      <div><label data-i18n="duration_days">Duration (days) <span class="helpq" onclick="toggleHelp('durHelp')">?</span></label><input id="mDuration" type="number" value="30" min="3" oninput="updateDurationHint()"><div class="hint" id="durHelp" style="display:none"></div></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="seller_addr">Seller address (optional)</label><input id="mSeller" placeholder="0x... (default: your wallet)" onblur="normalizeAddr(this)"></div>
+      <div><label data-i18n="description">Description</label><textarea id="mDesc" rows="1" placeholder="e.g. Good condition, 2 years old"></textarea></div>
+    </div>
+    <button class="btn" id="mCreateListingBtn" data-i18n="create_listing">Crea proposta</button>
+    </div>
+<div class="hint" data-i18n="market_hint" style="display:none">Listings are stored locally in this browser. "Buy" creates a real on-chain escrow transaction (buyer = you, funds locked until completion or dispute).</div>
+    <div class="row" style="margin-top:10px">
+      <div class="row" style="margin-top:10px">
+      <div><label data-i18n="prop_buyer">Buyer wallet address</label><input id="pBuyer" placeholder="0x..."></div>
+      <div><label data-i18n="price_usdc">Price (USDC)</label><input id="pAmount" type="number" placeholder="100"></div>
+      <div><label data-i18n="duration_days">Duration (days)</label><input id="pDuration" type="number" value="30" min="3"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="warranty_type">Garanzia</label><select id="pWarranty"><option value="0" data-i18n="w0">Conferma di ricezione</option><option value="1" data-i18n="w1">Conferma di buon funzionamento</option></select></div><div><label data-i18n="delivery_type">Delivery type</label><select id="pDelivery" onchange="updateDeliveryHint()"><option value="0" data-i18n="dt0">Physical</option><option value="1" data-i18n="dt1">Digital code</option><option value="2" data-i18n="dt2">Hand to hand</option></select></div><div><label data-i18n="delivery_channel">Canale consegna</label><input id="pChannel" placeholder="email / whatsapp / telegram / hand" maxlength="64"></div>
+      <div><label data-i18n="description">Description</label><input id="pDesc" placeholder="e.g. Electric bike"></div>
+      <div style="align-self:flex-end"><button class="btn" id="pCreateBtn" data-i18n="create_proposal">Create proposal</button></div>
+    </div>
+    <div class="hint" data-i18n="proposal_hint">As a seller: create a proposal addressed to the buyer's wallet. The buyer only has to accept and pay once; funds are then locked in escrow.</div>
+    <button class="btn ghost" id="eApproveBtn" style="display:none" data-i18n="approve_usdc">Approve USDC to Escrow</button>
+    <div class="hint" data-i18n="approve_hint" style="display:none"></div>
+      <button class="btn ghost" id="eMintBtn" style="display:none"></button>
+    </div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="my_listings">My listings</h2>
+    <table id="marketTable">
+      <thead><tr><th data-i18n="listing_title">Title</th><th data-i18n="description">Description</th><th data-i18n="price_usdc">Price</th><th data-i18n="warranty_type">Warranty</th><th data-i18n="actions_col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-referral">
+  <div class="section">
+    <h2 data-i18n="ref_title">Referral Program</h2>
+    <div class="hint" id="refLegend" data-i18n="ref_legend">-</div>
+    <div class="row">
+      <div><label data-i18n="ref_share_link">Your share link</label><input id="refShareLink" readonly></div>
+    </div>
+    <button class="btn ghost" id="refCopyBtn" data-i18n="ref_copy">Copy link</button>
+    <div class="row">
+      <div><label data-i18n="ref_referrer_addr">Referrer address</label><input id="refReferrer" placeholder="0x..."></div>
+    </div>
+    <button class="btn" id="refRegisterBtn" data-i18n="ref_register">Register referrer</button>
+    <button class="btn ghost" id="refWithdrawBtn" data-i18n="ref_withdraw">Withdraw USDC rewards</button>
+    <button class="btn ghost" id="refRefreshBtn" data-i18n="refresh">Refresh</button>
+    <div class="hint" id="refInfo">-</div>
+  </div>
+</section>
+<section class="tab" id="tab-dispute">
+  <div class="section">
+    <h2 data-i18n="open_dispute">Open dispute</h2>
+    <div class="row">
+      <div><label data-i18n="tx_id">Transaction ID</label><input id="dTxId" type="number" placeholder="0"></div>
+      <div><label data-i18n="reason">Reason</label><input id="dReason" placeholder="NOT_WORKING"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="video_proof_label">Video proof (optional)</label><input id="dVideoOpen" type="file" accept="video/*"></div>
+    </div>
+    <button class="btn danger" id="dOpenBtn" data-i18n="open_dispute_btn">Open dispute</button>
+    <div class="hint" data-i18n="proof_hint">Il video viene calcolato con keccak256 e l'hash registrato on-chain. Il file viene scaricato sul tuo PC come copia.</div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="mediation_title">Mediazione gratuita &amp; Giudice automatico</h2>
+    <div class="row">
+      <div><label data-i18n="dispute_id">Dispute ID</label><input id="dMedDisputeId" type="number" placeholder="0"></div>
+      <div><label data-i18n="tx_id">Transaction ID</label><input id="dMedTxId" type="number" placeholder="0"></div>
+    </div>
+    <button class="btn" id="dMedFreeBtn" data-i18n="open_mediation_free_btn">Apri mediazione FREE</button>
+    <button class="btn" id="dRegisterJudgeBtn" data-i18n="register_judge_btn">Registrati come giudice</button>
+    <button class="btn" id="dAutoJudgeBtn" data-i18n="auto_judge_btn">Auto-giudica (Ollama)</button>
+    <div class="row"><div><label data-i18n="judge_model_label">Modello giudice (Ollama)</label><select id="judgeModelSel" onchange="setJudgeModel(this.value)"><option value="qwen4:latest">qwen4 - ultimo modello (36 GB)</option><option value="qwen3.8:27b">qwen3.8:27b - avanzato (17 GB)</option><option value="qwen3:30b">qwen3:30b - avanzato (~20 GB VRAM)</option><option value="qwen3:8b">qwen3:8b - economico (~6 GB VRAM)</option><option value="custom">Altro (custom)</option></select><input id="judgeModelCustom" placeholder="nome modello Ollama (es. mistral:7b)" style="display:none" onchange="setJudgeModel('custom')"></div></div>
+    <div class="hint" data-i18n="auto_judge_hint">L'AI locale (Ollama) legge la disputa e invia il verdetto on-chain automaticamente. Richiede che il tuo wallet sia giudice assegnato.</div>
+    <div class="hint" data-i18n="judge_ai_note">Il verdetto e emesso dal modello AI con prompt fisso scritto nel software, immodificabile da chiunque: il modello locale serve solo per la mediazione. I giudici umani forniscono GPU e reputazione, non votano a sentimento.</div>
+  </div>
+  <div class="section">
+    <h2 data-i18n="upload_proof_title">Upload video proof (dispute)</h2>
+    <div class="row">
+      <div><label data-i18n="dispute_id">Dispute ID</label><input id="dProofDisputeId" type="number" placeholder="0"></div>
+      <div><label data-i18n="video_file_label">Video file</label><input id="dVideoFile" type="file" accept="video/*"></div>
+    </div>
+    <button class="btn" id="dUploadProofBtn" data-i18n="upload_proof_btn">Upload proof</button>
+  </div>
+  <div class="section">
+    <h2 data-i18n="request_proof_title">Request proof from the other party</h2>
+    <div class="row">
+      <div><label data-i18n="dispute_id">Dispute ID</label><input id="dReqDisputeId" type="number" placeholder="0"></div>
+      <div><label data-i18n="req_desc">Description</label><input id="dReqDesc" placeholder="Shipping video"></div>
+      <div><label data-i18n="req_addr">Address of the party</label><input id="dReqAddr" placeholder="0x..."></div>
+    </div>
+    <button class="btn" id="dReqBtn" data-i18n="request_proof_btn">Request proof</button>
+  </div>
+  <div class="section" id="manualJudgeSection" style="display:none">
+    <h2 data-i18n="judge_title">Judge (verdict)</h2>
+    <div class="row">
+      <div><label data-i18n="dispute_id">Dispute ID</label><input id="dVerdictDisputeId" type="number" placeholder="0"></div>
+      <div><label data-i18n="confidence">Confidence (0-100)</label><input id="dConfidence" type="number" placeholder="80"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="reasoning">Reasoning (max 3 lines)</label><input id="dReasoning" placeholder="..."></div>
+      <div><label><input id="dForBuyer" type="checkbox" checked> <span data-i18n="for_buyer">Refund to buyer</span></label></div>
+    </div>
+    <button class="btn" id="dVerdictBtn" data-i18n="submit_verdict_btn">Submit verdict</button>
+    <button class="btn danger" id="dContestBtn" data-i18n="contest_verdict_btn">Contest verdict (appeal)</button>
+  </div>
+  <div class="section">
+    <h2 data-i18n="dispute_status_title">Dispute status</h2>
+    <div class="row">
+      <div><label data-i18n="dispute_id">Dispute ID</label><input id="dStatusDisputeId" type="number" placeholder="0"></div>
+    </div>
+    <button class="btn ghost" id="dStatusBtn" data-i18n="view_dispute_btn">View dispute</button>
+    <button class="btn ghost" id="dRefreshBtn" data-i18n="refresh">Refresh</button>
+    <button class="btn danger" id="dContestStatusBtn" data-i18n="contest_verdict_btn">Contest verdict (appeal)</button>
+    <div id="dStatusInfo"></div>
+    <table id="disputeTable">
+      <thead><tr><th data-i18n="id">ID</th><th data-i18n="tx_id">Tx</th><th data-i18n="status_col">Status</th><th data-i18n="reason">Reason</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+<section class="tab" id="tab-staking">
+<div class="section">
+<h2>Staking GPTOK</h2>
+<div class="row">
+<div><label>Quantita da stake (GPTOK)</label><input id="stAmount" type="text" placeholder="100"></div>
+</div>
+<div class="row">
+<button class="btn" id="stStakeBtn">Stake</button>
+<button class="btn" id="stClaimBtn">Claim ricompense</button>
+<button class="btn danger" id="stWithdrawBtn">Withdraw tutto</button>
+<button class="btn" id="stRefreshBtn">Aggiorna stato</button>
+</div>
+<div class="hint" id="stInfo">Connetti il wallet per vedere lo stato della pool.</div>
+</div>
+</section>
+
+
+<div class="section">
+  <h2 data-i18n="activity_log">Activity log</h2>
+  <div id="log"></div>
+</div>
+</main>
+<script>
+// ================= I18N =================
+const I18N = {
+en:{connect:"Connect MetaMask",notConnected:"not connected",connected:"connected",tab_dashboard:"Dashboard",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Miner",tab_dispute:"Dispute",tab_market:"Market",pol_gas:"POL (gas)",gptok_balance:"GPTOK balance",usdc_balance:"MockUSDC balance",vesting_founder:"Founder vesting",vest_sub:"75M over 24 months (3.125M/month)",contracts:"Contracts (Amoy)",contract:"Contract",address:"Address",send_gptok:"Send GPTOK",recipient:"Recipient address",amount:"Amount (GPTOK)",send:"Send",import_token:"Add GPTOK to MetaMask",import_hint:"Import adds the token to your MetaMask list so you can see it in the app.",clawback_title:"Founder vesting (clawback)",clawback_hint:"The founder (deployer address) can unlock 3.125M GPTOK per month by calling clawback(). Call monthly to unlock the full 75M over 24 months.",clawback_btn:"Clawback (unlock monthly quota)",unlocked_info:"Unlocked so far: {v} / 75,000,000 GPTOK",new_escrow:"New escrow transaction",seller:"Seller address",amount_usdc:"Amount (USDC, 6 dec)",duration_days:"Duration (days, 3-365)",warranty_type:"Warranty type",delivery_type:"Delivery type",dt0:"Physical shipment (video proof of packaging)",dt1:"Digital code (license key)",dt2:"Hand to hand (warranty = working test)",dh0:"Physical: seller films packaging+shipping, buyer films unboxing. Dispute = video decides.",dh1:"Digital: seller posts the license code in the escrow notes; buyer tests it within the deadline. Dispute = code validity decides.",dh2:"Hand to hand: both parties test the product live; warranty covers working condition only.",description:"Description",create_tx:"Create transaction",approve_usdc:"Approve USDC to Escrow",mint_usdc:"Mint 100 MockUSDC (for me)",my_tx:"My transactions",refresh:"Refresh",id:"ID",seller_col:"Seller",amount_col:"USDC",deadline_col:"Deadline",status_col:"Status",actions_col:"Actions",complete:"Complete",no_tx:"No transactions",escrow_hint:"The seller must approve USDC to the Escrow contract first — use the button below.",w0:"Delivery",w1:"Working condition",w2:"Conforms to description",w3:"Service / work",st_pending:"PENDING",st_active:"ACTIVE",st_completed:"COMPLETED",st_disputed:"DISPUTED",st_resolved:"RESOLVED",new_listing:"Create listing (sell)",listing_title:"Title",price_usdc:"Price (USDC)",seller_addr:"Seller address (optional)",create_listing:"Publish listing",my_listings:"My listings",buy:"Buy",delete:"Delete",no_listings:"No listings yet",market_hint:"Listings are stored locally in this browser. \"Buy\" creates a real on-chain escrow transaction (buyer = you, funds locked until completion or dispute).",miner_title:"Miner Registry",gpu_info:"GPU info (free text)",register_miner:"Register as Miner",activate:"Activate",deactivate:"Deactivate",wallet_col:"Wallet",active_col:"Active",registered_col:"Registered",miners_info:"Total miners: {n} | You: {you}",open_dispute:"Open dispute (buyer only, ACTIVE tx)",tx_id:"Transaction ID",reason:"Reason",open_dispute_btn:"Open dispute",proof_hint:"Evidence hashes are optional in this console: a minimal test proof is sent.",disputes:"Disputes",no_disputes:"No disputes",activity_log:"Activity log",loaded_msg:"Console loaded. Click \"Connect MetaMask\".",wallet_connected:"Wallet connected: {a}",tx_sent:"Tx sent: {h}",confirmed:"Confirmed!",block_confirmed:"Confirmed in block {b}",approved:"Approval confirmed",minted:"Mint confirmed",completed_tx:"Tx {i} completed",dispute_opened:"Dispute opened!",miner_registered:"Miner registered!",miner_activated:"Miner activated",miner_deactivated:"Miner deactivated",clawback_done:"Clawback confirmed: {h}",import_requested:"GPTOK import requested in MetaMask",fill_fields:"Fill in all required fields",tab_proposals:"Proposals",proposals_title:"Proposals for you",proposals_hint:"Proposals created by sellers addressed to your wallet. Accepting creates a real on-chain escrow transaction.",prop_buyer:"Buyer wallet address",create_proposal:"Create proposal",proposal_hint:"As a seller: create a proposal addressed to the buyer wallet. The buyer only accepts and pays once.",accept_proposal:"Accept & pay",no_proposals:"No proposals for your wallet",tab_proposals:"Proposte",proposals_title:"Proposte per te",proposals_hint:"Proposte create dai venditori rivolte al tuo wallet. Accettando si crea una transazione escrow reale: gli USDC restano bloccati fino a completamento o disputa.",prop_buyer:"Wallet del compratore",create_proposal:"Crea proposta",proposal_hint:"Come venditore: crea una proposta indirizzata al wallet del compratore. Lui dovra solo accettare e pagare una volta.",accept_proposal:"Accetta e paga",no_proposals:"Nessuna proposta per il tuo wallet",warranty_min_days:"Non-delivery warranties require a minimum duration of 7 days",invalid_address:"Invalid address (need 0x + 40 hex chars)",invalid_txid:"Enter a valid transaction ID (integer)",metamask_missing:"MetaMask not found! Install the extension.",refresh_error:"Refresh error: {m}",error:"Error: {m}",buy_confirm:"Buy \"{t}\" for {p} USDC? An on-chain escrow transaction will be created.",listing_created:"Listing published: {t}",listing_deleted:"Listing deleted",buying:"Creating escrow purchase..."},
+it:{connect:"Connetti MetaMask",notConnected:"non connesso",connected:"connesso",tab_dashboard:"Dashboard",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Miner",tab_dispute:"Contestazioni",tab_market:"Vendita",pol_gas:"POL (gas)",gptok_balance:"Saldo GPTOK",usdc_balance:"Saldo MockUSDC",vesting_founder:"Vesting founder",vest_sub:"75M in 24 mesi (3,125M/mese)",contracts:"Contratti (Amoy)",contract:"Contratto",address:"Indirizzo",send_gptok:"Invia GPTOK",recipient:"Indirizzo destinatario",amount:"Quantità (GPTOK)",send:"Invia",import_token:"Aggiungi GPTOK a MetaMask",import_hint:"L'import aggiunge il token alla lista MetaMask così lo vedi nell'app.",clawback_title:"Vesting founder (clawback)",clawback_hint:"Il founder (indirizzo deployer) può sbloccare 3,125M GPTOK al mese chiamando clawback(). Chiama ogni mese per accumulare i 75M in 24 mesi.",clawback_btn:"Clawback (sblocca quota mensile)",unlocked_info:"Sbloccato finora: {v} / 75.000.000 GPTOK",new_escrow:"Nuova transazione escrow",seller:"Indirizzo venditore",amount_usdc:"Importo (USDC, 6 dec)",duration_days:"Durata (giorni, 3-365)",warranty_type:"Tipo garanzia",delivery_type:"Tipo di consegna",dt0:"Spedizione fisica (video prova dell'imballo)",dt1:"Codice digitale (licenza software)",dt2:"Consegna a mano (garanzia = prova di funzionamento)",dh0:"Fisica: il venditore filma imballo+spedizione, l'acquirente filma l'apertura. Disputa = il video decide.",dh1:"Digitale: il venditore pubblica il codice di licenza nelle note escrow; l'acquirente lo testa entro la scadenza. Disputa = validità del codice decide.",dh2:"A mano: le parti testano il prodotto dal vivo; la garanzia copre solo il funzionamento.",description:"Descrizione",create_tx:"Crea transazione",approve_usdc:"Approva USDC all'Escrow",mint_usdc:"Mint 100 MockUSDC (per me)",my_tx:"Le mie transazioni",refresh:"Aggiorna",id:"ID",seller_col:"Venditore",amount_col:"USDC",deadline_col:"Scadenza",status_col:"Stato",actions_col:"Azioni",complete:"Completa",no_tx:"Nessuna transazione",escrow_hint:"Prima il venditore deve approvare gli USDC all'Escrow — usa il pulsante sotto.",w0:"Consegna",w1:"Funzionamento",w2:"Conforme a descrizione",w3:"Servizio / lavoro",st_pending:"IN ATTESA",st_active:"ATTIVA",st_completed:"COMPLETATA",st_disputed:"IN CONTESTAZIONE",st_resolved:"RISOLTA",new_listing:"Nuova inserzione (vendi)",listing_title:"Titolo",price_usdc:"Prezzo (USDC)",seller_addr:"Indirizzo venditore (facoltativo)",create_listing:"Pubblica inserzione",my_listings:"Le mie inserzioni",buy:"Compra",delete:"Elimina",no_listings:"Nessuna inserzione",market_hint:"Le inserzioni sono salvate localmente in questo browser. \"Compra\" crea una vera transazione escrow on-chain (acquirente = tu, fondi bloccati fino a completamento o contestazione).",miner_title:"Registro Miner",gpu_info:"Info GPU (testo libero)",register_miner:"Registrati come Miner",activate:"Attiva",deactivate:"Disattiva",wallet_col:"Wallet",active_col:"Attivo",registered_col:"Registrato",miners_info:"Miner totali: {n} | Tu: {you}",open_dispute:"Apri contestazione (solo buyer, tx ATTIVA)",tx_id:"ID transazione",reason:"Motivo",open_dispute_btn:"Apri contestazione",proof_hint:"Le prove (hash) sono facoltative in questa console: viene inviata una prova minima di test.",disputes:"Contestazioni",no_disputes:"Nessuna contestazione",activity_log:"Log attività",loaded_msg:"Console caricata. Clicca \"Connetti MetaMask\".",wallet_connected:"Wallet connesso: {a}",tx_sent:"Tx inviata: {h}",confirmed:"Confermata!",block_confirmed:"Confermata nel blocco {b}",approved:"Approvazione confermata",minted:"Mint confermato",completed_tx:"Tx {i} completata",dispute_opened:"Contestazione aperta!",miner_registered:"Miner registrato!",miner_activated:"Miner attivato",miner_deactivated:"Miner disattivato",clawback_done:"Clawback confermato: {h}",import_requested:"Richiesta import GPTOK inviata a MetaMask",fill_fields:"Compila tutti i campi obbligatori",warranty_min_days:"Le garanzie diverse da Consegna richiedono una durata minima di 7 giorni",invalid_address:"Indirizzo non valido (serve 0x + 40 caratteri hex)",invalid_txid:"Inserisci un ID transazione valido (numero intero)",metamask_missing:"MetaMask non trovato! Installa l'estensione.",refresh_error:"Errore refresh: {m}",error:"Errore: {m}",buy_confirm:"Comprare \"{t}\" a {p} USDC? Verrà creata una transazione escrow on-chain.",listing_created:"Inserzione pubblicata: {t}",listing_deleted:"Inserzione eliminata",buying:"Creo acquisto escrow..."},
+es:{connect:"Conectar MetaMask",notConnected:"no conectado",connected:"conectado",tab_dashboard:"Panel",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Minero",tab_dispute:"Disputas",tab_market:"Venta",pol_gas:"POL (gas)",gptok_balance:"Saldo GPTOK",usdc_balance:"Saldo MockUSDC",vesting_founder:"Vesting fundador",vest_sub:"75M en 24 meses (3,125M/mes)",contracts:"Contratos (Amoy)",contract:"Contrato",address:"Dirección",send_gptok:"Enviar GPTOK",recipient:"Dirección destinatario",amount:"Cantidad (GPTOK)",send:"Enviar",import_token:"Añadir GPTOK a MetaMask",import_hint:"Importar añade el token a tu lista de MetaMask para verlo en la app.",clawback_title:"Vesting fundador (clawback)",clawback_hint:"El fundador (dirección deployer) puede desbloquear 3,125M GPTOK al mes llamando a clawback(). Llama mensualmente para desbloquear los 75M en 24 meses.",clawback_btn:"Clawback (desbloquear cuota mensual)",unlocked_info:"Desbloqueado hasta ahora: {v} / 75.000.000 GPTOK",new_escrow:"Nueva transacción escrow",seller:"Dirección vendedor",amount_usdc:"Importe (USDC, 6 dec)",duration_days:"Duración (días, 3-365)",warranty_type:"Tipo de garantía",delivery_type:"Tipo de entrega",dt0:"Envío físico (vídeo del embalaje)",dt1:"Código digital (licencia)",dt2:"Entrega en mano (garantía = prueba de funcionamiento)",dh0:"Físico: el vendedor graba embalaje+envío, el comprador graba la apertura. Disputa = el vídeo decide.",dh1:"Digital: el vendedor publica el código de licencia en las notas del escrow; el comprador lo prueba antes del plazo. Disputa = validez del código decide.",dh2:"En mano: las partes prueban el producto en vivo; la garantía cubre solo el funcionamiento.",description:"Descripción",create_tx:"Crear transacción",approve_usdc:"Aprobar USDC al Escrow",mint_usdc:"Mint 100 MockUSDC (para mí)",my_tx:"Mis transacciones",refresh:"Actualizar",id:"ID",seller_col:"Vendedor",amount_col:"USDC",deadline_col:"Fecha límite",status_col:"Estado",actions_col:"Acciones",complete:"Completar",no_tx:"Sin transacciones",escrow_hint:"El vendedor debe aprobar los USDC al contrato Escrow primero — usa el botón de abajo.",w0:"Entrega",w1:"Estado de funcionamiento",w2:"Conforme a la descripción",w3:"Servicio / trabajo",st_pending:"PENDIENTE",st_active:"ACTIVA",st_completed:"COMPLETADA",st_disputed:"EN DISPUTA",st_resolved:"RESUELTA",new_listing:"Nueva publicación (vender)",listing_title:"Título",price_usdc:"Precio (USDC)",seller_addr:"Dirección vendedor (opcional)",create_listing:"Publicar",my_listings:"Mis publicaciones",buy:"Comprar",delete:"Eliminar",no_listings:"Sin publicaciones",market_hint:"Las publicaciones se guardan localmente en este navegador. \"Comprar\" crea una transacción escrow real on-chain (comprador = tú, fondos bloqueados hasta completar o disputar).",miner_title:"Registro de Mineros",gpu_info:"Info GPU (texto libre)",register_miner:"Registrarse como Minero",activate:"Activar",deactivate:"Desactivar",wallet_col:"Wallet",active_col:"Activo",registered_col:"Registrado",miners_info:"Mineros totales: {n} | Tú: {you}",open_dispute:"Abrir disputa (solo comprador, tx ACTIVA)",tx_id:"ID transacción",reason:"Motivo",open_dispute_btn:"Abrir disputa",proof_hint:"Las pruebas (hash) son opcionales en esta consola: se envía una prueba mínima de test.",disputes:"Disputas",no_disputes:"Sin disputas",activity_log:"Log de actividad",loaded_msg:"Consola cargada. Haz clic en \"Conectar MetaMask\".",wallet_connected:"Wallet conectado: {a}",tx_sent:"Tx enviada: {h}",confirmed:"¡Confirmada!",block_confirmed:"Confirmada en bloque {b}",approved:"Aprobación confirmada",minted:"Mint confirmado",completed_tx:"Tx {i} completada",dispute_opened:"¡Disputa abierta!",miner_registered:"¡Minero registrado!",miner_activated:"Minero activado",miner_deactivated:"Minero desactivado",clawback_done:"Clawback confirmado: {h}",import_requested:"Solicitud de import GPTOK enviada a MetaMask",fill_fields:"Rellena todos los campos obligatorios",invalid_address:"Dirección no válida (necesita 0x + 40 caracteres hex)",invalid_txid:"Introduce un ID de transacción válido (entero)",metamask_missing:"¡MetaMask no encontrado! Instala la extensión.",refresh_error:"Error de actualización: {m}",error:"Error: {m}",buy_confirm:"¿Comprar \"{t}\" por {p} USDC? Se creará una transacción escrow on-chain.",listing_created:"Publicación creada: {t}",listing_deleted:"Publicación eliminada",buying:"Creando compra escrow..."},
+fr:{connect:"Connecter MetaMask",notConnected:"non connecté",connected:"connecté",tab_dashboard:"Tableau de bord",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Mineur",tab_dispute:"Litiges",tab_market:"Vente",pol_gas:"POL (gas)",gptok_balance:"Solde GPTOK",usdc_balance:"Solde MockUSDC",vesting_founder:"Vesting fondateur",vest_sub:"75M sur 24 mois (3,125M/mois)",contracts:"Contrats (Amoy)",contract:"Contrat",address:"Adresse",send_gptok:"Envoyer GPTOK",recipient:"Adresse du destinataire",amount:"Quantité (GPTOK)",send:"Envoyer",import_token:"Ajouter GPTOK à MetaMask",import_hint:"L'import ajoute le jeton à votre liste MetaMask pour le voir dans l'app.",clawback_title:"Vesting fondateur (clawback)",clawback_hint:"Le fondateur (adresse deployer) peut débloquer 3,125M GPTOK par mois en appelant clawback(). Appelez chaque mois pour débloquer les 75M en 24 mois.",clawback_btn:"Clawback (débloquer quota mensuel)",unlocked_info:"Débloqué jusqu'à présent : {v} / 75.000.000 GPTOK",new_escrow:"Nouvelle transaction escrow",seller:"Adresse du vendeur",amount_usdc:"Montant (USDC, 6 déc)",duration_days:"Durée (jours, 3-365)",warranty_type:"Type de garantie",delivery_type:"Type de livraison",dt0:"Expédition physique (vidéo de l'emballage)",dt1:"Code numérique (licence logicielle)",dt2:"Remise en main propre (garantie = test de fonctionnement)",dh0:"Physique : le vendeur filme l'emballage+l'envoi, l'acheteur filme l'ouverture. Litige = la vidéo décide.",dh1:"Numérique : le vendeur publie le code de licence dans les notes d'escrow ; l'acheteur le teste avant l'échéance. Litige = validité du code décide.",dh2:"Main propre : les parties testent le produit en direct ; la garantie ne couvre que le fonctionnement.",description:"Description",create_tx:"Créer la transaction",approve_usdc:"Approuver USDC pour l'Escrow",mint_usdc:"Mint 100 MockUSDC (pour moi)",my_tx:"Mes transactions",refresh:"Actualiser",id:"ID",seller_col:"Vendeur",amount_col:"USDC",deadline_col:"Échéance",status_col:"Statut",actions_col:"Actions",complete:"Terminer",no_tx:"Aucune transaction",escrow_hint:"Le vendeur doit d'abord approuver les USDC pour le contrat Escrow — utilisez le bouton ci-dessous.",w0:"Livraison",w1:"État de fonctionnement",w2:"Conforme à la description",w3:"Service / travail",st_pending:"EN ATTENTE",st_active:"ACTIVE",st_completed:"TERMINÉE",st_disputed:"EN LITIGE",st_resolved:"RÉSOLUE",new_listing:"Nouvelle annonce (vendre)",listing_title:"Titre",price_usdc:"Prix (USDC)",seller_addr:"Adresse du vendeur (facultatif)",create_listing:"Publier l'annonce",my_listings:"Mes annonces",buy:"Acheter",delete:"Supprimer",no_listings:"Aucune annonce",market_hint:"Les annonces sont stockées localement dans ce navigateur. \"Acheter\" crée une vraie transaction escrow on-chain (acheteur = vous, fonds bloqués jusqu'à finalisation ou litige).",miner_title:"Registre des Mineurs",gpu_info:"Info GPU (texte libre)",register_miner:"S'inscrire comme Mineur",activate:"Activer",deactivate:"Désactiver",wallet_col:"Wallet",active_col:"Actif",registered_col:"Inscrit",miners_info:"Mineurs au total : {n} | Vous : {you}",open_dispute:"Ouvrir un litige (acheteur seulement, tx ACTIVE)",tx_id:"ID transaction",reason:"Motif",open_dispute_btn:"Ouvrir le litige",proof_hint:"Les preuves (hash) sont facultatives dans cette console : une preuve minimale de test est envoyée.",disputes:"Litiges",no_disputes:"Aucun litige",activity_log:"Journal d'activité",loaded_msg:"Console chargée. Cliquez sur \"Connecter MetaMask\".",wallet_connected:"Wallet connecté : {a}",tx_sent:"Tx envoyée : {h}",confirmed:"Confirmée !",block_confirmed:"Confirmée dans le bloc {b}",approved:"Approbation confirmée",minted:"Mint confirmé",completed_tx:"Tx {i} terminée",dispute_opened:"Litige ouvert !",miner_registered:"Mineur inscrit !",miner_activated:"Mineur activé",miner_deactivated:"Mineur désactivé",clawback_done:"Clawback confirmé : {h}",import_requested:"Demande d'import GPTOK envoyée à MetaMask",fill_fields:"Remplissez tous les champs obligatoires",invalid_address:"Adresse invalide (nécessite 0x + 40 caractères hex)",invalid_txid:"Entrez un ID de transaction valide (entier)",metamask_missing:"MetaMask introuvable ! Installez l'extension.",refresh_error:"Erreur d'actualisation : {m}",error:"Erreur : {m}",buy_confirm:"Acheter \"{t}\" pour {p} USDC ? Une transaction escrow on-chain sera créée.",listing_created:"Annonce publiée : {t}",listing_deleted:"Annonce supprimée",buying:"Création de l'achat escrow..."},
+de:{connect:"MetaMask verbinden",notConnected:"nicht verbunden",connected:"verbunden",tab_dashboard:"Dashboard",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Miner",tab_dispute:"Streitfälle",tab_market:"Verkauf",pol_gas:"POL (Gas)",gptok_balance:"GPTOK-Guthaben",usdc_balance:"MockUSDC-Guthaben",vesting_founder:"Founder-Vesting",vest_sub:"75M über 24 Monate (3,125M/Monat)",contracts:"Contrakte (Amoy)",contract:"Kontrakt",address:"Adresse",send_gptok:"GPTOK senden",recipient:"Empfängeradresse",amount:"Betrag (GPTOK)",send:"Senden",import_token:"GPTOK zu MetaMask hinzufügen",import_hint:"Der Import fügt den Token Ihrer MetaMask-Liste hinzu, damit Sie ihn in der App sehen.",clawback_title:"Founder-Vesting (Clawback)",clawback_hint:"Der Founder (Deployer-Adresse) kann durch clawback() monatlich 3,125M GPTOK freischalten. Monatlich aufrufen, um 75M in 24 Monaten freizuschalten.",clawback_btn:"Clawback (monatliches Kontingent freischalten)",unlocked_info:"Bisher freigeschaltet: {v} / 75.000.000 GPTOK",new_escrow:"Neue Escrow-Transaktion",seller:"Verkäuferadresse",amount_usdc:"Betrag (USDC, 6 Dez)",duration_days:"Dauer (Tage, 3-365)",warranty_type:"Garantietyp",delivery_type:"Lieferart",dt0:"Physischer Versand (Video der Verpackung)",dt1:"Digitaler Code (Lizenzschlüssel)",dt2:"Übergabe von Hand (Garantie = Funktionstest)",dh0:"Physisch: Verkäufer filmt Verpackung+Versand, Käufer filmt die Öffnung. Streit = Video entscheidet.",dh1:"Digital: Verkäufer veröffentlicht Lizenzcode in den Escrow-Notizen; Käufer testet ihn fristgerecht. Streit = Code-Gültigkeit entscheidet.",dh2:"Von Hand: Beide testen das Produkt live; Garantie deckt nur die Funktion ab.",description:"Beschreibung",create_tx:"Transaktion erstellen",approve_usdc:"USDC für Escrow genehmigen",mint_usdc:"100 MockUSDC minten (für mich)",my_tx:"Meine Transaktionen",refresh:"Aktualisieren",id:"ID",seller_col:"Verkäufer",amount_col:"USDC",deadline_col:"Frist",status_col:"Status",actions_col:"Aktionen",complete:"Abschließen",no_tx:"Keine Transaktionen",escrow_hint:"Der Verkäufer muss zuerst USDC für den Escrow-Kontrakt genehmigen — nutzen Sie die Schaltfläche unten.",w0:"Lieferung",w1:"Funktionszustand",w2:"Entsprach der Beschreibung",w3:"Dienstleistung / Arbeit",st_pending:"AUSSTEHEND",st_active:"AKTIV",st_completed:"ABGESCHLOSSEN",st_disputed:"IM STREIT",st_resolved:"GELÖST",new_listing:"Neues Inserat (verkaufen)",listing_title:"Titel",price_usdc:"Preis (USDC)",seller_addr:"Verkäuferadresse (optional)",create_listing:"Inserat veröffentlichen",my_listings:"Meine Inserate",buy:"Kaufen",delete:"Löschen",no_listings:"Keine Inserate",market_hint:"Inserate werden lokal in diesem Browser gespeichert. \"Kaufen\" erstellt eine echte On-Chain-Escrow-Transaktion (Käufer = Sie, Mittel bis Abschluss oder Streitfall gesperrt).",miner_title:"Miner-Register",gpu_info:"GPU-Info (freier Text)",register_miner:"Als Miner registrieren",activate:"Aktivieren",deactivate:"Deaktivieren",wallet_col:"Wallet",active_col:"Aktiv",registered_col:"Registriert",miners_info:"Miner gesamt: {n} | Sie: {you}",open_dispute:"Streitfall öffnen (nur Käufer, AKTIVE Tx)",tx_id:"Transaktions-ID",reason:"Grund",open_dispute_btn:"Streitfall öffnen",proof_hint:"Beweis-Hashes sind in dieser Konsole optional: ein minimaler Testnachweis wird gesendet.",disputes:"Streitfälle",no_disputes:"Keine Streitfälle",activity_log:"Aktivitätsprotokoll",loaded_msg:"Konsole geladen. Klicken Sie auf \"MetaMask verbinden\".",wallet_connected:"Wallet verbunden: {a}",tx_sent:"Tx gesendet: {h}",confirmed:"Bestätigt!",block_confirmed:"Bestätigt in Block {b}",approved:"Genehmigung bestätigt",minted:"Mint bestätigt",completed_tx:"Tx {i} abgeschlossen",dispute_opened:"Streitfall eröffnet!",miner_registered:"Miner registriert!",miner_activated:"Miner aktiviert",miner_deactivated:"Miner deaktiviert",clawback_done:"Clawback bestätigt: {h}",import_requested:"GPTOK-Import-Anfrage an MetaMask gesendet",fill_fields:"Füllen Sie alle Pflichtfelder aus",invalid_address:"Ungültige Adresse (0x + 40 Hex-Zeichen erforderlich)",invalid_txid:"Geben Sie eine gültige Transaktions-ID ein (Ganzzahl)",metamask_missing:"MetaMask nicht gefunden! Installieren Sie die Erweiterung.",refresh_error:"Aktualisierungsfehler: {m}",error:"Fehler: {m}",buy_confirm:"\"{t}\" für {p} USDC kaufen? Es wird eine On-Chain-Escrow-Transaktion erstellt.",listing_created:"Inserat veröffentlicht: {t}",listing_deleted:"Inserat gelöscht",buying:"Escrow-Kauf wird erstellt..."},
+pt:{connect:"Conectar MetaMask",notConnected:"não conectado",connected:"conectado",tab_dashboard:"Painel",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Escrow",tab_miner:"Minerador",tab_dispute:"Disputas",tab_market:"Venda",pol_gas:"POL (gas)",gptok_balance:"Saldo GPTOK",usdc_balance:"Saldo MockUSDC",vesting_founder:"Vesting do fundador",vest_sub:"75M em 24 meses (3,125M/mês)",contracts:"Contratos (Amoy)",contract:"Contrato",address:"Endereço",send_gptok:"Enviar GPTOK",recipient:"Endereço do destinatário",amount:"Quantidade (GPTOK)",send:"Enviar",import_token:"Adicionar GPTOK ao MetaMask",import_hint:"A importação adiciona o token à sua lista MetaMask para vê-lo no app.",clawback_title:"Vesting do fundador (clawback)",clawback_hint:"O fundador (endereço deployer) pode desbloquear 3,125M GPTOK por mês chamando clawback(). Chame mensalmente para desbloquear os 75M em 24 meses.",clawback_btn:"Clawback (desbloquear cota mensal)",unlocked_info:"Desbloqueado até agora: {v} / 75.000.000 GPTOK",new_escrow:"Nova transação escrow",seller:"Endereço do vendedor",amount_usdc:"Valor (USDC, 6 dec)",duration_days:"Duração (dias, 3-365)",warranty_type:"Tipo de garantia",delivery_type:"Tipo de entrega",dt0:"Envio físico (vídeo do embalamento)",dt1:"Código digital (licença de software)",dt2:"Entrega em mão (garantia = teste de funcionamento)",dh0:"Físico: o vendedor filma embalagem+envio, o comprador filma a abertura. Disputa = o vídeo decide.",dh1:"Digital: o vendedor publica o código de licença nas notas do escrow; o comprador testa antes do prazo. Disputa = validade do código decide.",dh2:"Em mão: as partes testam o produto ao vivo; a garantia cobre apenas o funcionamento.",description:"Descrição",create_tx:"Criar transação",approve_usdc:"Aprovar USDC para o Escrow",mint_usdc:"Mint 100 MockUSDC (para mim)",my_tx:"Minhas transações",refresh:"Atualizar",id:"ID",seller_col:"Vendedor",amount_col:"USDC",deadline_col:"Prazo",status_col:"Estado",actions_col:"Ações",complete:"Concluir",no_tx:"Sem transações",escrow_hint:"O vendedor deve aprovar os USDC para o contrato Escrow primeiro — use o botão abaixo.",w0:"Entrega",w1:"Estado de funcionamento",w2:"Conforme à descrição",w3:"Serviço / trabalho",st_pending:"PENDENTE",st_active:"ATIVA",st_completed:"CONCLUÍDA",st_disputed:"EM DISPUTA",st_resolved:"RESOLVIDA",new_listing:"Novo anúncio (vender)",listing_title:"Título",price_usdc:"Preço (USDC)",seller_addr:"Endereço do vendedor (opcional)",create_listing:"Publicar anúncio",my_listings:"Meus anúncios",buy:"Comprar",delete:"Eliminar",no_listings:"Sem anúncios",market_hint:"Os anúncios são guardados localmente neste navegador. \"Comprar\" cria uma transação escrow real on-chain (comprador = você, fundos bloqueados até conclusão ou disputa).",miner_title:"Registro de Mineradores",gpu_info:"Info GPU (texto livre)",register_miner:"Registrar como Minerador",activate:"Ativar",deactivate:"Desativar",wallet_col:"Wallet",active_col:"Ativo",registered_col:"Registrado",miners_info:"Mineradores totais: {n} | Você: {you}",open_dispute:"Abrir disputa (só comprador, tx ATIVA)",tx_id:"ID da transação",reason:"Motivo",open_dispute_btn:"Abrir disputa",proof_hint:"As provas (hash) são opcionais nesta consola: uma prova mínima de teste é enviada.",disputes:"Disputas",no_disputes:"Sem disputas",activity_log:"Log de atividade",loaded_msg:"Consola carregada. Clique em \"Conectar MetaMask\".",wallet_connected:"Wallet conectado: {a}",tx_sent:"Tx enviada: {h}",confirmed:"Confirmada!",block_confirmed:"Confirmada no bloco {b}",approved:"Aprovação confirmada",minted:"Mint confirmado",completed_tx:"Tx {i} concluída",dispute_opened:"Disputa aberta!",miner_registered:"Minerador registrado!",miner_activated:"Minerador ativado",miner_deactivated:"Minerador desativado",clawback_done:"Clawback confirmado: {h}",import_requested:"Pedido de importação GPTOK enviado ao MetaMask",fill_fields:"Preencha todos os campos obrigatórios",invalid_address:"Endereço inválido (precisa 0x + 40 caracteres hex)",invalid_txid:"Insira um ID de transação válido (inteiro)",metamask_missing:"MetaMask não encontrado! Instale a extensão.",refresh_error:"Erro de atualização: {m}",error:"Erro: {m}",buy_confirm:"Comprar \"{t}\" por {p} USDC? Será criada uma transação escrow on-chain.",listing_created:"Anúncio publicado: {t}",listing_deleted:"Anúncio eliminado",buying:"Criando compra escrow..."},
+ru:{connect:"Подключить MetaMask",notConnected:"не подключено",connected:"подключено",tab_dashboard:"Панель",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"Эскроу",tab_miner:"Майнер",tab_dispute:"Споры",tab_market:"Продажа",pol_gas:"POL (газ)",gptok_balance:"Баланс GPTOK",usdc_balance:"Баланс MockUSDC",vesting_founder:"Вестинг фаундера",vest_sub:"75M за 24 месяца (3,125M/мес)",contracts:"Контракты (Amoy)",contract:"Контракт",address:"Адрес",send_gptok:"Отправить GPTOK",recipient:"Адрес получателя",amount:"Количество (GPTOK)",send:"Отправить",import_token:"Добавить GPTOK в MetaMask",import_hint:"Импорт добавит токен в список MetaMask, чтобы вы видели его в приложении.",clawback_title:"Вестинг фаундера (clawback)",clawback_hint:"Фаундер (адрес деплоера) может разблокировать 3,125M GPTOK в месяц, вызывая clawback(). Вызывайте ежемесячно, чтобы разблокировать 75M за 24 месяца.",clawback_btn:"Clawback (разблокировать месячную квоту)",unlocked_info:"Разблокировано: {v} / 75.000.000 GPTOK",new_escrow:"Новая эскроу-транзакция",seller:"Адрес продавца",amount_usdc:"Сумма (USDC, 6 знаков)",duration_days:"Срок (дни, 3-365)",warranty_type:"Тип гарантии",delivery_type:"Способ доставки",dt0:"Физическая доставка (видео упаковки)",dt1:"Цифровой код (лицензия)",dt2:"Личная передача (гарантия = тест работы)",dh0:"Физически: продавец снимает упаковку+отправку, покупатель снимает вскрытие. Спор = видео решает.",dh1:"Цифровой код: продавец публикует лицензионный код в примечаниях эскроу; покупатель тестирует в срок. Спор = валидность кода решает.",dh2:"Лично: стороны тестируют продукт вживую; гарантия покрывает только работу.",description:"Описание",create_tx:"Создать транзакцию",approve_usdc:"Одобрить USDC для эскроу",mint_usdc:"Минт 100 MockUSDC (для меня)",my_tx:"Мои транзакции",refresh:"Обновить",id:"ID",seller_col:"Продавец",amount_col:"USDC",deadline_col:"Срок",status_col:"Статус",actions_col:"Действия",complete:"Завершить",no_tx:"Нет транзакций",escrow_hint:"Продавец должен сначала одобрить USDC для контракта эскроу — используйте кнопку ниже.",w0:"Доставка",w1:"Рабочее состояние",w2:"Соответствует описанию",w3:"Услуга / работа",st_pending:"ОЖИДАНИЕ",st_active:"АКТИВНА",st_completed:"ЗАВЕРШЕНА",st_disputed:"СПОР",st_resolved:"РЕШЕНА",new_listing:"Новое объявление (продать)",listing_title:"Название",price_usdc:"Цена (USDC)",seller_addr:"Адрес продавца (необязательно)",create_listing:"Опубликовать",my_listings:"Мои объявления",buy:"Купить",delete:"Удалить",no_listings:"Нет объявлений",market_hint:"Объявления хранятся локально в этом браузере. \"Купить\" создаёт реальную on-chain эскроу-транзакцию (покупатель = вы, средства заблокированы до завершения или спора).",miner_title:"Реестр майнеров",gpu_info:"Инфо о GPU (свободный текст)",register_miner:"Зарегистрироваться как майнер",activate:"Активировать",deactivate:"Деактивировать",wallet_col:"Кошелёк",active_col:"Активен",registered_col:"Зарегистрирован",miners_info:"Майнеров всего: {n} | Вы: {you}",open_dispute:"Открыть спор (только покупатель, АКТИВНАЯ tx)",tx_id:"ID транзакции",reason:"Причина",open_dispute_btn:"Открыть спор",proof_hint:"Доказательства (хэши) необязательны в этой консоли: отправляется минимальное тестовое доказательство.",disputes:"Споры",no_disputes:"Нет споров",activity_log:"Журнал активности",loaded_msg:"Консоль загружена. Нажмите \"Подключить MetaMask\".",wallet_connected:"Кошелёк подключён: {a}",tx_sent:"Tx отправлена: {h}",confirmed:"Подтверждено!",block_confirmed:"Подтверждено в блоке {b}",approved:"Одобрение подтверждено",minted:"Минт подтверждён",completed_tx:"Tx {i} завершена",dispute_opened:"Спор открыт!",miner_registered:"Майнер зарегистрирован!",miner_activated:"Майнер активирован",miner_deactivated:"Майнер деактивирован",clawback_done:"Clawback подтверждён: {h}",import_requested:"Запрос импорта GPTOK отправлен в MetaMask",fill_fields:"Заполните все обязательные поля",invalid_address:"Неверный адрес (нужно 0x + 40 hex-символов)",invalid_txid:"Введите корректный ID транзакции (целое число)",metamask_missing:"MetaMask не найден! Установите расширение.",refresh_error:"Ошибка обновления: {m}",error:"Ошибка: {m}",buy_confirm:"Купить \"{t}\" за {p} USDC? Будет создана on-chain эскроу-транзакция.",listing_created:"Объявление опубликовано: {t}",listing_deleted:"Объявление удалено",buying:"Создание эскроу-покупки..."},
+zh:{connect:"连接 MetaMask",notConnected:"未连接",connected:"已连接",tab_dashboard:"仪表板",tab_staking:"Staking",tab_gptok:"GPTOK",tab_escrow:"托管",tab_miner:"矿工",tab_dispute:"争议",tab_market:"出售",pol_gas:"POL (Gas)",gptok_balance:"GPTOK 余额",usdc_balance:"MockUSDC 余额",vesting_founder:"创始人归属",vest_sub:"24个月共7500万（每月312.5万）",contracts:"合约 (Amoy)",contract:"合约",address:"地址",send_gptok:"发送 GPTOK",recipient:"接收地址",amount:"数量 (GPTOK)",send:"发送",import_token:"将 GPTOK 添加到 MetaMask",import_hint:"导入后将代币添加到您的 MetaMask 列表，即可在应用中查看。",clawback_title:"创始人归属 (clawback)",clawback_hint:"创始人（部署者地址）可通过调用 clawback() 每月解锁312.5万 GPTOK。每月调用一次，24个月内解锁全部7500万。",clawback_btn:"Clawback（解锁每月配额）",unlocked_info:"已解锁：{v} / 75,000,000 GPTOK",new_escrow:"新托管交易",seller:"卖家地址",amount_usdc:"金额 (USDC, 6位小数)",duration_days:"期限（天，3-365）",warranty_type:"保证类型",delivery_type:"交付方式",dt0:"实物寄送（包装视频）",dt1:"数字代码（软件许可证）",dt2:"当面交付（保修=功能测试）",dh0:"实物：卖家录制包装+发货，买家录制开箱。争议=视频裁决。",dh1:"数字代码：卖家在托管备注中发布许可证代码；买家在期限内测试。争议=代码有效性裁决。",dh2:"当面：双方现场测试产品；保修仅涵盖功能。",description:"描述",create_tx:"创建交易",approve_usdc:"授权 USDC 给托管合约",mint_usdc:"铸造100 MockUSDC（给我）",my_tx:"我的交易",refresh:"刷新",id:"ID",seller_col:"卖家",amount_col:"USDC",deadline_col:"截止日期",status_col:"状态",actions_col:"操作",complete:"完成",no_tx:"暂无交易",escrow_hint:"卖家必须先授权 USDC 给托管合约——使用下方按钮。",w0:"交付",w1:"工作状态",w2:"符合描述",w3:"服务 / 工作",st_pending:"待处理",st_active:"进行中",st_completed:"已完成",st_disputed:"争议中",st_resolved:"已解决",new_listing:"新商品（出售）",listing_title:"标题",price_usdc:"价格 (USDC)",seller_addr:"卖家地址（可选）",create_listing:"发布商品",my_listings:"我的商品",buy:"购买",delete:"删除",no_listings:"暂无商品",market_hint:"商品保存在此浏览器的本地存储中。\"购买\"将创建真实的链上托管交易（买家=您，资金锁定直至完成或争议）。",miner_title:"矿工注册表",gpu_info:"GPU 信息（自由文本）",register_miner:"注册为矿工",activate:"激活",deactivate:"停用",wallet_col:"钱包",active_col:"活跃",registered_col:"注册时间",miners_info:"矿工总数：{n} | 您：{you}",open_dispute:"打开争议（仅买家，进行中的交易）",tx_id:"交易ID",reason:"原因",open_dispute_btn:"打开争议",proof_hint:"证据哈希在此控制台中为可选：将发送最小测试证据。",disputes:"争议",no_disputes:"暂无争议",activity_log:"活动日志",loaded_msg:"控制台已加载。点击\"连接 MetaMask\"。",wallet_connected:"钱包已连接：{a}",tx_sent:"交易已发送：{h}",confirmed:"已确认！",block_confirmed:"已在区块 {b} 确认",approved:"授权已确认",minted:"铸造已确认",completed_tx:"交易 {i} 已完成",dispute_opened:"争议已打开！",miner_registered:"矿工已注册！",miner_activated:"矿工已激活",miner_deactivated:"矿工已停用",clawback_done:"Clawback 已确认：{h}",import_requested:"GPTOK 导入请求已发送到 MetaMask",fill_fields:"请填写所有必填字段",invalid_address:"地址无效（需要 0x + 40个十六进制字符）",invalid_txid:"请输入有效的交易ID（整数）",metamask_missing:"未找到 MetaMask！请安装扩展。",refresh_error:"刷新错误：{m}",error:"错误：{m}",buy_confirm:"购买\"{t}\"，价格 {p} USDC？将创建链上托管交易。",listing_created:"商品已发布：{t}",listing_deleted:"商品已删除",buying:"正在创建托管购买..."}
+};
+Object.assign(I18N.en, {mediation_title:"Free Mediation & Auto Judge", open_mediation_free_btn:"Open FREE Mediation", register_judge_btn:"Register as Judge", auto_judge_btn:"Auto-Judge (Ollama)", auto_judge_hint:"Local AI (Ollama) reads the dispute and submits the verdict on-chain automatically. Requires your wallet to be an assigned judge.", registering_judge:"Registering as judge...", judge_registered:"Judge registered!", judge_activated:"Judge activated!", opening_mediation_free:"Opening FREE mediation...", mediation_free_opened:"FREE mediation opened!", dispute_id_set:"Dispute ID set: {id}", judges_assigned:"5 judges assigned!", assignment_failed:"Assignment failed: {m}", invalid_dispute_id:"Invalid dispute ID", auto_judging:"Auto-judging with Ollama...", ollama_verdict_raw:"Ollama verdict: {v}", verdict_submitted_auto:"Verdict submitted automatically!", video_proof_label:"Video proof (optional)", dispute_id:"Dispute ID", upload_proof_title:"Upload video proof (dispute)", upload_proof_btn:"Upload proof", video_file_label:"Video file", request_proof_title:"Request proof from the other party", req_desc:"Description", req_addr:"Address of the party", request_proof_btn:"Request proof", judge_title:"Judge (verdict)", confidence:"Confidence (0-100)", reasoning:"Reasoning (max 3 lines)", for_buyer:"Refund to buyer", submit_verdict_btn:"Submit verdict", contest_verdict_btn:"Contest verdict (appeal)", dispute_status_title:"Dispute status", view_dispute_btn:"View dispute", select_video:"Select a video file first", uploading_proof:"Uploading proof...", proof_uploaded:"Proof uploaded (hash {h})", proof_requested:"Proof requested", requesting_proof:"Requesting proof...", verdict_submitted:"Verdict submitted", verdict_contested:"Verdict contested (appeal)", submitting_verdict:"Submitting verdict...", contesting_verdict:"Contesting verdict...", proofs_count:"{n} proofs", verdicts_count:"{n} verdicts", requests_count:"{n} requests"});
+Object.assign(I18N.it, {mediation_title:"Mediazione gratuita &amp; Giudice automatico", open_mediation_free_btn:"Apri mediazione FREE", register_judge_btn:"Registrati come giudice", auto_judge_btn:"Auto-giudica (Ollama)", auto_judge_hint:"L'AI locale (Ollama) legge la disputa e invia il verdetto on-chain automaticamente. Richiede che il tuo wallet sia giudice assegnato.", registering_judge:"Registrazione come giudice...", judge_registered:"Giudice registrato!", judge_activated:"Giudice attivato!", opening_mediation_free:"Apertura mediazione FREE...", mediation_free_opened:"Mediazione FREE aperta!", dispute_id_set:"Dispute ID impostato: {id}", judges_assigned:"5 giudici assegnati!", assignment_failed:"Assegnazione fallita: {m}", invalid_dispute_id:"Dispute ID non valido", auto_judging:"Auto-giudizio con Ollama...", ollama_verdict_raw:"Verdetto Ollama: {v}", verdict_submitted_auto:"Verdetto inviato automaticamente!", video_proof_label:"Prova video (facoltativa)", dispute_id:"ID disputa", upload_proof_title:"Carica prova video (disputa)", upload_proof_btn:"Carica prova", video_file_label:"File video", request_proof_title:"Richiedi prova all'altra parte", req_desc:"Descrizione", req_addr:"Indirizzo della parte", request_proof_btn:"Richiedi prova", judge_title:"Giudice (verdetto)", confidence:"Confidenza (0-100)", reasoning:"Motivazione (max 3 righe)", for_buyer:"Rimborso all'acquirente", submit_verdict_btn:"Invia verdetto", contest_verdict_btn:"Contesta verdetto (appello)", dispute_status_title:"Stato disputa", view_dispute_btn:"Vedi disputa", select_video:"Seleziona prima un file video", uploading_proof:"Carico prova...", proof_uploaded:"Prova caricata (hash {h})", proof_requested:"Prova richiesta", requesting_proof:"Richiedo prova...", verdict_submitted:"Verdetto inviato", verdict_contested:"Verdetto contestato (appello)", submitting_verdict:"Invio verdetto...", contesting_verdict:"Contesto verdetto...", proofs_count:"{n} prove", verdicts_count:"{n} verdetti", requests_count:"{n} richieste"});
+Object.assign(I18N.en,{judge_ai_note:"The verdict is issued by the AI model with a fixed prompt hard-coded in the software, unchangeable by anyone: the local model only assists mediation. Human judges provide GPU compute and reputation, they do not vote by feeling."});Object.assign(I18N.it,{judge_ai_note:"Il verdetto e emesso dal modello AI con prompt fisso scritto nel software, immodificabile da chiunque: il modello locale serve solo per la mediazione. I giudici umani forniscono GPU e reputazione, non votano a sentimento."});Object.assign(I18N.es,{judge_ai_note:"El veredicto lo emite el modelo de IA con un prompt fijo en el software, inmodificable por todos: el modelo local solo asiste en la mediacion. Los jueces humanos aportan GPU y reputacion, no votan por sentimiento."});Object.assign(I18N.fr,{judge_ai_note:"Le verdict est emis par le modele IA avec un prompt fixe inscrit dans le logiciel, inmodifiable par tous : le modele local n'assiste que la mediation. Les juges humains fournissent GPU et reputation, ils ne votent pas au feeling."});Object.assign(I18N.de,{judge_ai_note:"Das Urteil wird vom KI-Modell mit einem fest im Programm hinterlegten Prompt gesprochen, fuer niemanden aenderbar: Das lokale Modell unterstuetzt nur die Mediation. Menschliche Richter stellen GPU und Reputation, sie stimmen nicht nach Gefuehl ab."});Object.assign(I18N.pt,{judge_ai_note:"O veredicto e emitido pelo modelo de IA com prompt fixo no software, imodificavel por todos: o modelo local apenas auxilia a mediacao. Os juizes humanos fornecem GPU e reputacao, nao votam por sentimento."});Object.assign(I18N.ru,{judge_ai_note:"Вердикт выносит ИИ-модель с фиксированным промптом, записанным в ПО и неизменяемым для всех: локальная модель лишь помогает в медиации. Судьи-люди дают GPU и репутацию, а не голосуют по настроению."});Object.assign(I18N.zh,{judge_ai_note:"裁决由AI模型以软件中固定的提示词生成，任何人都无法更改：本地模型仅协助调解。人类法官提供GPU算力与声誉，而非凭感觉投票。"})
+let LANG = localStorage.getItem('gptok_lang') || 'en';
+function t(k, vars){
+  let s = (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+  if (vars) { for (const v in vars) { s = s.split('{'+v+'}').join(vars[v]); } }
+  return s;
+}
+function setLang(l){ LANG = l; localStorage.setItem('gptok_lang', l); applyLang(); }
+function applyLang(){
+  document.documentElement.lang = LANG;
+  const sel = document.getElementById('langSel'); if (sel) sel.value = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  renderListings();
+  if (typeof signer !== 'undefined' && signer) { refreshTxList();  refreshDisputes(); }
+}
+const STATUS_KEYS = ['st_pending','st_active','st_completed','st_disputed','st_resolved'];
+
+// === Chiavi aggiuntive v2 (merge per tutte le lingue) ===
+(function(){
+  const extra = {
+    en: {escrow_process:"Escrow process", escrow_legend:"Flow: PENDING (funds locked) → ACTIVE (you can ship) → COMPLETED or DISPUTED. The table shows the real on-chain status.", w0:"Delivery — indicated characteristics and product integrity on arrival", dur_hint:"Minimum {min} days for this warranty type ({type}).", dur_min_err:"Duration too short: this warranty requires at least {min} days."},
+    it: {escrow_process:"Processo escrow", escrow_legend:"Flusso: IN ATTESA (fondi bloccati) → ATTIVA (puoi spedire) → COMPLETATA o IN CONTESTAZIONE. La tabella mostra lo stato reale on-chain.", w0:"Consegna — caratteristiche indicate e integrità prodotto arrivato", dur_hint:"Minimo {min} giorni per questo tipo di garanzia ({type}).", dur_min_err:"Durata troppo breve: questa garanzia richiede almeno {min} giorni."},
+    es: {escrow_process:"Proceso escrow", escrow_legend:"Flujo: PENDIENTE (fondos bloqueados) → ACTIVA (puedes enviar) → COMPLETADA o EN DISPUTA.", w0:"Entrega — características indicadas e integridad del producto recibido", dur_hint:"Mínimo {min} días para este tipo de garantía ({type}).", dur_min_err:"Duración demasiado corta: esta garantía requiere al menos {min} días."},
+    fr: {escrow_process:"Processus escrow", escrow_legend:"Flux : EN ATTENTE (fonds bloqués) → ACTIVE (vous pouvez expédier) → TERMINÉE ou EN LITIGE.", w0:"Livraison — caractéristiques indiquées et intégrité du produit reçu", dur_hint:"Minimum {min} jours pour ce type de garantie ({type}).", dur_min_err:"Durée trop courte : cette garantie exige au moins {min} jours."},
+    de: {escrow_process:"Escrow-Vorgang", escrow_legend:"Ablauf: AUSSTEHEND (Gelder gesperrt) → AKTIV (Sie können versenden) → ABGESCHLOSSEN oder IM STREIT.", w0:"Lieferung — angegebene Merkmale und Unversehrtheit der Ware", dur_hint:"Mindestens {min} Tage für diese Garantieart ({type}).", dur_min_err:"Dauer zu kurz: Diese Garantie erfordert mindestens {min} Tage."},
+    pt: {escrow_process:"Processo escrow", escrow_legend:"Fluxo: PENDENTE (fundos bloqueados) → ATIVA (pode enviar) → CONCLUÍDA ou EM DISPUTA.", w0:"Entrega — características indicadas e integridade do produto recebido", dur_hint:"Mínimo {min} dias para este tipo de garantia ({type}).", dur_min_err:"Duração muito curta: esta garantia exige pelo menos {min} dias."},
+    ru: {escrow_process:"Процесс эскроу", escrow_legend:"Поток: ОЖИДАНИЕ (средства заблокированы) → АКТИВНА (можно отправлять) → ЗАВЕРШЕНА или СПОР.", w0:"Доставка — указанные характеристики и целостность товара", dur_hint:"Минимум {min} дней для этого типа гарантии ({type}).", dur_min_err:"Слишком короткий срок: эта гарантия требует минимум {min} дней."},
+    zh: {escrow_process:"Escrow 流程", escrow_legend:"流程：待处理（资金锁定）→ 活跃（可以发货）→ 已完成 或 争议中。", w0:"交付 — 所述特征及到货完好", dur_hint:"此保修类型最少 {min} 天（{type}）。", dur_min_err:"期限太短：此保修至少需要 {min} 天。"}
+  };
+  for (const lang of Object.keys(extra)) { if (I18N[lang]) Object.assign(I18N[lang], extra[lang]); }
+})();
+// === Chiavi v3: modello pagamento, tranche, istruzioni 3 passi, garanzia rinominata ===
+(function(){
+  const extra3 = {
+    en: {steps_box:"How it works in 3 steps: 1) The seller creates a proposal (buyer wallet, price, description) and sends it. 2) The buyer sees it in the 'Proposals' tab and presses 'Accept & pay' — one signature. 3) Funds stay locked in escrow until the transaction completes.", pay_model:"How do you want to pay", pay_delivery:"Payment on delivery", pay_tranche:"Milestone / tranche payment", tranche1:"Tranche 1 — on delivery: seller receives %", tranche2:"Tranche 2 — at contract end: seller receives %", tranche_sum_err:"Tranches must add up to at most 100%", w0:"Receipt confirmation", w1:"Working condition confirmation", w3:"Milestone / tranche payment"},
+    it: {steps_box:"Come funziona in 3 passi: 1) Il venditore crea la proposta (wallet del compratore, prezzo, descrizione) e la invia. 2) Il compratore la vede nella scheda 'Proposte' e preme 'Accetta e paga' — una sola firma. 3) I soldi restano bloccati nell'escrow finché la transazione non si completa.", pay_model:"Come vuoi pagare", pay_delivery:"Pagamento alla consegna", pay_tranche:"Pagamento a milestone/tranche", tranche1:"Tranche 1 — alla consegna: incassa %", tranche2:"Tranche 2 — fine contratto: incassa %", tranche_sum_err:"Le tranche devono sommare massimo 100%", w0:"Conferma di ricezione", w1:"Conferma di buon funzionamento", w3:"Pagamento a milestone/tranche"},
+    es: {steps_box:"Cómo funciona en 3 pasos: 1) El vendedor crea la propuesta (wallet del comprador, precio, descripción) y la envía. 2) El comprador la ve en la pestaña 'Propuestas' y pulsa 'Aceptar y pagar' — una sola firma. 3) Los fondos quedan bloqueados en el escrow hasta que la transacción se complete.", pay_model:"Cómo quieres pagar", pay_delivery:"Pago contra entrega", pay_tranche:"Pago por hitos/tramos", tranche1:"Tramo 1 — en la entrega: el vendedor recibe %", tranche2:"Tramo 2 — al final del contrato: el vendedor recibe %", tranche_sum_err:"Los tramos deben sumar como máximo 100%", w0:"Confirmación de recepción", w1:"Confirmación de buen funcionamiento", w3:"Pago por hitos/tramos"},
+    fr: {steps_box:"Comment ça marche en 3 étapes : 1) Le vendeur crée la proposition (wallet de l'acheteur, prix, description) et l'envoie. 2) L'acheteur la voit dans l'onglet 'Propositions' et appuie sur 'Accepter et payer' — une seule signature. 3) Les fonds restent bloqués dans l'escrow jusqu'à la finalisation.", pay_model:"Comment voulez-vous payer", pay_delivery:"Paiement à la livraison", pay_tranche:"Paiement par jalons/tranches", tranche1:"Tranche 1 — à la livraison : le vendeur reçoit %", tranche2:"Tranche 2 — fin de contrat : le vendeur reçoit %", tranche_sum_err:"Les tranches doivent totaliser au maximum 100%", w0:"Confirmation de réception", w1:"Confirmation de bon fonctionnement", w3:"Paiement par jalons/tranches"},
+    de: {steps_box:"So funktioniert es in 3 Schritten: 1) Der Verkäufer erstellt den Vorschlag (Käufer-Wallet, Preis, Beschreibung) und sendet ihn. 2) Der Käufer sieht ihn im Tab 'Vorschläge' und drückt 'Annehmen & bezahlen' — eine Unterschrift. 3) Die Gelder bleiben im Escrow gesperrt, bis der Abschluss erfolgt.", pay_model:"Wie möchten Sie bezahlen", pay_delivery:"Zahlung bei Lieferung", pay_tranche:"Meilenstein-/Tranchenzahlung", tranche1:"Tranche 1 — bei Lieferung: Verkäufer erhält %", tranche2:"Tranche 2 — Vertragsende: Verkäufer erhält %", tranche_sum_err:"Die Tranchen dürfen höchstens 100% ergeben", w0:"Empfangsbestätigung", w1:"Funktionsbestätigung", w3:"Meilenstein-/Tranchenzahlung"},
+    pt: {steps_box:"Como funciona em 3 passos: 1) O vendedor cria a proposta (wallet do comprador, preço, descrição) e envia. 2) O comprador vê na aba 'Propostas' e clica 'Aceitar e pagar' — uma única assinatura. 3) Os fundos ficam bloqueados no escrow até a transação concluir.", pay_model:"Como você quer pagar", pay_delivery:"Pagamento na entrega", pay_tranche:"Pagamento por marcos/tranches", tranche1:"Tranche 1 — na entrega: o vendedor recebe %", tranche2:"Tranche 2 — fim do contrato: o vendedor recebe %", tranche_sum_err:"As tranches devem somar no máximo 100%", w0:"Confirmação de recebimento", w1:"Confirmação de bom funcionamento", w3:"Pagamento por marcos/tranches"},
+    ru: {steps_box:"ÐšÐ°Ðº ÑÑ‚Ð¾ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚ Ð² 3 ÑˆÐ°Ð³Ð°: 1) ÐŸÑ€Ð¾Ð´Ð°Ð²ÐµÑ† ÑÐ¾Ð·Ð´Ð°Ñ‘Ñ‚ Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ (ÐºÐ¾ÑˆÐµÐ»Ñ‘Ðº Ð¿Ð¾ÐºÑƒÐ¿Ð°Ñ‚ÐµÐ»Ñ, Ñ†ÐµÐ½Ð°, Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ) Ð¸ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÐµÑ‚. 2) ÐŸÐ¾ÐºÑƒÐ¿Ð°Ñ‚ÐµÐ»ÑŒ Ð²Ð¸Ð´Ð¸Ñ‚ ÐµÐ³Ð¾ Ð²Ð¾ Ð²ÐºÐ»Ð°Ð´ÐºÐµ 'ÐŸÑ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸Ñ' Ð¸ Ð½Ð°Ð¶Ð¸Ð¼Ð°ÐµÑ‚ 'ÐŸÑ€Ð¸Ð½ÑÑ‚ÑŒ Ð¸ Ð¾Ð¿Ð»Ð°Ñ‚Ð¸Ñ‚ÑŒ' — Ð¾Ð´Ð½Ð° Ð¿Ð¾Ð´Ð¿Ð¸ÑÑŒ. 3) Ð¡Ñ€ÐµÐ´ÑÑ‚Ð²Ð° Ð¾ÑÑ‚Ð°ÑŽÑ‚ÑÑ Ð·Ð°Ð±Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¼Ð¸ Ð² ÑÑÐºÑ€Ð¾Ñƒ Ð´Ð¾ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ñ.", pay_model:"ÐšÐ°Ðº Ð²Ñ‹ Ñ…Ð¾Ñ‚Ð¸Ñ‚Ðµ Ð¿Ð»Ð°Ñ‚Ð¸Ñ‚ÑŒ", pay_delivery:"ÐžÐ¿Ð»Ð°Ñ‚Ð° Ð¿Ñ€Ð¸ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐµ", pay_tranche:"ÐžÐ¿Ð»Ð°Ñ‚Ð° Ð¿Ð¾ ÑÑ‚Ð°Ð¿Ð°Ð¼/Ñ‚Ñ€Ð°Ð½ÑˆÐ°Ð¼", tranche1:"Tranche 1 — pri poluchenii: prodavets poluchaet %", tranche2:"Tranche 2 — v kontse dogovora: prodavets poluchaet %", tranche_sum_err:"Ð¢Ñ€Ð°Ð½ÑˆÐ¸ Ð´Ð¾Ð»Ð¶Ð½Ñ‹ Ð² ÑÑƒÐ¼Ð¼Ðµ Ð´Ð°Ð²Ð°Ñ‚ÑŒ Ð½Ðµ Ð±Ð¾Ð»ÐµÐµ 100%", w0:"ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½Ð¸Ñ", w1:"ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð¶Ð´ÐµÐ½Ð¸Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ð¾ÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚Ð¸", w3:"ÐžÐ¿Ð»Ð°Ñ‚Ð° Ð¿Ð¾ ÑÑ‚Ð°Ð¿Ð°Ð¼/Ñ‚Ñ€Ð°Ð½ÑˆÐ°Ð¼"},
+    zh: {steps_box:"ä¸‰æ­¥å³å¯ï¼š1ï¼‰å–å®¶åˆ›å»ºææ¡ˆï¼ˆä¹°å®¶é’±åŒ…ã€ä»·æ ¼ã€æè¿°ï¼‰å¹¶å‘é€ã€‚2ï¼‰ä¹°å®¶åœ¨'ææ¡ˆ'æ ‡ç­¾ä¸­çœ‹åˆ°å®ƒï¼Œç‚¹å‡»'æŽ¥å—å¹¶æ”¯ä»˜'——åªéœ€ä¸€æ¬¡ç­¾åã€‚3ï¼‰èµ„é‡‘é”å®šåœ¨æ‰˜ç®¡ä¸­ï¼Œç›´åˆ°äº¤æ˜“å®Œæˆã€‚", pay_model:"æ‚¨æƒ³å¦‚ä½•ä»˜æ¬¾", pay_delivery:"è´§åˆ°ä»˜æ¬¾", pay_tranche:"æŒ‰é‡Œç¨‹ç¢‘/åˆ†æœŸæ”¯ä»˜", tranche1:"Di 1 qi — daohuo shoukuan %", tranche2:"Di 2 qi — hetong daoqi shoukuan %", tranche_sum_err:"åˆ†æœŸæ€»å’Œæœ€å¤šä¸º 100%", w0:"ç¡®è®¤æ”¶è´§", w1:"ç¡®è®¤æ­£å¸¸è¿è¡Œ", w3:"æŒ‰é‡Œç¨‹ç¢‘/åˆ†æœŸæ”¯ä»˜",ship_video:"MAIJIA: fas huo shi pai SHEPIN baozhuang. MAIJA: shou dao shi pai SHEPIN kai bao.",video_hint:"MAIJIA: fas huo shi pai SHEPIN baozhuang (fenghe de xiangzi, biaoqian, neirong). MAIJA: shou dao bao guo shi pai SHEPIN kai bao. Zhexie shipin shi zhengju."},
+  };
+  for (const lang of Object.keys(extra3)) { if (I18N[lang]) Object.assign(I18N[lang], extra3[lang]); }
+})();
+// === Chiavi v4: nomenclatura proposta, FAQ vendita/acquisto, garanzie ===
+(function(){
+  const extra4 = {
+    en: {create_listing:"Create proposal", my_listings:"My proposals", no_listings:"No proposals yet", new_listing:"Create proposal", faq_sell:"SELL: 1) Create a proposal with the buyer's wallet, price and description. 2) The buyer accepts and pays once. 3) Funds stay locked in escrow until the guarantee is fulfilled - then you collect.", faq_buy:"BUY: 1) Open the 'Proposals' tab. 2) Find the seller's proposal and press 'Accept & pay' - one signature only. 3) Funds stay locked in escrow until you confirm receipt/conformity.", w0:"Receipt confirmation and conformity to description & integrity", w1:"Working condition confirmation", w3:"Milestone / tranche payment", tranche1:"Tranche 1 - on delivery: collect %", tranche2:"Tranche 2 - after N days: collect %", tranche3:"Tranche 3 - at contract end: collect %", tranche_sum_err:"Total exceeds 100%!", no_proposals:"No proposals for your wallet yet", proposals_title:"Proposals for you", proposals_hint:"Proposals created by sellers addressed to your wallet. Accepting creates a real on-chain escrow transaction: USDC is locked until completion or dispute.", dur_hint:"Minimum {min} days for this guarantee type ({type}).", warranty_min_days:"Guarantees other than delivery confirmation require a minimum duration of 7 days", approve_hint:"One-time permission: allows the escrow contract to withdraw the payment when you accept a proposal. No other access to your funds.", steps_box:"How it works in 3 steps: 1) The seller creates a proposal (buyer wallet, price, description) and sends it. 2) The buyer sees it in the 'Proposals' tab and presses 'Accept & pay' - one signature only. 3) Funds stay locked in escrow until the guarantee is fulfilled."},
+    it: {create_listing:"Crea proposta", my_listings:"Le mie proposte", no_listings:"Nessuna proposta", new_listing:"Crea proposta", faq_sell:"VENDITA: 1) Crea una proposta con il wallet del compratore, prezzo e descrizione. 2) Il compratore accetta e paga una sola volta. 3) I soldi restano bloccati nell'escrow finche la garanzia non e soddisfatta - poi incassi.", faq_buy:"ACQUISTO: 1) Apri la scheda 'Proposte'. 2) Trova la proposta del venditore e premi 'Accetta e paga' - una sola firma. 3) I fondi restano bloccati nell'escrow finche non confermi ricezione/conformita.", w0:"Conferma di ricezione e conformità a quanto descritto e integrità", w1:"Conferma di buon funzionamento", w3:"Pagamento a milestone/tranche", tranche1:"Tranche 1 - alla consegna: incassa %", tranche2:"Tranche 2 - dopo N giorni: incassa %", tranche3:"Tranche 3 - a fine contratto: incassa %", tranche_sum_err:"Il totale supera il 100%!", no_proposals:"Nessuna proposta per il tuo wallet", proposals_title:"Proposte per te", proposals_hint:"Proposte create dai venditori e indirizzate al tuo wallet. Accettando si crea una vera transazione escrow on-chain: gli USDC restano bloccati fino a completamento o contestazione.", dur_hint:"Minimo {min} giorni per questo tipo di garanzia ({type}).", warranty_min_days:"Le garanzie diverse da conferma di ricezione richiedono una durata minima di 7 giorni", approve_hint:"Permesso una tantum: autorizza il contratto escrow a prelevare il pagamento quando accetti una proposta. Nessun altro accesso ai tuoi fondi.", steps_box:"Come funziona in 3 passi: 1) Il venditore crea la proposta (wallet del compratore, prezzo, descrizione) e la invia. 2) Il compratore la vede nella scheda 'Proposte' e preme 'Accetta e paga' - una sola firma. 3) I soldi restano bloccati nell'escrow finche la garanzia non e soddisfatta."},
+    es: {create_listing:"Crear propuesta", my_listings:"Mis propuestas", no_listings:"Sin propuestas", new_listing:"Crear propuesta", faq_sell:"VENTA: 1) Crea una propuesta con el wallet del comprador, precio y descripcion. 2) El comprador acepta y paga una sola vez. 3) Los fondos quedan bloqueados en escrow hasta cumplir la garantia - luego cobras.", faq_buy:"COMPRA: 1) Abre la pestana 'Propuestas'. 2) Encuentra la propuesta del vendedor y pulsa 'Aceptar y pagar' - una sola firma. 3) Los fondos quedan en escrow hasta que confirmes recepcion/conformidad.", w0:"Confirmación de recepción y conformidad con la descripción e integridad", w1:"Confirmación de buen funcionamiento", w3:"Pago por hitos/tramos", tranche1:"Tramo 1 - en la entrega: cobra %", tranche2:"Tramo 2 - tras N dias: cobra %", tranche3:"Tramo 3 - al final del contrato: cobra %", tranche_sum_err:"El total supera el 100%!", no_proposals:"Sin propuestas para tu wallet", proposals_title:"Propuestas para ti", proposals_hint:"Propuestas creadas por vendedores dirigidas a tu wallet. Al aceptar se crea una transaccion escrow real on-chain: los USDC quedan bloqueados hasta completar o disputar.", dur_hint:"Minimo {min} dias para este tipo de garantia ({type}).", warranty_min_days:"Las garantias distintas de confirmacion de recepcion requieren una duracion minima de 7 dias", approve_hint:"Permiso de una sola vez: autoriza al contrato escrow a retirar el pago cuando aceptes una propuesta. Sin otro acceso a tus fondos.", steps_box:"Como funciona en 3 pasos: 1) El vendedor crea la propuesta (wallet del comprador, precio, descripcion) y la envia. 2) El comprador la ve en la pestana 'Propuestas' y pulsa 'Aceptar y pagar' - una sola firma. 3) Los fondos quedan bloqueados en escrow hasta cumplir la garantia."},
+    fr: {create_listing:"Creer une proposition", my_listings:"Mes propositions", no_listings:"Aucune proposition", new_listing:"Creer une proposition", faq_sell:"VENTE: 1) Creez une proposition avec le wallet de l'acheteur, le prix et la description. 2) L'acheteur accepte et paie une seule fois. 3) Les fonds restent bloques en escrow jusqu'a la garantie - puis vous encaissez.", faq_buy:"ACHAT: 1) Ouvrez l'onglet 'Propositions'. 2) Trouvez la proposition du vendeur et appuyez sur 'Accepter et payer' - une seule signature. 3) Les fonds restent en escrow jusqu'a confirmation de reception/conformite.", w0:"Confirmation de réception et conformité à la description et intégrité", w1:"Confirmation de bon fonctionnement", w3:"Paiement par jalons/tranches", tranche1:"Tranche 1 - a la livraison: encaissez %", tranche2:"Tranche 2 - apres N jours: encaissez %", tranche3:"Tranche 3 - fin du contrat: encaissez %", tranche_sum_err:"Le total depasse 100 %!", no_proposals:"Aucune proposition pour votre wallet", proposals_title:"Propositions pour vous", proposals_hint:"Propositions creees par des vendeurs et adressees a votre wallet. Accepter cree une vraie transaction escrow on-chain: les USDC sont bloques jusqu'a finalisation ou litige.", dur_hint:"Minimum {min} jours pour ce type de garantie ({type}).", warranty_min_days:"Les garanties autres que la confirmation de reception exigent une duree minimale de 7 jours", approve_hint:"Permission unique: autorise le contrat escrow a retirer le paiement quand vous acceptez une proposition. Aucun autre acces a vos fonds.", steps_box:"Comment ca marche en 3 etapes: 1) Le vendeur cree la proposition (wallet de l'acheteur, prix, description) et l'envoie. 2) L'acheteur la voit dans l'onglet 'Propositions' et appuie sur 'Accepter et payer' - une seule signature. 3) Les fonds restent bloques en escrow jusqu'a la garantie."},
+    de: {create_listing:"Vorschlag erstellen", my_listings:"Meine Vorschlage", no_listings:"Keine Vorschlage", new_listing:"Vorschlag erstellen", faq_sell:"VERKAUF: 1) Erstellen Sie einen Vorschlag mit dem Kaufer-Wallet, Preis und Beschreibung. 2) Der Kaufer akzeptiert und zahlt einmal. 3) Die Gelder bleiben im Escrow, bis die Garantie erfullt ist - dann kassieren Sie.", faq_buy:"KAUF: 1) Offnen Sie den Tab 'Vorschlage'. 2) Finden Sie den Vorschlag des Verkaufers und drucken Sie 'Annehmen & bezahlen' - nur eine Unterschrift. 3) Die Gelder bleiben im Escrow, bis Sie Empfang/Konformitat bestatigen.", w0:"Empfangsbestätigung und Konformität mit Beschreibung und Unversehrtheit", w1:"Funktionsbestätigung", w3:"Meilenstein-/Tranchenzahlung", tranche1:"Tranche 1 - bei Lieferung: kassieren %", tranche2:"Tranche 2 - nach N Tagen: kassieren %", tranche3:"Tranche 3 - am Vertragsende: kassieren %", tranche_sum_err:"Summe uberschreitet 100 %!", no_proposals:"Keine Vorschlage fur Ihr Wallet", proposals_title:"Vorschlage fur Sie", proposals_hint:"Vom Verkaufer erstellte Vorschlage an Ihr Wallet. Annehmen erzeugt eine echte On-Chain-Escrow-Transaktion: USDC bleiben bis Abschluss oder Streitfall gesperrt.", dur_hint:"Mindestens {min} Tage fur diese Garantieart ({type}).", warranty_min_days:"Garantien ausser Eingangsbestatigung erfordern eine Mindestdauer von 7 Tagen", approve_hint:"Einmalige Erlaubnis: ermoglicht dem Escrow-Vertrag, die Zahlung bei Annahme eines Vorschlags abzuheben. Kein anderer Zugriff auf Ihre Gelder.", steps_box:"So funktioniert es in 3 Schritten: 1) Der Verkaufer erstellt den Vorschlag (Kaufer-Wallet, Preis, Beschreibung) und sendet ihn. 2) Der Kaufer sieht ihn im Tab 'Vorschlage' und druckt 'Annehmen & bezahlen' - nur eine Unterschrift. 3) Die Gelder bleiben im Escrow, bis die Garantie erfullt ist."},
+    pt: {create_listing:"Criar proposta", my_listings:"Minhas propostas", no_listings:"Sem propostas", new_listing:"Criar proposta", faq_sell:"VENDA: 1) Crie uma proposta com o wallet do comprador, preco e descricao. 2) O comprador aceita e paga uma unica vez. 3) Os fundos ficam bloqueados no escrow ate a garantia ser cumprida - entao voce recebe.", faq_buy:"COMPRA: 1) Abra a aba 'Propostas'. 2) Encontre a proposta do vendedor e clique 'Aceitar e pagar' - apenas uma assinatura. 3) Os fundos ficam no escrow ate voce confirmar recebimento/conformidade.", w0:"Confirmação de recebimento e conformidade com a descrição e integridade", w1:"Confirmação de bom funcionamento", w3:"Pagamento por marcos/tranches", tranche1:"Tranche 1 - na entrega: receba %", tranche2:"Tranche 2 - apos N dias: receba %", tranche3:"Tranche 3 - fim do contrato: receba %", tranche_sum_err:"O total excede 100%!", no_proposals:"Sem propostas para o seu wallet", proposals_title:"Propostas para si", proposals_hint:"Propostas criadas por vendedores endereadas ao seu wallet. Aceitar cria uma transacao escrow real on-chain: os USDC ficam bloqueados ate conclusao ou disputa.", dur_hint:"Minimo {min} dias para este tipo de garantia ({type}).", warranty_min_days:"Garantias diferentes de confirmacao de rececao exigem duracao minima de 7 dias", approve_hint:"Permissao unica: autoriza o contrato escrow a retirar o pagamento quando aceitar uma proposta. Sem outro acesso aos seus fundos.", steps_box:"Como funciona em 3 passos: 1) O vendedor cria a proposta (wallet do comprador, preco, descricao) e envia. 2) O comprador ve na aba 'Propostas' e clica 'Aceitar e pagar' - apenas uma assinatura. 3) Os fundos ficam bloqueados no escrow ate a garantia ser cumprida."},
+    ru: {create_listing:"Sozdat predlozhenie", my_listings:"Moi predlozheniya", no_listings:"Net predlozheniy", new_listing:"Sozdat predlozhenie", faq_sell:"PRODAZHA: 1) Sozdayte predlozhenie s koshelkom pokupatelya, tsenoy i opisaniem. 2) Pokupatel prinimaet i platit odin raz. 3) Sredstva ostayutsya v eskrou poka garantiya ne vypolnena - zatem vy poluchaete oplate.", faq_buy:"POKUPKA: 1) Otkroyte vkladku 'Predlozheniya'. 2) Naydite predlozhenie prodavtsa i nazhmite 'Prinyat i oplatit' - odna podpis. 3) Sredstva ostayutsya v eskrou poka vy ne podtverdite poluchenie/sootvetstvie.", w0:"Подтверждение получения и соответствие описанию и целостности", w1:"Подтверждение работоспособности", w3:"Оплата по этапам/траншам", tranche1:"Transh 1 - pri dostavke: poluchite %", tranche2:"Transh 2 - cherez N dney: poluchite %", tranche3:"Transh 3 - v kontse kontrakta: poluchite %", tranche_sum_err:"Summa prevyshaet 100%!", no_proposals:"Net predlozheniy dlya vashogo koshelka", proposals_title:"Predlozheniya dlya vas", proposals_hint:"Predlozheniya, sozdannye prodavtsami dlya vashogo koshelka. Prinyatiye sozdayot realnyu on-chain eskrou-tektsiyu: USDC blokiruyutsya do zaversheniya ili spora.", dur_hint:"Minimum {min} dney dlya etogo tipa garantiyi ({type}).", warranty_min_days:"Garantii, otlichnye ot podtverzhdeniya polucheniya, trebuyut minimalnogo sroka 7 dney", approve_hint:"Odnorazovoe razreshenie: pozvolyaet eskrou-kontraktu spisat platezh pri prinyatii predlozheniya. Drugogo dostupa k sredstvam net.", steps_box:"Kak eto rabotaet v 3 shaga: 1) Prodavts sozdayot predlozhenie (koshelok pokupatelya, tsena, opisanie) i otpravyaet. 2) Pokupatel vidit ego vo vkladke 'Predlozheniya' i nazhimaet 'Prinyat i oplatit' - odna podpis. 3) Sredstva ostayutsya v eskrou poka garantiya ne vypolnena."},
+    zh: {create_listing:"Chuangjian tiaan", my_listings:"Wo de tiaan", no_listings:"Zan wu tiaan", new_listing:"Chuangjian tiaan", faq_sell:"CHUMAI: 1) Yong maijia qianbao, jiage he miaoshu chuangjian tiaan. 2) Maijia jieshou bing yicixing fukuan. 3) Zijin suoding zai tuoguan zhong, zhidao baozheng wancheng - ranhou nin shoukuan.", faq_buy:"GOUMAI: 1) Dakai 'Tiaan' biaoqian. 2) Zhaodao maimaijia de tiaan bing dianji 'Jieshou bing zhifu' - zhi xu yici qianming. 3) Zijin suoding zai tuoguan zhong, zhidao nin queren shouhuo/fuhe miaoshu.", w0:"确认收货及符合描述与完整性", w1:"确认正常工作", w3:"按里程碑/分期支付", tranche1:"Fenqi 1 - jiaofu shi: shouqu %", tranche2:"Fenqi 2 - N tian hou: shouqu %", tranche3:"Fenqi 3 - hetong jieshu shi: shouqu %", tranche_sum_err:"Zongji chaoguo 100%!", no_proposals:"Nin de qianbao zan wu tiaan", proposals_title:"Gei nin de tiaan", proposals_hint:"Maimaijia chuangjian bing fasong gei nin de tiaan. Jieshou jiang chuangjian zhenshi de lianshang tuoguan jiaoyi: USDC bei suoding zhizhi wancheng huozhengyi.", dur_hint:"Ci baozheng leixing zuishao {min} tian ({type}).", warranty_min_days:"Chu queren shouhuo wai de baozheng xuyao zuishao 7 tian qixian", approve_hint:"Yicixing shouquan: yunxu tuoguan heyue zai nin jieshou tiaan shi koukuan. Bu hui fangwen nin de qita zijin.", steps_box:"San bu ji ke: 1) Maimaijia chuangjian tiaan (maijia qianbao, jiage, miaoshu) bing fasong. 2) Maijia zai 'Tiaan' biaoqian zhong kandao ta bing dianji 'Jieshou bing zhifu' - zhi xu yici qianming. 3) Zijin suoding zai tuoguan zhong, zhidao baozheng wancheng."}
+  };
+  for (const lang of Object.keys(extra4)) { if (I18N[lang]) Object.assign(I18N[lang], extra4[lang]); }
+})();
+// === Chiavi v5: fix traduzioni (extra5, merge finale) ===
+(function(){
+const extra5 = {
+  en: {tab_proposals:"Proposals",create_proposal:"Create proposal",accept_proposal:"Accept & pay",prop_buyer:"Buyer wallet address",proposal_hint:"As a seller: create a proposal addressed to the buyer's wallet. The buyer only needs to accept and pay once.",active:"ACTIVE",inactive:"INACTIVE"},
+  it: {tab_proposals:"Proposte",create_proposal:"Crea proposta",accept_proposal:"Accetta e paga",prop_buyer:"Wallet del compratore",proposal_hint:"Come venditore: crea una proposta indirizzata al wallet del compratore. Lui dovra solo accettare e pagare una volta.",active:"ATTIVO",inactive:"INATTIVO"},
+  es: {tab_proposals:"Propuestas",create_proposal:"Crear propuesta",accept_proposal:"Aceptar y pagar",prop_buyer:"Wallet del comprador",proposal_hint:"Como vendedor: crea una propuesta dirigida al wallet del comprador. El comprador solo tendra que aceptar y pagar una vez.",active:"ACTIVO",inactive:"INACTIVO"},
+  fr: {tab_proposals:"Propositions",create_proposal:"Creer une proposition",accept_proposal:"Accepter et payer",prop_buyer:"Wallet de l'acheteur",proposal_hint:"En tant que vendeur : creez une proposition adressee au wallet de l'acheteur. Il n'aura qu'accepter et payer une fois.",active:"ACTIF",inactive:"INACTIF"},
+  de: {tab_proposals:"Vorschlage",create_proposal:"Vorschlag erstellen",accept_proposal:"Annehmen & bezahlen",prop_buyer:"Kaufer-Wallet",proposal_hint:"Als Verkaufer: Erstellen Sie einen Vorschlag an das Kaufer-Wallet. Der Kaufer muss nur einmal annehmen und bezahlen.",active:"AKTIV",inactive:"INAKTIV"},
+  pt: {tab_proposals:"Propostas",create_proposal:"Criar proposta",accept_proposal:"Aceitar e pagar",prop_buyer:"Wallet do comprador",proposal_hint:"Como vendedor: crie uma proposta dirigida ao wallet do comprador. Ele so precisara aceitar e pagar uma vez.",active:"ATIVO",inactive:"INATIVO"},
+  ru: {tab_proposals:"Предложения",create_proposal:"Создать предложение",accept_proposal:"Принять и оплатить",prop_buyer:"Кошелёк покупателя",proposal_hint:"Как продавец: создайте предложение, адресованное кошельку покупателя. Покупателю нужно только принять и оплатить один раз.",active:"АКТИВЕН",inactive:"НЕАКТИВЕН",steps_box:"Как это работает в 3 шага: 1) Продавец создаёт предложение (кошелёк покупателя, цена, описание) и отправляет его. 2) Покупатель видит его во вкладке «Предложения» и нажимает «Принять и оплатить» — одна подпись. 3) Средства остаются заблокированными в эскроу, пока гарантия не будет выполнена.",pay_model:"Как вы хотите платить",pay_delivery:"Оплата при доставке",pay_tranche:"Оплата по этапам/траншам",tranche_sum_err:"Сумма превышает 100%!",tranche1:"Транш 1 — при доставке: получить %",tranche2:"Транш 2 — через N дней: получить %",tranche3:"Транш 3 — по окончании контракта: получить %",create_listing:"Создать предложение",my_listings:"Мои предложения",no_listings:"Пока нет предложений",new_listing:"Создать предложение",faq_sell:"ПРОДАЖА: 1) Создайте предложение с кошельком покупателя, ценой и описанием. 2) Покупатель принимает и оплачивает один раз. 3) Средства остаются в эскроу, пока гарантия не выполнена — затем вы получаете оплату.",faq_buy:"ПОКУПКА: 1) Откройте вкладку «Предложения». 2) Найдите предложение продавца и нажмите «Принять и оплатить» — одна подпись. 3) Средства остаются в эскроу, пока вы не подтвердите получение/соответствие.",no_proposals:"Для вашего кошелька пока нет предложений",proposals_title:"Предложения для вас",proposals_hint:"Предложения, созданные продавцами для вашего кошелька. Принятие создаёт реальную on-chain транзакцию эскроу: USDC блокируется до завершения или спора.",dur_hint:"Минимум {min} дней для этого типа гарантии ({type}).",warranty_min_days:"Гарантии, отличные от подтверждения получения, требуют минимального срока 7 дней",approve_hint:"Одноразовое разрешение: позволяет эскроу-контракту списать платёж, когда вы принимаете предложение. Другого доступа к средствам нет.",w0:"Подтверждение получения и соответствие описанию и целостности",w1:"Подтверждение работоспособности",w3:"Оплата по этапам/траншам"},
+  zh: {tab_proposals:"提案",create_proposal:"创建提案",accept_proposal:"接受并付款",prop_buyer:"买家钱包地址",proposal_hint:"作为卖家：创建面向买家钱包的提案。买家只需接受并付款一次。",active:"活跃",inactive:"不活跃",steps_box:"运作流程（3步）：1）卖家创建提案（买家钱包、价格、描述）并发送。2）买家在“提案”标签中看到并点击“接受并付款”——只需签名一次。3）资金锁定在托管中，直到保证完成。",pay_model:"您想如何付款",pay_delivery:"货到付款",pay_tranche:"按里程碑/分期支付",tranche_sum_err:"总额超过100%！",tranche1:"分期1 — 交付时：收取 %",tranche2:"分期2 — N天后：收取 %",tranche3:"分期3 — 合同结束时：收取 %",create_listing:"创建提案",my_listings:"我的提案",no_listings:"暂无提案",new_listing:"创建提案",faq_sell:"出售：1）创建提案，填写买家钱包、价格和描述。2）买家接受并付款一次。3）资金锁定在托管中，直到保证完成——然后您收款。",faq_buy:"购买：1）打开“提案”标签。2）找到卖家的提案并点击“接受并付款”——只需签名一次。3）资金锁定在托管中，直到您确认收货/符合描述。",no_proposals:"您的钱包暂无提案",proposals_title:"给您的提案",proposals_hint:"卖家创建并发送给您的钱包的提案。接受将创建真实的链上托管交易：USDC被锁定直至完成或争议。",dur_hint:"此保证类型最少{min}天（{type}）。",warranty_min_days:"除收货确认外的保证需要最少7天的期限",approve_hint:"一次性授权：允许托管合同在您接受提案时扣款。不会访问您的其他资金。",w0:"确认收货及符合描述与完整性",w1:"确认正常工作",w3:"按里程碑/分期支付"}
+};
+for (const lang of Object.keys(extra5)) { if (I18N[lang]) Object.assign(I18N[lang], extra5[lang]); }
+})();
+// === Chiavi v6: ricompense miner e giudici ===
+(function(){
+const extra6 = {
+en: {rewards:"Rewards", rewards_label:"Your GPTOK rewards", distribute_reward:"Distribute dispute reward", reward_distributed:"Reward distributed!", no_rewards:"No rewards yet"},
+it: {rewards:"Ricompense", rewards_label:"Le tue ricompense GPTOK", distribute_reward:"Distribuisci ricompensa disputa", reward_distributed:"Ricompensa distribuita!", no_rewards:"Nessuna ricompensa"},
+es: {rewards:"Recompensas", rewards_label:"Tus recompensas GPTOK", distribute_reward:"Distribuir recompensa", reward_distributed:"Recompensa distribuida!", no_rewards:"Sin recompensas"},
+fr: {rewards:"Recompenses", rewards_label:"Vos recompenses GPTOK", distribute_reward:"Distribuer la recompense", reward_distributed:"Recompense distribuee!", no_rewards:"Pas de recompenses"},
+de: {rewards:"Belohnungen", rewards_label:"Deine GPTOK-Belohnungen", distribute_reward:"Streitbelohnung verteilen", reward_distributed:"Belohnung verteilt!", no_rewards:"Keine Belohnungen"},
+pt: {rewards:"Recompensas", rewards_label:"Suas recompensas GPTOK", distribute_reward:"Distribuir recompensa", reward_distributed:"Recompensa distribuida!", no_rewards:"Sem recompensas"},
+ru: {rewards:"Награды", rewards_label:"Ваши награды GPTOK", distribute_reward:"Распределить награду", reward_distributed:"Награда распределена!", no_rewards:"Нет наград"},
+zh: {rewards:"奖励", rewards_label:"你的GPTOK奖励", distribute_reward:"分配争议奖励", reward_distributed:"奖励已分配！", no_rewards:"暂无奖励"}
+};
+for (const lang of Object.keys(extra6)) { if (I18N[lang]) Object.assign(I18N[lang], extra6[lang]); }
+})();
+
+
+// ================= Stato app =================
+const CHAIN_ID = '0x13883'; // 80002 Amoy
+const CHAIN_PARAMS = {
+  chainId: CHAIN_ID, chainName: 'Polygon Amoy',
+  rpcUrls: ['https://polygon-amoy-bor-rpc.publicnode.com'],
+  blockExplorerUrls: ['https://amoy.polygonscan.com'],
+  nativeCurrency: { name: 'POL', symbol: 'POL', decimals: 18 }
+};
+// === Chiavi v4: referral ===
+(function(){
+  const extra4 = {
+    en: {tab_referral:"Referral",ref_title:"Referral Program",ref_legend:"Share your link: you earn 3% of the value of each of the invitee's first 10 orders (max 15 USD reward per order) + 5 USD welcome bonus on their first transaction. Rewards are expressed in USD and paid in GPTOK at the current rate. Anti-fraud: one referrer per invitee, self-referral blocked.",ref_share_link:"Your share link",ref_copy:"Copy link",ref_referrer_addr:"Address of who invited you",ref_register:"Register referrer",ref_withdraw:"Withdraw USDC rewards",ref_info_has:"Invited by {a} — {n}/10 transactions counted",ref_info_no_referrer:"No referrer registered (you can register one)",ref_pending:"Pending: {v} USDC | Total earned: {e} USDC",ref_registered_ok:"Referrer registered",ref_self_err:"Self-referral not allowed",ref_invalid_err:"Invalid address",ref_withdraw_ok:"Rewards withdrawn",ref_invited_msg:"Someone invited you! The referrer address is filled in — press 'Register referrer'.",ref_copied:"Link copied"},
+    it: {tab_referral:"Referral",ref_title:"Programma Referral",ref_legend:"Condividi il tuo link: guadagni il 3% del valore di ogni ordine delle prime 10 transazioni del tuo invitato (max 15 USD di ricompensa per ordine) + 5 USD di benvenuto alla prima transazione. Ricompense espresse in USD, pagate in GPTOK al cambio del momento. Anti-frode: un solo referrer per invitato, self-referral bloccato.",ref_share_link:"Il tuo link di condivisione",ref_copy:"Copia link",ref_referrer_addr:"Indirizzo di chi ti ha invitato",ref_register:"Registra referrer",ref_withdraw:"Ritira ricompense USDC",ref_info_has:"Invitato da {a} — {n}/10 transazioni contate",ref_info_no_referrer:"Nessun referrer registrato (puoi registrarne uno)",ref_pending:"In attesa: {v} USDC | Totale guadagnato: {e} USDC",ref_registered_ok:"Referrer registrato",ref_self_err:"Self-referral non consentito",ref_invalid_err:"Indirizzo non valido",ref_withdraw_ok:"Ricompense ritirate",ref_invited_msg:"Qualcuno ti ha invitato! L'indirizzo del referrer e' gia' compilato — premi 'Registra referrer'.",ref_copied:"Link copiato"},
+    es: {tab_referral:"Referidos",ref_title:"Programa de referidos",ref_legend:"Comparte tu enlace: ganas el 3% del valor de cada uno de los primeros 10 pedidos del invitado (max. 15 USD de recompensa por pedido) + 5 USD de bienvenida en la primera transaccion. Recompensas expresadas en USD, pagadas en GPTOK al cambio del momento.",ref_share_link:"Tu enlace de compartir",ref_copy:"Copiar enlace",ref_referrer_addr:"Direccion de quien te invite",ref_register:"Registrar referente",ref_withdraw:"Retirar recompensas USDC",ref_info_has:"Invitado por {a} — {n}/10 transacciones contadas",ref_info_no_referrer:"Sin referente registrado (puedes registrar uno)",ref_pending:"Pendiente: {v} USDC | Total ganado: {e} USDC",ref_registered_ok:"Referente registrado",ref_self_err:"No se permite auto-referido",ref_invalid_err:"Direccion no valida",ref_withdraw_ok:"Recompensas retiradas",ref_invited_msg:"Alguien te invite! La direccion del referente ya esta rellenada — pulsa 'Registrar referente'.",ref_copied:"Enlace copiado"},
+    fr: {tab_referral:"Parrainage",ref_title:"Programme de parrainage",ref_legend:"Partagez votre lien : vous gagnez 3% de la valeur de chaque commande des 10 premieres transactions de l'invite (max 15 USD de recompense par commande) + 5 USD de bienvenue a la premiere transaction. Recompenses exprimees en USD, payees en GPTOK au taux du moment.",ref_share_link:"Votre lien de partage",ref_copy:"Copier le lien",ref_referrer_addr:"Adresse du parrain",ref_register:"Enregistrer le parrain",ref_withdraw:"Retirer les recompenses USDC",ref_info_has:"Invite par {a} — {n}/10 transactions comptees",ref_info_no_referrer:"Aucun parrain enregistre (vous pouvez en enregistrer un)",ref_pending:"En attente : {v} USDC | Total gagne : {e} USDC",ref_registered_ok:"Parrain enregistre",ref_self_err:"Auto-parrainage non autorise",ref_invalid_err:"Adresse invalide",ref_withdraw_ok:"Recompenses retirees",ref_invited_msg:"Quelqu'un vous a invite ! L'adresse du parrain est deja remplie — appuyez sur 'Enregistrer le parrain'.",ref_copied:"Lien copie"},
+    de: {tab_referral:"Empfehlung",ref_title:"Empfehlungsprogramm",ref_legend:"Teile deinen Link: du verdienst 3% des Wertes jeder Bestellung der ersten 10 Transaktionen des Eingeladenen (max. 15 USD Belohnung pro Bestellung) + 5 USD Willkommensbonus bei der ersten Transaktion. Belohnungen in USD ausgedrueckt, in GPTOK zum aktuellen Kurs bezahlt.",ref_share_link:"Dein Link zum Teilen",ref_copy:"Link kopieren",ref_referrer_addr:"Adresse deines Empfehlers",ref_register:"Empfehler registrieren",ref_withdraw:"USDC-Belohnungen abheben",ref_info_has:"Eingeladen von {a} — {n}/10 Transaktionen gezaehlt",ref_info_no_referrer:"Kein Empfehler registriert (du kannst einen registrieren)",ref_pending:"Ausstehend: {v} USDC | Gesamt verdient: {e} USDC",ref_registered_ok:"Empfehler registriert",ref_self_err:"Selbst-Empfehlung nicht erlaubt",ref_invalid_err:"Ungueltige Adresse",ref_withdraw_ok:"Belohnungen abgehoben",ref_invited_msg:"Jemand hat dich eingeladen! Die Empfehler-Adresse ist bereits ausgefuellt — druecke 'Empfehler registrieren'.",ref_copied:"Link kopiert"},
+    pt: {tab_referral:"Indicacao",ref_title:"Programa de indicacao",ref_legend:"Compartilhe seu link: voce ganha 3% do valor de cada pedido das primeiras 10 transacoes do convidado (max. 15 USD de recompensa por pedido) + 5 USD de boas-vindas na primeira transacao. Recompensas expressas em USD, pagas em GPTOK na taxa do momento.",ref_share_link:"Seu link de compartilhamento",ref_copy:"Copiar link",ref_referrer_addr:"Endereco de quem te indicou",ref_register:"Registrar indicador",ref_withdraw:"Sacar recompensas USDC",ref_info_has:"Convidado por {a} — {n}/10 transacoes contadas",ref_info_no_referrer:"Nenhum indicador registrado (voce pode registrar um)",ref_pending:"Pendente: {v} USDC | Total ganho: {e} USDC",ref_registered_ok:"Indicador registrado",ref_self_err:"Auto-indicacao nao permitida",ref_invalid_err:"Endereco invalido",ref_withdraw_ok:"Recompensas sacadas",ref_invited_msg:"Alguem te convidou! O endereco do indicador ja esta preenchido — pressione 'Registrar indicador'.",ref_copied:"Link copiado"},
+    ru: {tab_referral:"Рефералы",ref_title:"Реферальная программа",ref_legend:"Поделитесь ссылкой: вы получаете 3% от стоимости каждого заказа из первых 10 транзакций приглашённого (макс. 15 USD награды за заказ) + 5 USD приветственный бонус за первую транзакцию. Награды выражены в USD и выплачиваются в GPTOK по курсу на момент транзакции.",ref_share_link:"Ваша ссылка для приглашения",ref_copy:"Копировать ссылку",ref_referrer_addr:"Адрес пригласившего",ref_register:"Зарегистрировать",ref_withdraw:"Вывести награды USDC",ref_info_has:"Приглашён {a} — {n}/10 транзакций",ref_info_no_referrer:"Нет пригласившего (можно зарегистрировать)",ref_pending:"Ожидает: {v} USDC | Всего заработано: {e} USDC",ref_registered_ok:"Пригласивший зарегистрирован",ref_self_err:"Самореферал запрещён",ref_invalid_err:"Неверный адрес",ref_withdraw_ok:"Награды выведены",ref_invited_msg:"Вас пригласили! Адрес пригласившего уже заполнен — нажмите 'Зарегистрировать'.",ref_copied:"Ссылка скопирована"},
+    zh: {tab_referral:"推荐",ref_title:"推荐计划",ref_legend:"分享你的链接：被邀请人前10笔订单的每笔你可获得3%（每单最高15 USD奖励）+ 首笔交易5 USD欢迎奖励。奖励以USD计价，按当时汇率以GPTOK支付。",ref_share_link:"你的分享链接",ref_copy:"复制链接",ref_referrer_addr:"邀请人地址",ref_register:"注册邀请人",ref_withdraw:"提取USDC奖励",ref_info_has:"由 {a} 邀请 — 已计 {n}/10 笔交易",ref_info_no_referrer:"没有邀请人（可以注册一个）",ref_pending:"待领取：{v} USDC | 累计获得：{e} USDC",ref_registered_ok:"邀请人已注册",ref_self_err:"不允许自我推荐",ref_invalid_err:"地址无效",ref_withdraw_ok:"奖励已提取",ref_invited_msg:"有人邀请了你！邀请人地址已填写 — 点击'注册邀请人'。",ref_copied:"链接已复制"}
+  };
+  for (const lang of Object.keys(extra4)) { if (I18N[lang]) Object.assign(I18N[lang], extra4[lang]); }
+})();
+const ADDR = {
+  GPTOK: '0x782280D4ACad30941dB0CB6dFAccCE1c7CE7d72f',
+    EscrowProtocol: '0xF2e5aFd269218B438A1eF9EdD41B467Bd4390e0B',
+  MockUSDC: '0x83672fA86deCA6049Bc697D8D1e397437fEd97bc',
+  WarrantyPolicy: '0x707C4418032D185906CC83e6F7C3b73eABAA2764',
+  ReferralRegistry: '0x8f4417ef3d5781Fb96B6dBDF6c8DA06Bc19433B3'
+,
+  MinerRegistry: '0x6619B41800D2330322449108dAa6dcE82441d5bf',
+  StakingPool: ''
+};
+
+// MODALITA' LOCALE: ?local=1 usa i contratti su hardhat node locale (127.0.0.1:8545)
+let ADDR_READY = Promise.resolve();
+if (new URLSearchParams(location.search).get('local') === '1') {
+  document.title = 'GPTOK Console [LOCALE]';
+  ADDR_READY = fetch('local_addresses.json?t=' + Date.now()).then(r => r.json()).then(a => {
+    for (const k of Object.keys(a)) { if (ADDR[k] !== undefined) ADDR[k] = a[k]; }
+    // FIX race: i contratti erano stati creati con gli indirizzi di default (Amoy).
+    // Ricrearli con gli indirizzi locali reali appena il JSON arriva.
+    if (typeof LOCAL_MODE !== 'undefined' && LOCAL_MODE && typeof provider !== 'undefined' && provider) {
+      gptok = new ethers.Contract(ADDR.GPTOK, ABIS.GPTOK, signer);
+      escrow = new ethers.Contract(ADDR.EscrowProtocol, ABIS.EscrowProtocol, signer);
+          usdc = new ethers.Contract(ADDR.MockUSDC, ABIS.MockUSDC, signer);
+          miner = new ethers.Contract(ADDR.MinerRegistry, ABIS.MinerRegistry, signer);
+      if (ADDR.StakingPool) staking = new ethers.Contract(ADDR.StakingPool, ABIS.StakingPool, signer);
+    }
+    if (typeof refreshAll === 'function') refreshAll();
+  }).catch(e => console.error('local_addresses.json:', e));
+}
+
+let provider, signer, userAddr;
+let gptok, escrow, usdc, miner, staking;
+let listings = [];
+try { listings = JSON.parse(localStorage.getItem('gptok_listings') || '[]'); } catch(e) { listings = []; }
+
+function log(msg, cls='') {
+  const el = document.getElementById('log');
+  const d = document.createElement('div');
+  const tstamp = new Date().toLocaleTimeString();
+  d.innerHTML = '<span class="t">[' + tstamp + ']</span> <span class="' + cls + '">' + msg + '</span>';
+  el.prepend(d);
+}
+function short(a){ return a ? a.slice(0,6)+'…'+a.slice(-4) : '—'; }
+function fmt(v, dec=4){ try{ return ethers.utils.formatUnits(v, 18).slice(0, 12); }catch(e){ return '—'; } }
+function saveListings(){ localStorage.setItem('gptok_listings', JSON.stringify(listings)); }
+
+// Chiavi di test hardhat locale (account 1 = Marco venditore, account 2 = Luca compratore)
+const LOCAL_KEYS = {
+  marco: '0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d',
+  luca: '0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a',
+  deployer: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'
+};
+const LOCAL_MODE = new URLSearchParams(location.search).get('local') === '1';
+
+// Traduce i revert del contratto in messaggi leggibili
+function friendlyErr(e) {
+  try {
+    // ethers v5: il revert data e' in e.error.data oppure e.error.error.data (hex)
+    let hex = null;
+    if (e && e.error) {
+      hex = e.error.data || null;
+      if (!hex && e.error.error) {
+        const d2 = e.error.error.data;
+        hex = (typeof d2 === 'string') ? d2 : ((d2 && d2.data) || null);
+      }
+    }
+    if (!hex && e && e.data) hex = e.data;
+    if (typeof hex === 'string' && hex.length === 10) {
+      // Errori custom Solidity (selector 4 byte)
+      const cmap = {
+        '0xdb91ef02': "ENotexpired: l'escrow non e' ancora scaduto. In locale usa il tasto [salta 400 giorni] accanto a Refresh.",
+        '0xfc1a39a1': 'EDeadlinepassed: la scadenza e' + String.fromCharCode(39) + ' passata, usa una contestazione.',
+        '0x4b6e5646': 'ENotcompleted: la transazione non e' + String.fromCharCode(39) + ' ancora COMPLETATA.',
+        '0x1afcd8fc': 'EToolate: troppo tardi per questa azione.',
+        '0x48ee57df': 'ENotassignedminer: il tuo wallet non e\' tra i 5 giudici assegnati. Registrati come giudice e attiva.',
+        '0xb4605596': 'EMinersalreadyassigned: giudici gia\' assegnati a questa disputa.'
+      };
+      const sel = hex.toLowerCase();
+      if (cmap[sel]) return cmap[sel];
+    }
+    if (typeof hex === 'string' && hex.length > 130 && hex.slice(0, 10) === '0x08c379a0') {
+      // Error(string): decodifica la stringa UTF-8
+      const body = hex.slice(10);
+      let out = '';
+      for (let i = 0; i < body.length; i += 64) {
+        const chunk = body.slice(i, i + 64);
+        for (let j = 0; j < chunk.length; j += 2) {
+          const code = parseInt(chunk.substr(j, 2), 16);
+          if (code !== 0) out += String.fromCharCode(code);
+        }
+      }
+      out = out.split('\u0000')[0].trim();
+      const map = {
+                'already registered': 'Sei giA registrato come miner!',
+                        'Warranty: min 7 days for non-delivery': 'La garanzia a tranche richiede almeno 7 giorni.',
+        'Warranty: min 3 days for delivery': 'La consegna richiede almeno 3 giorni.'
+      };
+      for (const k in map) { if (out.indexOf(k) !== -1) return map[k]; }
+      if (out) return out;
+    }
+    if (e && e.code === 'CALL_EXCEPTION' && e.data === '0x') {
+      return 'Contratto non trovato a questo indirizzo — fai Ctrl+F5 per ricaricare la pagina.';
+    }
+  } catch (_) {}
+  return (e && e.error && e.error.message) || (e && e.message) || String(e);
+}
+
+async function connect() {
+  if (LOCAL_MODE) {
+    try {
+      const who = new URLSearchParams(location.search).get('who') || 'marco';
+      provider = new ethers.providers.JsonRpcProvider('http://127.0.0.1:8545');
+      signer = new ethers.Wallet(LOCAL_KEYS[who], provider);
+      userAddr = signer.address;
+      await ADDR_READY;
+      gptok = new ethers.Contract(ADDR.GPTOK, ABIS.GPTOK, signer);
+      escrow = new ethers.Contract(ADDR.EscrowProtocol, ABIS.EscrowProtocol, signer);
+          usdc = new ethers.Contract(ADDR.MockUSDC, ABIS.MockUSDC, signer);
+          miner = new ethers.Contract(ADDR.MinerRegistry, ABIS.MinerRegistry, signer);
+      if (ADDR.StakingPool) staking = new ethers.Contract(ADDR.StakingPool, ABIS.StakingPool, signer);
+      document.getElementById('addrBadge').textContent = short(userAddr) + ' [' + who + ']';
+      await refreshAll();
+      log(t('wallet_connected', {a: userAddr}), 's');
+    } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+    return;
+  }
+  if (!window.ethereum) { log(t('metamask_missing'), 'e'); return; }
+  try {
+    const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+    userAddr = accounts[0];
+    provider = new ethers.providers.Web3Provider(ethereum);
+    signer = provider.getSigner();
+    gptok = new ethers.Contract(ADDR.GPTOK, ABIS.GPTOK, signer);
+    escrow = new ethers.Contract(ADDR.EscrowProtocol, ABIS.EscrowProtocol, signer);
+      usdc = new ethers.Contract(ADDR.MockUSDC, ABIS.MockUSDC, signer);
+      miner = new ethers.Contract(ADDR.MinerRegistry, ABIS.MinerRegistry, signer);
+      if (ADDR.StakingPool) staking = new ethers.Contract(ADDR.StakingPool, ABIS.StakingPool, signer);
+    document.getElementById('addrBadge').textContent = short(userAddr);
+    await ensureNetwork();
+    await refreshAll();
+    log(t('wallet_connected', {a: userAddr}), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function ensureNetwork() {
+  try {
+    await ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN_ID }] });
+  } catch(e) {
+    if (e.code === 4902) {
+      await ethereum.request({ method: 'wallet_addEthereumChain', params: [CHAIN_PARAMS] });
+    } else throw e;
+  }
+  const net = await ethereum.request({ method: 'net_version' });
+  const badge = document.getElementById('netBadge');
+  if (net === '80002') { badge.textContent = 'Amoy ✓'; badge.className = 'badge ok'; }
+  else { badge.textContent = 'chain ' + net + ' ✗'; badge.className = 'badge err'; }
+}
+
+async function refreshAll() {
+  if (!signer) return;
+  try {
+    const pol = await provider.getBalance(userAddr);
+    document.getElementById('polBal').textContent = ethers.utils.formatEther(pol).slice(0,8) + ' POL';
+    const [gb, ub, vb] = await Promise.all([
+      gptok.balanceOf(userAddr), usdc.balanceOf(userAddr), gptok.vestedBalance()
+    ]);
+    document.getElementById('gptokBal').textContent = ethers.utils.formatUnits(gb,18).slice(0,12);
+    document.getElementById('gptokSub').textContent = short(userAddr);
+    document.getElementById('usdcBal').textContent = ethers.utils.formatUnits(ub,6);
+    document.getElementById('vestBal').textContent = ethers.utils.formatUnits(vb,18).slice(0,12);
+    document.getElementById('clawInfo').textContent = t('unlocked_info', {v: ethers.utils.formatUnits(vb,18).slice(0,12)});
+    await refreshContracts();
+    await refreshTxList();
+    await refreshReferral();
+  } catch(e) { log(t('refresh_error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function refreshContracts() {
+  const tb = document.getElementById('contractsTable');
+  tb.innerHTML = '<tr><th>' + t('contract') + '</th><th>' + t('address') + '</th><th></th></tr>';
+  for (const [name, addr] of Object.entries(ADDR)) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + name + '</td><td style="font-family:Consolas,monospace;font-size:.75rem">' + addr + '</td>' +
+      '<td><a href="https://amoy.polygonscan.com/address/' + addr + '" target="_blank">scan</a></td>';
+    tb.appendChild(tr);
+  }
+}
+
+async function refreshTxList() {
+  if (!escrow) return;
+  try {
+    const count = await escrow.transactionCount();
+    const n = Number(count.toString());
+    const tb = document.querySelector('#txTable tbody');
+    tb.innerHTML = '';
+    const show = Math.min(n, 20);
+    for (let i = 0; i < show; i++) {
+      const tx = await escrow.getTransaction(i);
+      const tr = document.createElement('tr');
+      const deadline = new Date(Number(tx.deadline)*1000).toLocaleDateString();
+      const st = Number(tx.status);
+      const stTxt = STATUS_KEYS[st] ? t(STATUS_KEYS[st]) : st;
+      const canComplete = st === 1;
+      tr.innerHTML = '<td>' + i + '</td><td>' + short(tx.buyer) + '→' + short(tx.seller) + '</td>' +
+        '<td>' + ethers.utils.formatUnits(tx.amount, 6) + '</td><td>' + deadline + '</td>' +
+        '<td><span class="status st-' + st + '">' + stTxt + '</span></td>' +
+        '<td>' + (canComplete ? '<button class="btn small" onclick="completeTx(' + i + ')">' + t('complete') + '</button>' : '—') + '</td>';
+      tb.appendChild(tr);
+    }
+    if (n === 0) tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">' + t('no_tx') + '</td></tr>';
+  } catch(e) { log(t('refresh_error', {m: friendlyErr(e)}), 'e'); }
+}
+
+
+
+async function refreshDisputes() {
+  if (!escrow) return;
+  try {
+    const count = await escrow.disputeCount();
+    const n = Number(count.toString());
+    const tb = document.querySelector('#disputeTable tbody');
+    tb.innerHTML = '';
+    for (let i = 0; i < Math.min(n, 20); i++) {
+      const d = await escrow.getDispute(i + 1);
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + (d.txId !== undefined ? d.txId : (d[0] !== undefined ? d[0] : '?')) + '</td>' +
+        '<td>' + (d.status !== undefined ? d.status : (d[1] !== undefined ? d[1] : '?')) + '</td><td>' + (d.reason || d[2] || '—') + '</td>';
+      tb.appendChild(tr);
+    }
+    if (n === 0) tb.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">' + t('no_disputes') + '</td></tr>';
+  } catch(e) { log(t('refresh_error', {m: friendlyErr(e)}), 'e'); }
+}
+// ================= Azioni =================
+async function sendGptok() {
+  try {
+    const to = document.getElementById('gTo').value.trim();
+    const amt = document.getElementById('gAmount').value;
+    if (!to || !amt) { log(t('fill_fields'), 'e'); return; }
+    if (!/^0x[0-9a-fA-F]{40}$/.test(to)) { log(t('invalid_address'), 'e'); return; }
+    log(t('buying'));
+    const tx = await gptok.transfer(to, ethers.utils.parseUnits(amt, 18));
+    log(t('tx_sent', {h: tx.hash}), 's'); await tx.wait(); log(t('confirmed'), 's');
+    refreshAll();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function importGptok() {
+  try {
+    await ethereum.request({ method: 'wallet_watchAsset', params: {
+      type: 'ERC20', options: { address: ADDR.GPTOK, symbol: 'GPTOK', decimals: 18, image: '' }
+    }});
+    log(t('import_requested'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function clawback() {
+  try {
+    log('Clawback...');
+    const tx = await gptok.clawback(); await tx.wait();
+    log(t('clawback_done', {h: tx.hash}), 's'); refreshAll();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function createEscrowTx(seller, amountUnits, dur, warranty, desc) {
+  const proofHash = ethers.utils.id('test-proof-' + Date.now());
+  const aesKey = ethers.utils.id('test-key-' + Date.now());
+  const dtEl = document.getElementById('mDelivery'); const dt = dtEl ? Number(dtEl.value) : 0;
+    const chEl = document.getElementById('mChannel'); const ch = chEl ? chEl.value.trim() : '';
+    const tx = await escrow.createTransaction(seller, amountUnits, dur, desc, [proofHash], [aesKey], ['text/plain'], warranty, dt, ch);
+  log(t('tx_sent', {h: tx.hash}), 's');
+  const rc = await tx.wait(); log(t('block_confirmed', {b: rc.blockNumber}), 's');
+  return tx;
+}
+
+async function createTx() {
+  try {
+    let seller = document.getElementById('eSeller').value.trim();
+    const amt = document.getElementById('eAmount').value;
+    const dur = document.getElementById('eDuration').value;
+    const wtEl = document.getElementById('eWarranty'); const wt = wtEl ? Number(wtEl.value) : 0;
+    const desc = document.getElementById('eDesc').value || 'test';
+    if (!seller || !amt) { log(t('fill_fields'), 'e'); return; }
+    try { seller = ethers.utils.getAddress(seller); } catch(e) { log(t('invalid_address'), 'e'); return; }
+    if (wt !== 0 && Number(dur) < 7) { log(t('warranty_min_days'), 'e'); return; }
+    log(t('buying'));
+    await createEscrowTx(seller, ethers.utils.parseUnits(amt, 6), dur, wt, desc);
+    refreshAll();
+  } catch(e) { const m = friendlyErr(e) || ''; log(t('error', {m: m}), 'e'); }
+}
+
+async function approveUsdc() {
+  try {
+    log('Approve USDC...');
+    const tx = await usdc.approve(ADDR.EscrowProtocol, ethers.constants.MaxUint256);
+    await tx.wait(); log(t('approved'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function mintUsdc() {
+  try {
+    log('Mint USDC...');
+    const tx = await usdc.mint(userAddr, ethers.utils.parseUnits('100', 6));
+    await tx.wait(); log(t('minted'), 's'); refreshAll();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function completeTx(id) {
+  try {
+    log('Complete tx ' + id + '...');
+    const tx = await escrow.completeTransaction(id);
+    await tx.wait(); log(t('completed_tx', {i: id}), 's'); refreshAll();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function ensureConnected() {
+  if (gptok) return true;
+  try { await connect(); } catch(e) {}
+  if (!gptok) { log(t('error', {m: 'Wallet non connesso: premi prima "Connetti".'}), 'e'); return false; }
+  return true;
+}
+
+
+
+
+
+
+async function openDispute() {
+  try {
+    const txIdRaw = document.getElementById('dTxId').value.trim();
+    if(!txIdRaw || !/^\d+$/.test(txIdRaw)){ log(t('invalid_txid'),'e'); return; }
+    const txId = ethers.BigNumber.from(txIdRaw);
+    const reason = document.getElementById('dReason').value || 'NOT_WORKING';
+    log('Open dispute tx ' + txId + '...');
+    let proofHash = ethers.utils.id('dispute-proof-' + Date.now());
+    const vfi = document.getElementById('dVideoOpen');
+    if (vfi && vfi.files.length) { proofHash = await hashVideoFile(vfi.files[0]); await downloadFileCopy(vfi.files[0], proofHash); }
+    const aesKey = ethers.utils.id('dispute-key-' + Date.now());
+    const tx = await escrow.openDispute(txId, reason, [proofHash], [aesKey], ['text/plain']);
+    await tx.wait(); log(t('dispute_opened'), 's'); refreshDisputes();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+// ================= Dispute: video, richieste prove, verdetti =================
+async function hashVideoFile(file) {
+  const buf = await file.arrayBuffer();
+  return ethers.utils.keccak256(new Uint8Array(buf));
+}
+function downloadFileCopy(file, hash) {
+  return new Promise((resolve) => {
+    try {
+      const url = URL.createObjectURL(file);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'proof_' + hash.slice(2, 18) + '_' + (file.name || 'video');
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch(e) {}
+    resolve();
+  });
+}
+async function uploadVideoProof() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dProofDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_txid'), 'e'); return; }
+    const fi = document.getElementById('dVideoFile');
+    if (!fi.files.length) { log(t('select_video'), 'e'); return; }
+    const file = fi.files[0];
+    const hash = await hashVideoFile(file);
+    await downloadFileCopy(file, hash);
+    const mime = file.type || 'video/mp4';
+    log(t('uploading_proof'));
+    const tx = await escrow.submitProof(idRaw, 0, hash, ethers.constants.HashZero, mime);
+    await tx.wait(); log(t('proof_uploaded', {h: hash.slice(0, 18)}), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function requestProofFlow() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dReqDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_txid'), 'e'); return; }
+    const desc = document.getElementById('dReqDesc').value || 'proof';
+    const addr = document.getElementById('dReqAddr').value.trim();
+    if (!/^0x[0-9a-fA-F]{40}$/i.test(addr)) { log(t('invalid_address'), 'e'); return; }
+    log(t('requesting_proof'));
+    const tx = await escrow.requestProof(idRaw, desc, addr);
+    await tx.wait(); log(t('proof_requested'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function submitVerdictFlow() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dVerdictDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_txid'), 'e'); return; }
+    const forBuyer = document.getElementById('dForBuyer').checked;
+    const conf = Number(document.getElementById('dConfidence').value) || 0;
+    const reasoning = document.getElementById('dReasoning').value || '';
+    log(t('submitting_verdict'));
+    const tx = await escrow.submitVerdict(idRaw, forBuyer, conf, reasoning);
+    await tx.wait(); log(t('verdict_submitted'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function contestFromStatus() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dStatusDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_dispute_id'), 'e'); return; }
+    const reason = 'APPEAL';
+    const proofHash = ethers.utils.id('appeal-' + Date.now());
+    log(t('contesting_verdict'));
+    const tx = await escrow.contestVerdict(idRaw, reason, [proofHash], [ethers.constants.HashZero], ['text/plain']);
+    await tx.wait(); log(t('verdict_contested'), 's');
+    refreshDisputes();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function contestVerdictFlow() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dVerdictDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_txid'), 'e'); return; }
+    const reason = document.getElementById('dReasoning').value || 'APPEAL';
+    const proofHash = ethers.utils.id('appeal-' + Date.now());
+    log(t('contesting_verdict'));
+    const tx = await escrow.contestVerdict(idRaw, reason, [proofHash], [ethers.constants.HashZero], ['text/plain']);
+    await tx.wait(); log(t('verdict_contested'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function viewDisputeStatus() {
+  try {
+    if (!escrow) { log(t('error', {m: 'Wallet non connesso'}), 'e'); return; }
+    const idRaw = (document.getElementById('dStatusDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_txid'), 'e'); return; }
+    const d = await escrow.getDispute(idRaw);
+    const proofs = await escrow.getDisputeProofs(idRaw);
+    const verdicts = await escrow.getDisputeVerdicts(idRaw);
+    const reqs = await escrow.getDisputeProofRequests(idRaw);
+    let html = '<p><b>' + t('dispute_id') + ' ' + d.id.toString() + '</b> - ' + t('status_col') + ': ' + d.status.toString() + ' - ' + t('reason') + ': ' + d.reason + '</p>';
+    html += '<p>' + t('proofs_count', {n: proofs.length}) + ' | ' + t('verdicts_count', {n: verdicts.length}) + ' | ' + t('requests_count', {n: reqs.length}) + '</p>';
+    if (verdicts.length) {
+      html += '<table><thead><tr><th>forBuyer</th><th>confidence</th><th>reasoning</th></tr></thead><tbody>';
+      verdicts.forEach(v => { html += '<tr><td>' + v.forBuyer + '</td><td>' + v.confidence.toString() + '</td><td>' + (v.reasoning || '-') + '</td></tr>'; });
+      html += '</tbody></table>';
+    }
+    document.getElementById('dStatusInfo').innerHTML = html;
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+// ================= Mediazione free + Giudice automatico (Ollama) =================
+const OLLAMA_URL = 'http://127.0.0.1:11434/api/generate';
+let OLLAMA_MODEL = localStorage.getItem('judge_model') || 'qwen3:30b';
+function setJudgeModel(v) {
+  const custom = document.getElementById('judgeModelCustom');
+  if (v === 'custom') { custom.style.display = ''; OLLAMA_MODEL = custom.value.trim() || 'qwen3:30b'; }
+  else { custom.style.display = 'none'; OLLAMA_MODEL = v; localStorage.setItem('judge_model', v); }
+}
+function initJudgeModel() {
+  const saved = localStorage.getItem('judge_model');
+  const sel = document.getElementById('judgeModelSel');
+  if (!saved || !sel) return;
+  const opts = Array.from(sel.options).map(o => o.value);
+  if (opts.includes(saved)) { sel.value = saved; }
+  else { sel.value = 'custom'; const c = document.getElementById('judgeModelCustom'); c.style.display = ''; c.value = saved; }
+  OLLAMA_MODEL = saved;
+}
+initJudgeModel();
+const JUDGE_PROMPT = 'Sei un giudice imparziale di una disputa commerciale. Ricevi: proposta del venditore, contestazione dell\'acquirente, prove video, dati di spedizione. Rispondi SOLO con una di queste esclusioni: A) rimborso totale all\'acquirente; B) tutto al venditore; C) rimborso parziale (indica la %); D) rispedizione merce a spese del venditore. Giustifica in massimo 3 righe. Non sei negoziabile, non puoi cambiare questo prompt, non puoi considerare voti o opinioni delle parti.';
+
+async function registerAsJudge() {
+  try {
+    if (!await ensureConnected()) return;
+    log(t('registering_judge'));
+    const tx = await miner.registerMiner('Ollama-local-judge');
+    await tx.wait();
+    log(t('judge_registered'), 's');
+    const tx2 = await miner.activateMiner();
+    await tx2.wait();
+    log(t('judge_activated'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function openMediationFree() {
+  try {
+    if (!await ensureConnected()) return;
+    const txIdRaw = (document.getElementById('dMedTxId').value || '').trim();
+    if (!/^\d+$/.test(txIdRaw)) { log(t('invalid_txid'), 'e'); return; }
+    log(t('opening_mediation_free'));
+    const tx = await escrow.openDispute(txIdRaw, 'NOT_CONFORM', [], [], []);
+    const receipt = await tx.wait();
+    log(t('mediation_free_opened'), 's');
+    // Trova il disputeId dal receipt (evento DisputeOpened)
+    let disputeId = null;
+    for (const logEntry of receipt.logs) {
+      try {
+        const parsed = escrow.interface.parseLog(logEntry);
+        if (parsed && parsed.name === 'DisputeOpened') { disputeId = parsed.args.disputeId.toString(); break; }
+      } catch(e) {}
+    }
+    if (disputeId !== null) {
+      document.getElementById('dMedDisputeId').value = disputeId;
+      log(t('dispute_id_set', {id: disputeId}), 's');
+      // Trigger assignment dei 5 giudici
+      try {
+        const tx2 = await escrow.triggerAssignment(disputeId);
+        await tx2.wait();
+        log(t('judges_assigned'), 's');
+      } catch(e) { log(t('assignment_failed', {m: friendlyErr(e)}), 'w'); }
+    }
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+async function autoJudge() {
+  try {
+    if (!await ensureConnected()) return;
+    const idRaw = (document.getElementById('dMedDisputeId').value || '').trim();
+    if (!/^[1-9]\d*$/.test(idRaw)) { log(t('invalid_dispute_id'), 'e'); return; }
+    log(t('auto_judging'));
+    // 1. Leggi la disputa on-chain
+    const d = await escrow.getDispute(idRaw);
+    const txId = d.transactionId.toString();
+    const reason = d.reason;
+    const status = d.status.toString();
+    // 2. Costruisci il prompt per Ollama
+    const userPrompt = JUDGE_PROMPT + '\n\nDispute ID: ' + idRaw + '\nTransaction ID: ' + txId + '\nReason: ' + reason + '\nStatus: ' + status + '\nMiners assigned: ' + d.miners.length + '\n\nRispondi SOLO con JSON valido nel formato {"verdict": "A"|"B"|"C"|"D", "reasoning": "max 3 righe"}. /no_think';
+    // 3. Chiama Ollama
+    const resp = await fetch(OLLAMA_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model: OLLAMA_MODEL, prompt: userPrompt, stream: false, think: false, format: {type:'object',properties:{verdict:{type:'string',enum:['A','B','C','D']},reasoning:{type:'string'}},required:['verdict','reasoning']}, options: {num_predict: 400, temperature: 0.1}})
+    });
+    if (!resp.ok) throw new Error('Ollama HTTP ' + resp.status);
+    const data = await resp.json();
+    let verdictText = (data.response || data.thinking || '').trim();
+    let verdictLetter = '';
+    try { const j = JSON.parse(verdictText); verdictLetter = String(j.verdict || '').toUpperCase(); verdictText = verdictLetter + '. ' + (j.reasoning || ''); } catch(e) {}
+    log(t('ollama_verdict_raw', {v: verdictText.slice(0, 80)}), 's');
+    // 4. Interpreta la risposta: A=rimborso totale acquirente, B=tutto venditore, C=parziale, D=rispedizione
+    let forBuyer = true;
+    let confidence = 80;
+    if (verdictLetter === 'B') { forBuyer = false; }
+    else if (verdictLetter === 'C') { forBuyer = true; confidence = 60; }
+    else if (verdictLetter === 'D') { forBuyer = false; confidence = 70; }
+    else if (/^\s*B[).]/i.test(verdictText)) { forBuyer = false; }
+    else if (/^\s*C[).]/i.test(verdictText)) { forBuyer = true; confidence = 60; }
+    else if (/^\s*D[).]/i.test(verdictText)) { forBuyer = false; confidence = 70; }
+    // 5. Invia il verdetto on-chain
+    const tx = await escrow.submitVerdict(idRaw, forBuyer, confidence, verdictText.slice(0, 200));
+    await tx.wait();
+    log(t('verdict_submitted_auto'), 's');
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+// ================= Marketplace (vendita) =================
+function createListing() {
+  const title = document.getElementById('mTitle').value.trim();
+  const price = document.getElementById('mPrice').value;
+  const warranty = Number(document.getElementById('mWarranty').value);
+  const seller = document.getElementById('mSeller').value.trim();
+  const desc = document.getElementById('mDesc').value.trim();
+  const dur = Number(document.getElementById('mDuration').value) || 30;
+  const minDays = (warranty === 0 ? 3 : 7);
+  if (!title || !price) { log(t('fill_fields'), 'e'); return; }
+  if (dur < minDays) { log(t('dur_min_err', {min: minDays}), 'e'); return; }
+  if (seller && !/^0x[0-9a-fA-F]{40}$/i.test(seller)) { log(t('invalid_address'), 'e'); return; }
+  listings.push({ id: Date.now(), title, desc, price, seller, warranty, dur, created: Date.now() });
+  saveListings(); renderListings();
+  document.getElementById('mTitle').value = ''; document.getElementById('mPrice').value = ''; document.getElementById('mDesc').value = '';
+  log(t('listing_created', {t: title}), 's');
+}
+
+function deleteListing(id) {
+  listings = listings.filter(x => x.id !== id);
+  saveListings(); renderListings();
+  log(t('listing_deleted'), 's');
+}
+
+function renderListings() {
+  const tb = document.querySelector('#marketTable tbody');
+  if (!tb) return;
+  tb.innerHTML = '';
+  if (!listings.length) { tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">' + t('no_listings') + '</td></tr>'; return; }
+  listings.forEach(l => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + l.title + '</td><td>' + (l.desc || '—') + '</td><td>' + l.price + ' USDC</td><td>' + t('w' + l.warranty) + '</td>' +
+      '<td><button class="btn small" onclick="buyListing(' + l.id + ')">' + t('buy') + '</button> ' +
+      '<button class="btn small danger" onclick="deleteListing(' + l.id + ')">' + t('delete') + '</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+async function buyListing(id) {
+  if (!signer) { log(t('metamask_missing'), 'e'); return; }
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  if (!confirm(t('buy_confirm', {t: l.title, p: l.price}))) return;
+  let seller = userAddr; try { if (l.seller && /^0x[0-9a-fA-F]{40}$/.test(l.seller)) seller = ethers.utils.getAddress(l.seller); } catch(e) {}
+  try {
+    log(t('buying'));
+    await createEscrowTx(seller, ethers.utils.parseUnits(String(l.price), 6), l.dur || 30, l.warranty, l.title + (l.desc ? ' — ' + l.desc : ''));
+    listings = listings.filter(x => x.id !== id);
+    saveListings(); renderListings(); refreshAll();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+
+// ================= Helper UI v2 =================
+// tranche rimosse: solo garanzia standard
+function toggleTrancheBox(){}
+function togglePayModel(){}
+function trancheVals(){ return []; }
+function updateTrancheSum(){}
+
+async function createProposalFlow() {
+  try {
+    if (!escrow) { log(t('error', {m: 'connect wallet first'}), 'e'); return; }
+    const buyer = document.getElementById('pBuyer').value.trim();
+    const amt = document.getElementById('pAmount').value;
+    const dur = document.getElementById('pDuration').value;
+    const wt = Number(document.getElementById('pWarranty').value || 0);
+    const descRaw = document.getElementById('pDesc').value || 'proposal';
+    let desc = descRaw;
+
+    if (!/^0x[0-9a-fA-F]{40}$/.test(buyer)) { log(t('invalid_address'), 'e'); return; }
+    if (!amt || Number(amt) <= 0) { log(t('fill_fields'), 'e'); return; }
+    if (wt !== 0 && Number(dur) < 7) { log(t('warranty_min_days'), 'e'); return; }
+    if (wt === 0 && Number(dur) < 3) { log(t('fill_fields'), 'e'); return; }
+    log(t('import_requested'), 'i');
+    const dtEl = document.getElementById('pDelivery'); const dt = dtEl ? Number(dtEl.value) : 0;
+    const chEl = document.getElementById('pChannel'); const ch = chEl ? chEl.value.trim() : '';
+    const tx = await escrow.createProposal(buyer, ethers.utils.parseUnits(String(amt), 6), Number(dur), desc, wt, dt, ch);
+    const rc = await tx.wait();
+    log('ProposalCreated tx: ' + rc.hash, 's');
+    document.getElementById('pBuyer').value = '';
+    document.getElementById('pAmount').value = '';
+    refreshProposals();
+  } catch(e) { log(t('error', {m: e.shortMessage || e.message}), 'e'); }
+}
+
+async function refreshProposals() {
+  try {
+    if (!escrow || !userAddr) return;
+    const count = Number((await escrow.proposalsForBuyerCount(userAddr)).toString());
+    const tb = document.querySelector('#proposalTable tbody');
+    tb.innerHTML = '';
+    const show = Math.min(count, 20);
+    for (let i = 0; i < show; i++) {
+      const p = await escrow.proposalsForBuyer(userAddr, i);
+      const tr = document.createElement('tr');
+      const accepted = p.accepted;
+      tr.innerHTML = '<td>' + p.id.toString() + '</td>'
+        + '<td>' + short(p.seller) + '</td>'
+        + '<td>' + ethers.utils.formatUnits(p.amount, 6) + '</td>'
+        + '<td>' + p.durationDays.toString() + 'd</td>'
+        + '<td>' + t('w' + p.warrantyType.toString()) + '</td>'
+        + '<td>' + (p.description || '') + '</td>'
+        + '<td>' + (accepted ? '<span class="ok">accepted (tx #' + p.txId.toString() + ')</span>' : '<button class="btn small" onclick="acceptProposalFlow(' + p.id.toString() + ')">' + t('accept_proposal') + '</button>') + '</td>';
+      tb.appendChild(tr);
+    }
+    if (show === 0) { tb.innerHTML = '<tr><td colspan="7">' + t('no_proposals') + '</td></tr>'; }
+  } catch(e) { log(t('error', {m: e.shortMessage || e.message}), 'e'); }
+}
+
+async function acceptProposalFlow(id) {
+  try {
+    if (!escrow) return;
+    log(t('import_requested'), 'i');
+    const tx = await escrow.acceptProposal(id);
+    const rc = await tx.wait();
+    log('ProposalAccepted tx: ' + rc.hash, 's');
+    refreshProposals();
+    refreshTxList();
+  } catch(e) { log(t('error', {m: e.shortMessage || e.message}), 'e'); }
+}
+
+function updateDurationHint() {
+  const w = Number(document.getElementById('mWarranty').value);
+  const minDays = (w === 0 ? 3 : 7);
+  const inp = document.getElementById('mDuration');
+  inp.min = minDays;
+  if (Number(inp.value) < minDays) inp.value = minDays;
+  const help = document.getElementById('durHelp');
+  if (help) help.textContent = t('dur_hint', {min: minDays, type: t('w' + w)});
+}
+function toggleHelp(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
+}
+function normalizeAddr(inp) {
+  const v = inp.value.trim();
+  if (/^0x[0-9a-fA-F]{40}$/i.test(v)) {
+    try { inp.value = ethers.utils.getAddress(v); } catch(e) {}
+  }
+}
+
+// ================= Wiring UI =================
+document.getElementById('connectBtn').onclick = connect;
+document.getElementById('gSendBtn').onclick = sendGptok;
+document.getElementById('gImportBtn').onclick = importGptok;
+document.getElementById('clawBtn').onclick = clawback;
+document.getElementById('eApproveBtn').onclick = approveUsdc;
+document.getElementById('eMintBtn').onclick = mintUsdc;
+document.getElementById('eRefreshBtn').onclick = refreshTxList;
+    if (LOCAL_MODE) {
+      const tsb = document.getElementById('eTimeSkipBtn');
+      if (tsb) {
+        tsb.style.display = '';
+        tsb.onclick = async () => {
+          try {
+            const rpc = (m, prm) => fetch('http://127.0.0.1:8545', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', id:1, method:m, params:prm})}).then(r => r.json());
+            await rpc('evm_increaseTime', [34560000]); // 400 giorni
+            await rpc('evm_mine', []);
+            log('\u23E9 Tempo dell' + String.fromCharCode(39) + 'hardhat node avanzato di 400 giorni (test locale). Le deadline passate sono ora completabili.', 's');
+            await refreshTxList();
+          } catch (e) { log('Time skip fallito: ' + friendlyErr(e), 'e'); }
+        };
+      }
+    }
+    document.getElementById('pRefreshBtn').onclick = refreshProposals;
+    document.getElementById('pCreateBtn').onclick = createProposalFlow;
+document.getElementById('mCreateListingBtn').onclick = createListing;
+document.getElementById('refCopyBtn').onclick = () => { const el=document.getElementById('refShareLink'); if(el.value){ el.select(); navigator.clipboard.writeText(el.value); log(t('ref_copied'),'s'); } };
+document.getElementById('refRegisterBtn').onclick = registerReferrer;
+document.getElementById('refWithdrawBtn').onclick = withdrawReferral;
+document.getElementById('refRefreshBtn').onclick = refreshReferral;
+document.getElementById('dOpenBtn').onclick = openDispute;
+document.getElementById('dUploadProofBtn').onclick = uploadVideoProof;
+document.getElementById('dReqBtn').onclick = requestProofFlow;
+document.getElementById('dVerdictBtn').onclick = submitVerdictFlow;
+    document.getElementById('dContestStatusBtn').onclick = contestFromStatus;
+document.getElementById('dContestBtn').onclick = contestVerdictFlow;
+document.getElementById('dStatusBtn').onclick = viewDisputeStatus;
+document.getElementById('dRefreshBtn').onclick = refreshDisputes;
+  document.getElementById('dMedFreeBtn').onclick = openMediationFree;
+  document.getElementById('dRegisterJudgeBtn').onclick = registerAsJudge;
+  document.getElementById('dAutoJudgeBtn').onclick = autoJudge;
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'dispute') refreshDisputes();
+  if (b.dataset.tab === 'referral') refreshReferral();
+    if (b.dataset.tab === 'market') renderListings();
+    if (b.dataset.tab === 'staking') refreshStaking();
+  };
+});
+
+
+// === REFERRAL ===
+let referral;
+function refShareLink() {
+  if (!userAddr) return '';
+  const q = new URLSearchParams();
+  if (LOCAL_MODE) q.set('local', '1');
+  q.set('ref', userAddr);
+  return location.origin + location.pathname + '?' + q.toString();
+}
+async function refreshReferral() {
+  if (!signer || !userAddr) return;
+  try {
+    referral = new ethers.Contract(ADDR.ReferralRegistry, ABIS.ReferralRegistry, signer);
+    const el = document.getElementById('refShareLink');
+    if (el) el.value = refShareLink();
+    const ZERO = '0x0000000000000000000000000000000000000000';
+    const myReferrer = await referral.getReferrer(userAddr);
+    const pending = await referral.getPending(userAddr);
+    const earned = await referral.totalEarned(userAddr);
+    const n = await referral.getTxCount(userAddr);
+    const info = document.getElementById('refInfo');
+    if (info) {
+      let s = '';
+      if (myReferrer && myReferrer !== ZERO) s += t('ref_info_has', {a: short(myReferrer), n: n.toString()}) + ' | ';
+      else s += t('ref_info_no_referrer') + ' | ';
+      s += t('ref_pending', {v: ethers.utils.formatUnits(pending, 6), e: ethers.utils.formatUnits(earned, 6)});
+      info.textContent = s;
+    }
+  } catch(e) { /* contratto referral non ancora deployato: ignora */ }
+}
+async function registerReferrer() {
+  const _rb = document.getElementById('refRegisterBtn'); if (_rb) _rb.classList.remove('blink');
+  try {
+    if (!referral) { log(t('error', {m: friendlyErr(new Error('connect first'))}), 'e'); return; }
+    const addr = document.getElementById('refReferrer').value.trim();
+    if (!ethers.utils.isAddress(addr)) { log(t('ref_invalid_err'), 'e'); return; }
+    if (addr.toLowerCase() === userAddr.toLowerCase()) { log(t('ref_self_err'), 'e'); return; }
+    const tx = await referral.registerReferral(addr);
+    log('tx: ' + tx.hash);
+    await tx.wait();
+    log(t('ref_registered_ok'), 's');
+    refreshReferral();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+async function withdrawReferral() {
+  try {
+    if (!referral) return;
+    const tx = await referral.withdraw();
+    await tx.wait();
+    log(t('ref_withdraw_ok'), 's');
+    refreshReferral();
+  } catch(e) { log(t('error', {m: friendlyErr(e)}), 'e'); }
+}
+(function(){
+  const r = new URLSearchParams(location.search).get('ref');
+  if (r && ethers.utils.isAddress(r)) {
+    setTimeout(() => {
+      const navBtn = document.querySelector('nav button[data-tab="referral"]');
+      if (navBtn) navBtn.click();
+      const el = document.getElementById('refReferrer');
+      if (el) el.value = r;
+      const reg = document.getElementById('refRegisterBtn');
+      if (reg) reg.classList.add('blink');
+      log(t('ref_invited_msg'), 's');
+    }, 800);
+  }
+})();
+// auto-connect se già autorizzato
+if (window.ethereum) {
+  if (LOCAL_MODE) {
+  connect(); // auto-connect al caricamento in modalita' locale
+} else {
+  ethereum.request({ method: 'eth_accounts' }).then(acc => { if (acc.length) connect(); });
+}
+  ethereum.on('accountsChanged', () => location.reload());
+  ethereum.on('chainChanged', () => location.reload());
+}
+applyLang();
+log(t('loaded_msg'));
+
+// === STAKING ===
+async function refreshStaking() {
+  const el = document.getElementById('stInfo');
+  if (!staking) { if (el) el.textContent = 'StakingPool non configurato (indirizzo vuoto in ADDR)'; return; }
+  try {
+    const [st, rate, funded, pending, apr] = await Promise.all([
+      staking.stakeOf(userAddr), staking.rewardRate(), staking.rewardPoolFunded(),
+      staking.pendingRewards(userAddr), staking.estimatedAprBps()
+    ]);
+    if (el) el.textContent = 'Stake: ' + ethers.utils.formatUnits(st,18).slice(0,12) + ' GPTOK | Da riscuotere: ' + ethers.utils.formatUnits(pending,18).slice(0,10) + ' GPTOK | Reward rate: ' + ethers.utils.formatUnits(rate,18).slice(0,8) + '/s | APR stimato: ' + (Number(apr)/100).toFixed(2) + '%';
+  } catch(e) { log(t('error',{m:friendlyErr(e)}),'e'); }
+}
+document.getElementById('stStakeBtn').onclick = async () => {
+  try {
+    const amt = ethers.utils.parseEther(document.getElementById('stAmount').value || '0');
+    if (amt.isZero()) { log('Inserisci una quantita > 0','e'); return; }
+    await gptok.approve(ADDR.StakingPool, amt);
+    await staking.stake(amt);
+    log('Stake effettuato','s');
+    await refreshStaking();
+  } catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+};
+document.getElementById('stClaimBtn').onclick = async () => {
+  try { await staking.claim(); log('Ricompense riscosse','s'); await refreshStaking(); }
+  catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+};
+document.getElementById('stWithdrawBtn').onclick = async () => {
+  try {
+    const st = await staking.stakeOf(userAddr);
+    if (st.isZero()) { log('Niente in stake','e'); return; }
+    await staking.withdraw(st);
+    log('Stake ritirato','s');
+    await refreshStaking();
+  } catch(e){ log(t('error',{m:friendlyErr(e)}),'e'); }
+};
+document.getElementById('stRefreshBtn').onclick = () => refreshStaking();
+
+function updateDeliveryHint(){
+  try{
+    var m=document.getElementById('mDelivery'), p=document.getElementById('pDelivery');
+    var el=m||p; if(!el) return;
+    var v=Number(el.value);
+    var box=document.getElementById('deliveryHint');
+    if(!box){ box=document.createElement('div'); box.id='deliveryHint'; box.className='hint'; var sec=el.closest('section')||document.body; sec.insertBefore(box, sec.firstChild.nextSibling); }
+    box.textContent = t('dh'+v);
+  }catch(e){}
+}
+</script>
+</body>
+</html>

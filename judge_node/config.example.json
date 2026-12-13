@@ -1,0 +1,20 @@
+{
+  "rpc": "http://127.0.0.1:8545",
+  "escrowAddress": "0x_INDIRIZZO_ESCROW",
+  "minerRegistryAddress": "0x_INDIRIZZO_MINERREGISTRY",
+  "judgePrivateKey": "0x_tua_CHIAVE_PRIVATA_GIUDICE",
+  "gpuInfo": "gptok-judge-node/1.0",
+  "aiMode": "mock",
+  "aiEndpoint": "http://127.0.0.1:11434/v1/chat/completions",
+  "aiModel": "llama3:8b",
+  "aiApiKey": "",
+  "aiTimeoutMs": 120000,
+  "pollSeconds": 30,
+  "lookbackBlocks": 5000,
+  "heartbeatMinutes": 60,
+  "requestProofIfEmpty": true,
+  "waitProofHours": 0,
+  "fetchProofs": false,
+  "decryptProofs": false,
+  "ipfsGateway": "https://ipfs.io"
+}
