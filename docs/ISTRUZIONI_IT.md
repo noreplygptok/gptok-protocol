@@ -5,7 +5,7 @@
 ---
 > 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
 > 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me
+> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. COS'È GPTOK
 
@@ -228,7 +228,7 @@ Chi trova una vulnerabilità nei contratti **prima del lancio mainnet** viene ri
 | Media    | 10.000 GPTOK    |
 | Bassa    | 1.000 GPTOK     |
 
-Segnalazioni / Reports: **gptok-mail@proton.me**
+Segnalazioni / Reports: **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
 
 Le ricompense sono pagabili **solo dopo il lancio mainnet**. Pagina pubblica: BUG_BOUNTY.html (già online).
 
