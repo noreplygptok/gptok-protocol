@@ -45,6 +45,10 @@ node scripts/e2e_3utenti.js   (terminale 2)
 - Bug bounty: [BUG_BOUNTY.md](docs/BUG_BOUNTY.md)
 - Tech doc: [TECH_DOC.md](docs/TECH_DOC.md)
 
+## Community
+
+- 📣 Canale Telegram ufficiale: https://t.me/GPTOK_official
+- ✉️ Contatti: gptok-mail@proton.me
 ## Licenza
 
 MIT
