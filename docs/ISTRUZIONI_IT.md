@@ -1,11 +1,9 @@
 # GPTOK — ISTRUZIONI UFFICIALI (ITALIANO — APPROVATO)
 
-> Versione: 2026-12-13 — UFFICIALE — contiene TUTTE le correzioni concordate in chat.
+> Stato: BOZZA. Da pubblicare solo dopo approvazione dell'utente.
+> Versione: 2026-12-11 — contiene TUTTE le correzioni concordate in chat.
 
 ---
-> 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
-> 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. COS'È GPTOK
 
@@ -23,7 +21,7 @@ In una frase: **chi vende pubblica una proposta, chi compra paga, i soldi restan
 
 1. **Il VENDITORE prepara la proposta**: cosa vende, prezzo, condizioni, tempo di spedizione.
 2. **L'ACQUIRENTE vede la proposta e la accetta**: paga. I soldi finiscono nell'escrow (contratto), bloccati.
-   In questo momento viene **detratta dall'escrow la fee di sistema: 2% del valore dell'ordine, minimo 3 USDT, massimo 15 USDT** (+10% ogni 4 anni: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **È l'unica fee del progetto sull'ordine**: dopo l'accettazione non si paga più nulla, a meno che non entrino dispute.
+   In questo momento viene **detratta dall'escrow la fee di sistema: 2% del valore dell'ordine, minimo 3 USDC, massimo 15 USDC** (+10% ogni 4 anni: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **È l'unica fee del progetto sull'ordine**: dopo l'accettazione non si paga più nulla, a meno che non entrino dispute.
 3. **Il venditore spedisce** e carica il **tracking number** nel terminale (vedi sezione 2-ter).
 4. **L'acquirente riceve** il pacco.
 5. **Tutto bene? Fine.** Se nessuno apre una disputa (l'acquirente conferma la consegna oppure scadono i tempi previsti dalla proposta), **i fondi rimasti nell'escrow vanno automaticamente al venditore**. La fee di sistema (punto 2) è già stata detratta al momento dell'accettazione: qui il contratto non trattiene nulla, sblocca e basta.
@@ -34,20 +32,6 @@ I video **non si caricano mai per un ordine che va bene**: costano spazio e temp
 - **Venditore**: video della spedizione — prodotto, sigillaggio, etichetta della spedizione.
 - **Acquirente**: video dell'apertura del pacco — video continuo, senza tagli, dal pacco sigillato al contenuto completo.
 - I giudici guardano QUEI video: sono la prova principale. Chi apre il passaggio senza caricare la propria prova perde in automatico.
-
-### I TIPI DI CONSEGNA (la prova cambia in base a cosa vendi)
-
-Ogni vendita dichiara il **tipo di consegna**, e la prova che i giudici vedranno cambia di conseguenza:
-
-| Tipo di consegna | Prova richiesta | Garanzia | Come decide una disputa |
-|---|---|---|---|
-| **Spedizione fisica** | Video dell'imballo+spedizione (venditore) + video dell'apertura (acquirente) | Merce conforme alla descrizione | I video sono la prova principale |
-| **Codice digitale** (licenze software, chiavi, accessi) | Il venditore pubblica il codice nelle note della transazione; l'acquirente lo testa entro la scadenza | Validità e funzionamento del codice | La validità del codice (test documentato) decide |
-| **Consegna a mano** | Test di funzionamento dal vivo tra le parti | Solo il funzionamento (niente resi per "ho cambiato idea") | Il giudice verifica la prova del test |
-
-Il tipo di consegna e il canale (email, WhatsApp, Telegram, a mano, corriere) sono registrati **on-chain** nella transazione: giudici e acquirente possono leggerli in qualsiasi momento.
-
-**Regola d'oro: la garanzia segue il tipo di consegna.** Un codice software non si "rispedisce rotto": si verifica che funzioni. Un oggetto fisico viaggia protetto: il video decide. La consegna a mano si testa sul posto: la garanzia copre solo il funzionamento.
 
 ---
 
@@ -152,13 +136,13 @@ PROBLEMA sull'acquisto
 [1] MEDIAZIONE AI GRATUITA (sezione 4) ──→ entrambe accettano? ──→ CASO CHIUSO, fee zero
         │ una parte rifiuta
         ▼
-[2] PRIMO GRADO: 5 giudici (AI 8B) ── fee: minimo 5 USDT o 3% dell'ordine
+[2] PRIMO GRADO: 5 giudici (AI 8B) ── fee: minimo 5 USDC o 3% dell'ordine
         │ verdetto dei 5 giudici
         ▼
 [3] CONTESTI il verdetto? ── no ──→ verdetto DEFINITIVO, i fondi vanno dove deciso
         │ sì (apri appello)
         ▼
-[4] APPELLO: altri 5 giudici (AI ~27B) ── fee: minimo 15 USDT o 5% dell'ordine
+[4] APPELLO: altri 5 giudici (AI ~27B) ── fee: minimo 15 USDC o 5% dell'ordine
         │
         ▼
 [5] VERDETTO D'APPELLO = DEFINITIVO. Nessuna altra possibilità. Fine.
@@ -166,21 +150,21 @@ PROBLEMA sull'acquisto
 
 ### GRADINO 1 — PRIMO GRADO (5 giudici, modello AI 8B)
 
-- **Da dove esce la fee:** direttamente **dall'escrow**. La fee (**minimo 5 USDT o 3% del valore dell'ordine**) viene detratta dai fondi dell'ordine: l'escrow si riduce di questo importo e il resto segue il verdetto. Conviene aprire contenziosi solo quando si ha ragione: la fee è un costo in più.
+- **Da dove esce la fee:** direttamente **dall'escrow**. La fee (**minimo 5 USDC o 3% del valore dell'ordine**) viene detratta dai fondi dell'ordine: l'escrow si riduce di questo importo e il resto segue il verdetto. Conviene aprire contenziosi solo quando si ha ragione: la fee è un costo in più.
 - **Cosa succede:** il sistema pesca **5 giudici** dalla community (pesati per reputazione oggettiva). Ognuno analizza le prove: proposta, condizioni, video della spedizione, video dell'apertura del pacco, messaggi tra le parti.
 - **Come si decide:** i 5 verdetti del modello vengono raccolti; prevale la maggioranza. Il contratto esegue il verdetto: i fondi dell'escrow vanno al venditore o tornano all'acquirente secondo la decisione.
 - **Ricompensa giudici:** 100 GPTOK divisi tra i 5 (20 a testa), pesati per reputazione.
 
 ### GRADINO 2 — APPELLO (altri 5 giudici, modello AI ~27B)
 
-- **Da dove esce la fee:** direttamente **dall'escrow**. La fee (**minimo 15 USDT o 5% del valore dell'ordine**) viene detratta dai fondi dell'ordine.
+- **Da dove esce la fee:** direttamente **dall'escrow**. La fee (**minimo 15 USDC o 5% del valore dell'ordine**) viene detratta dai fondi dell'ordine.
 - **Cosa cambia rispetto al primo grado:** il caso va ad **altri 5 giudici diversi**, che usano un **modello AI più potente (~27B parametri)**: capiscono di più, analizzano le prove in profondità maggiore. È come passare da un tribunale di pace a una corte d'appello.
 - **Ricompensa giudici:** più alta dei giudici di primo grado (proposta: 250 GPTOK divisi tra i 5, 50 a testa) — perché far girare un modello 27B costa di più in GPU.
 - **Il verdetto d'appello è DEFINITIVO.** Non esiste un terzo grado: questo chiude il caso e il contratto esegue.
 
 ### REGOLE D'ORO (per non farsi male)
 
-1. **Le fee non si pagano a parte: vengono sempre detratte dall'escrow.** Fee di sistema: 2% (minimo 3 USDT, massimo 15 USDT) una sola volta, all'accettazione della proposta. Poi solo se entrano dispute: mediazione gratis, primo grado minimo 5 USDT o 3%, appello minimo 15 USDT o 5%.
+1. **Le fee non si pagano a parte: vengono sempre detratte dall'escrow.** Fee di sistema: 2% (minimo 3 USDC, massimo 15 USDC) una sola volta, all'accettazione della proposta. Poi solo se entrano dispute: mediazione gratis, primo grado minimo 5 USDC o 3%, appello minimo 15 USDC o 5%.
 2. **Le fee si pagano in GPTOK o USDC?** — asset con cui è fissato il prezzo della proposta (decide il venditore quando crea la proposta).
 3. **Le prove video sono obbligatorie.** Chi non le carica perde in automatico: i giudici decidono contro chi non prova la propria versione.
 4. **L'appello si apre SOLO se si contesta il primo verdetto.** Se il verdetto ti sta bene, non pagare l'appello.
@@ -190,10 +174,10 @@ PROBLEMA sull'acquisto
 
 | Passaggio | Fee (detratta dall'escrow) | Giudici | Modello AI | Ricompensa totale |
 |-----------|----------------------------|---------|------------|-------------------|
-| Accettazione | 2% (min 3 USDT, max 15 USDT) | nessuno | — | — |
+| Accettazione | 2% (min 3 USDC, max 15 USDC) | nessuno | — | — |
 | Mediazione | 0 | nessuno | 8B (solo proposta) | — |
-| Primo grado | minimo 5 USDT o 3% | 5 | 8B | 100 GPTOK |
-| Appello | minimo 15 USDT o 5% | 5 (diversi) | ~27B | 250 GPTOK (proposta) |
+| Primo grado | minimo 5 USDC o 3% | 5 | 8B | 100 GPTOK |
+| Appello | minimo 15 USDC o 5% | 5 (diversi) | ~27B | 250 GPTOK (proposta) |
 
 ---
 
@@ -228,19 +212,17 @@ Chi trova una vulnerabilità nei contratti **prima del lancio mainnet** viene ri
 | Media    | 10.000 GPTOK    |
 | Bassa    | 1.000 GPTOK     |
 
-Segnalazioni / Reports: **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
-
 Le ricompense sono pagabili **solo dopo il lancio mainnet**. Pagina pubblica: BUG_BOUNTY.html (già online).
 
 ---
 
 ## 9. IL TOKEN GPTOK
 
-- **Supply massima: 100.000.000 GPTOK** (100 milioni). Prezzo di riferimento al lancio: 0,10 USDT → capitalizzazione 10 milioni di USDT.
-- **Destinazione delle fee (opzione C — mista):** il 50% delle fee (in GPTOK, dopo conversione da USDT) viene **BRUCIATO** (aumenta la scarsità → il token vale di più); il 50% va nella **TESORERIA del progetto** (sviluppo, marketing, liquidità).
+- **Supply massima: 100.000.000 GPTOK** (100 milioni). Prezzo di riferimento al lancio: 0,10 USDC → capitalizzazione 10 milioni di USDC.
+- **Destinazione delle fee (opzione C — mista):** il 50% delle fee (in GPTOK, dopo conversione da USDC) viene **BRUCIATO** (aumenta la scarsità → il token vale di più); il 50% va nella **TESORERIA del progetto** (sviluppo, marketing, liquidità).
 - **Fondatore: 15% della supply (15.000.000 GPTOK), con VESTING obbligatorio scritto nel contratto**: il wallet del fondatore può sbloccare e vendere **al massimo il 5% della supply all'anno** (5.000.000 GPTOK/anno, sbloccati dal contratto on-chain, non dal fondatore). Il contratto VIETA il resto: tecnicamente non può vendere di più. Questo rende la detenzione del fondatore trasparente e non perseguibile: niente vendita massiva, niente pump, tutto pubblico e verificabile on-chain.
 - GPTOK è il **token del progetto**: serve per **ricompense** (giudici, referral, bounty).
-- Prezzo di riferimento al lancio: 0,10 USDT per GPTOK (valore indicativo; il prezzo vero lo decide il mercato).
+- Prezzo di riferimento al lancio: 0,10 USDC per GPTOK (valore indicativo; il prezzo vero lo decide il mercato).
 - GPTOK non è la moneta con cui l'acquirente paga il venditore: in escrow circola l'asset con cui il venditore ha fissato il prezzo della proposta.
 - GPTOK guadagna valore solo per **scarsità e domanda**: più il progetto cresce, più GPTOK viene richiesto (ricompense, bounty, future utility) e meno ce ne sono in circolazione.
 
@@ -264,9 +246,9 @@ Le ricompense sono pagabili **solo dopo il lancio mainnet**. Pagina pubblica: BU
 
 **L'acquirente può ricevere la merce e non pagare?** No: i soldi sono già nell'escrow prima della spedizione.
 
-**Quanto mi costa comprare/vendere?** Una sola fee di sistema: 2% (minimo 3 USDT, massimo 15 USDT), detratta dall'escrow quando accetti la proposta. Poi basta, a meno che non entrino dispute.
+**Quanto mi costa comprare/vendere?** Una sola fee di sistema: 2% (minimo 3 USDC, massimo 15 USDC), detratta dall'escrow quando accetti la proposta. Poi basta, a meno che non entrino dispute.
 
-**Quanto mi costa aprire una disputa?** Minimo 5 USDT o 3% (primo grado), detratti dall'escrow. Appello: minimo 15 USDT o 5%, sempre detratti dall'escrow.
+**Quanto mi costa aprire una disputa?** Minimo 5 USDC o 3% (primo grado), detratti dall'escrow. Appello: minimo 15 USDC o 5%, sempre detratti dall'escrow.
 
 **Cosa succede se il venditore non vuole la merce di ritorno?** Dichiara "rinuncio alla merce", l'acquirente riprende subito i soldi e tiene la merce.
 

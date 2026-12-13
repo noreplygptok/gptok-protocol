@@ -3,9 +3,6 @@
 > Versión: 2026-12-11 — contiene TODAS las correcciones acordadas en el chat.
 
 ---
-> 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
-> 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. QUÉ ES GPTOK
 
@@ -23,7 +20,7 @@ En una frase: **el vendedor publica una oferta, el comprador paga, el dinero que
 
 1. **El VENDEDOR prepara la oferta**: qué vende, precio, condiciones, tiempo de envío.
 2. **El COMPRADOR ve la oferta y la acepta**: paga. El dinero va al escrow (contrato), bloqueado.
-   En este momento se **deduce del escrow la comisión del sistema: 2% del valor del pedido, mínimo 3 USDT, máximo 15 USDT** (+10% cada 4 años: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **Es la ÚNICA comisión del proyecto sobre el pedido**: tras la aceptación ya no se paga nada más, salvo que se abra una disputa.
+   En este momento se **deduce del escrow la comisión del sistema: 2% del valor del pedido, mínimo 3 USDC, máximo 15 USDC** (+10% cada 4 años: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **Es la ÚNICA comisión del proyecto sobre el pedido**: tras la aceptación ya no se paga nada más, salvo que se abra una disputa.
 3. **El vendedor envía** y sube el **número de seguimiento** en el terminal (ver sección 2-ter).
 4. **El comprador recibe** el paquete.
 5. **¿Todo bien? Fin.** Si nadie abre una disputa (el comprador confirma la entrega o expiran los plazos de la oferta), **los fondos restantes del escrow van automáticamente al vendedor**. La comisión del sistema (punto 2) ya se dedujo en la aceptación: aquí el contrato no retiene nada, solo libera.
@@ -34,20 +31,6 @@ Los vídeos **nunca se suben para un pedido que va bien**: cuestan espacio y tie
 - **Vendedor**: vídeo del envío — producto, sellado, etiqueta de envío.
 - **Comprador**: vídeo de apertura del paquete — vídeo continuo, sin cortes, desde el paquete sellado hasta el contenido completo.
 - Los jueces ven ESEOS vídeos: son la prueba principal. Quien abre el paso sin subir su prueba pierde automáticamente.
-
-### TIPOS DE ENTREGA (la prueba cambia segun lo que vendes)
-
-Cada venta declara el **tipo de entrega**, y la prueba que veran los jueces cambia en consecuencia:
-
-| Tipo de entrega | Prueba requerida | Garantia | Como decide una disputa |
-|---|---|---|---|
-| **Envio fisico** | Video del embalaje+envio (vendedor) + video de apertura (comprador) | Mercancia conforme a la descripcion | Los videos son la prueba principal |
-| **Codigo digital** (licencias de software, claves, accesos) | El vendedor publica el codigo en las notas de la transaccion; el comprador lo prueba antes del plazo | Validez y funcionamiento del codigo | La validez del codigo (prueba documentada) decide |
-| **Entrega en mano** | Prueba de funcionamiento en vivo entre las partes | Solo el funcionamiento (sin devoluciones por "cambio de opinion") | El juez verifica la prueba del test |
-
-El tipo de entrega y el canal (email, WhatsApp, Telegram, en mano, mensajeria) quedan registrados **on-chain** en la transaccion: jueces y comprador pueden leerlos en cualquier momento.
-
-**Regla de oro: la garantia sigue al tipo de entrega.** Un codigo de software no se "devuelve roto": se verifica que funciona. Un objeto fisico viaja protegido: el video decide. La entrega en mano se prueba en el acto: la garantia cubre solo el funcionamiento.
 
 ---
 
@@ -154,13 +137,13 @@ PROBLEMA en la compra
 [1] MEDIACIÓN IA GRATUITA (sección 4) ──→ ¿ambos aceptan? ──→ CASO CERRADO, comisión cero
         │ una parte rechaza
         ▼
-[2] PRIMER GRADO: 5 jueces (IA 8B) ── comisión: mínimo 5 USDT o 3% del pedido
+[2] PRIMER GRADO: 5 jueces (IA 8B) ── comisión: mínimo 5 USDC o 3% del pedido
         │ veredicto de los 5 jueces
         ▼
 [3] ¿IMPUGNAS el veredicto? ── no ──→ veredicto DEFINITIVO, los fondos van donde se decidió
         │ sí (abres apelación)
         ▼
-[4] APELACIÓN: otros 5 jueces (IA ~27B) ── comisión: mínimo 15 USDT o 5% del pedido
+[4] APELACIÓN: otros 5 jueces (IA ~27B) ── comisión: mínimo 15 USDC o 5% del pedido
         │
         ▼
 [5] VEREDICTO DE APELACIÓN = DEFINITIVO. Sin más posibilidades. Fin.
@@ -168,21 +151,21 @@ PROBLEMA en la compra
 
 ### ESCALÓN 1 — PRIMER GRADO (5 jueces, modelo IA 8B)
 
-- **De dónde sale la comisión:** directamente **del escrow**. La comisión (**mínimo 5 USDT o 3% del valor del pedido**) se deduce de los fondos del pedido: el escrow se reduce en ese importe y el resto sigue el veredicto. Conviene abrir contenciosos solo cuando se tiene razón: la comisión es un coste extra.
+- **De dónde sale la comisión:** directamente **del escrow**. La comisión (**mínimo 5 USDC o 3% del valor del pedido**) se deduce de los fondos del pedido: el escrow se reduce en ese importe y el resto sigue el veredicto. Conviene abrir contenciosos solo cuando se tiene razón: la comisión es un coste extra.
 - **Qué pasa:** el sistema saca **5 jueces** de la comunidad (ponderados por reputación objetiva). Cada uno analiza las pruebas: oferta, condiciones, vídeo del envío, vídeo de apertura del paquete, mensajes entre las partes.
 - **Cómo se decide:** se recogen los 5 veredictos del modelo; prevalece la mayoría. El contrato ejecuta el veredicto: los fondos del escrow van al vendedor o vuelven al comprador según la decisión.
 - **Recompensa de los jueces:** 100 GPTOK divididos entre los 5 (20 cada uno), ponderados por reputación.
 
 ### ESCALÓN 2 — APELACIÓN (otros 5 jueces, modelo IA ~27B)
 
-- **De dónde sale la comisión:** directamente **del escrow**. La comisión (**mínimo 15 USDT o 5% del valor del pedido**) se deduce de los fondos del pedido.
+- **De dónde sale la comisión:** directamente **del escrow**. La comisión (**mínimo 15 USDC o 5% del valor del pedido**) se deduce de los fondos del pedido.
 - **Qué cambia respecto al primer grado:** el caso va a **otros 5 jueces distintos**, que usan un **modelo IA más potente (~27B de parámetros)**: entienden más, analizan las pruebas con mayor profundidad. Es como pasar de un juzgado de paz a un tribunal de apelación.
 - **Recompensa de los jueces:** mayor que la de los jueces de primer grado (propuesta: 250 GPTOK divididos entre los 5, 50 cada uno) — porque ejecutar un modelo 27B cuesta más GPU.
 - **El veredicto de apelación es DEFINITIVO.** No existe un tercer escalón: esto cierra el caso y el contrato ejecuta.
 
 ### REGLAS DE ORO (para no hacerse daño)
 
-1. **Las comisiones no se pagan aparte: siempre se deducen del escrow.** Comisión del sistema: 2% (mínimo 3 USDT, máximo 15 USDT) una sola vez, en la aceptación de la oferta. Luego solo si se abren disputas: mediación gratis, primer grado mínimo 5 USDT o 3%, apelación mínimo 15 USDT o 5%.
+1. **Las comisiones no se pagan aparte: siempre se deducen del escrow.** Comisión del sistema: 2% (mínimo 3 USDC, máximo 15 USDC) una sola vez, en la aceptación de la oferta. Luego solo si se abren disputas: mediación gratis, primer grado mínimo 5 USDC o 3%, apelación mínimo 15 USDC o 5%.
 2. **¿Se pagan las comisiones en GPTOK o USDC?** — el activo con el que se fija el precio de la oferta (lo decide el vendedor al crear la oferta).
 3. **Las pruebas en vídeo son obligatorias.** Quien no las sube pierde automáticamente: los jueces deciden contra quien no prueba su versión.
 4. **La apelación se abre SOLO si se impugna el primer veredicto.** Si el veredicto te sirve, no pagues la apelación.
@@ -192,10 +175,10 @@ PROBLEMA en la compra
 
 | Paso | Comisión (deducida del escrow) | Jueces | Modelo IA | Recompensa total |
 |-----------|----------------------------|---------|------------|-------------------|
-| Aceptación | 2% (mín 3 USDT, máx 15 USDT) | ninguno | — | — |
+| Aceptación | 2% (mín 3 USDC, máx 15 USDC) | ninguno | — | — |
 | Mediación | 0 | ninguno | 8B (solo propuesta) | — |
-| Primer grado | mínimo 5 USDT o 3% | 5 | 8B | 100 GPTOK |
-| Apelación | mínimo 15 USDT o 5% | 5 (distintos) | ~27B | 250 GPTOK (propuesta) |
+| Primer grado | mínimo 5 USDC o 3% | 5 | 8B | 100 GPTOK |
+| Apelación | mínimo 15 USDC o 5% | 5 (distintos) | ~27B | 250 GPTOK (propuesta) |
 
 ---
 
@@ -230,19 +213,17 @@ Quien encuentre una vulnerabilidad en los contratos **antes del lanzamiento main
 | Media    | 10.000 GPTOK    |
 | Baja     | 1.000 GPTOK     |
 
-Segnalazioni / Reports: **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
-
 Las recompensas se pagan **solo después del lanzamiento mainnet**. Página pública: BUG_BOUNTY.html (ya en línea).
 
 ---
 
 ## 9. EL TOKEN GPTOK
 
-- **Suministro máximo: 100.000.000 GPTOK** (100 millones). Precio de referencia en el lanzamiento: 0,10 USDT → capitalización 10 millones de USDT.
-- **Destino de las comisiones (opción C — mixta):** el 50% de las comisiones (en GPTOK, tras conversión desde USDT) se **QUEMA** (aumenta la escasez → el token vale más); el 50% va a la **TESORERÍA del proyecto** (desarrollo, marketing, liquidez).
+- **Suministro máximo: 100.000.000 GPTOK** (100 millones). Precio de referencia en el lanzamiento: 0,10 USDC → capitalización 10 millones de USDC.
+- **Destino de las comisiones (opción C — mixta):** el 50% de las comisiones (en GPTOK, tras conversión desde USDC) se **QUEMA** (aumenta la escasez → el token vale más); el 50% va a la **TESORERÍA del proyecto** (desarrollo, marketing, liquidez).
 - **Fundador: 15% del suministro (15.000.000 GPTOK), con VESTING obligatorio escrito en el contrato**: el wallet del fundador puede desbloquear y vender **como máximo el 5% del suministro al año** (5.000.000 GPTOK/año, desbloqueados por el contrato on-chain, no por el fundador). El contrato PROHÍBE el resto: técnicamente no puede vender más. Esto hace que la tenencia del fundador sea transparente y no perseguible: sin ventas masivas, sin pump, todo público y verificable on-chain.
 - GPTOK es el **token del proyecto**: sirve para **recompensas** (jueces, referidos, bounty).
-- Precio de referencia en el lanzamiento: 0,10 USDT por GPTOK (valor indicativo; el precio real lo decide el mercado).
+- Precio de referencia en el lanzamiento: 0,10 USDC por GPTOK (valor indicativo; el precio real lo decide el mercado).
 - GPTOK no es la moneda con la que el comprador paga al vendedor: en el escrow circula el activo con el que el vendedor fijó el precio de la oferta.
 - GPTOK gana valor solo por **escasez y demanda**: cuanto más crece el proyecto, más GPTOK se requiere (recompensas, bounty, futura utilidad) y menos hay en circulación.
 
@@ -266,9 +247,9 @@ Las recompensas se pagan **solo después del lanzamiento mainnet**. Página púb
 
 **¿Puede el comprador recibir la mercancía y no pagar?** No: el dinero ya está en el escrow antes del envío.
 
-**¿Cuánto me cuesta comprar/vender?** Una sola comisión del sistema: 2% (mínimo 3 USDT, máximo 15 USDT), deducida del escrow al aceptar la oferta. Luego ya está, salvo que se abran disputas.
+**¿Cuánto me cuesta comprar/vender?** Una sola comisión del sistema: 2% (mínimo 3 USDC, máximo 15 USDC), deducida del escrow al aceptar la oferta. Luego ya está, salvo que se abran disputas.
 
-**¿Cuánto me cuesta abrir una disputa?** Mínimo 5 USDT o 3% (primer grado), deducidos del escrow. Apelación: mínimo 15 USDT o 5%, siempre deducidos del escrow.
+**¿Cuánto me cuesta abrir una disputa?** Mínimo 5 USDC o 3% (primer grado), deducidos del escrow. Apelación: mínimo 15 USDC o 5%, siempre deducidos del escrow.
 
 **¿Qué pasa si el vendedor no quiere la mercancía devuelta?** Declara "renuncio a la mercancía", el comprador recupera inmediatamente el dinero y se queda la mercancía.
 

@@ -1,11 +1,8 @@
 # GPTOK — OFFIZIELLE ANLEITUNG (DEUTSCH — GENEHMIGT)
 
-> Version: 2026-12-13 — OFFICIAL
+> Version: 2026-12-11 — enthält ALLE im Chat vereinbarten Korrekturen.
 
 ---
-> 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
-> 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. WAS IST GPTOK
 
@@ -23,7 +20,7 @@ In einem Satz: **Der Verkäufer veröffentlicht ein Angebot, der Käufer zahlt, 
 
 1. **Der VERKÄUFER bereitet das Angebot vor**: was er verkauft, Preis, Bedingungen, Versandzeit.
 2. **Der KÄUFER sieht das Angebot und nimmt es an**: zahlt. Das Geld geht in den Treuhand-Vertrag (Escrow), gesperrt.
-   In diesem Moment wird **die Systemgebühr vom Escrow abgezogen: 2% des Bestellwerts, mindestens 3 USDT, maximal 15 USDT** (+10% alle 4 Jahre: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **Dies ist die EINZIGE Projektgebühr auf die Bestellung**: nach der Annahme zahlt man nichts mehr, außer es wird ein Streitfall eröffnet.
+   In diesem Moment wird **die Systemgebühr vom Escrow abgezogen: 2% des Bestellwerts, mindestens 3 USDC, maximal 15 USDC** (+10% alle 4 Jahre: 2026–2029: 2% → 2030–2033: 2,2% → 2034–2037: 2,42%). **Dies ist die EINZIGE Projektgebühr auf die Bestellung**: nach der Annahme zahlt man nichts mehr, außer es wird ein Streitfall eröffnet.
 3. **Der Verkäufer versendet** und lädt die **Sendungsverfolgungsnummer** in das Terminal hoch (siehe Abschnitt 2-ter).
 4. **Der Käufer erhält** das Paket.
 5. **Alles in Ordnung? Ende.** Wenn niemand einen Streitfall eröffnet (der Käufer bestätigt die Lieferung oder die Fristen des Angebots laufen ab), **gehen die verbleibenden Escrow-Gelder automatisch an den Verkäufer**. Die Systemgebühr (Punkt 2) wurde bei der Annahme bereits abgezogen: hier behält der Vertrag nichts ein, er gibt einfach frei.
@@ -34,20 +31,6 @@ Videos werden **niemals für eine Bestellung hochgeladen, die gut läuft**: sie 
 - **Verkäufer**: Versendungsvideo — Produkt, Versiegelung, Versandlabel.
 - **Käufer**: Auspackvideo — durchgehendes Video ohne Schnitte, vom versiegelten Paket bis zum vollständigen Inhalt.
 - Die Richter sehen SIEH videos: das sind die Hauptbeweise. Wer eine Stufe eröffnet, ohne seinen Beweis hochzuladen, verliert automatisch.
-
-### LIEFERUNGSTYPEN (der Beweis hangt davon ab, was du verkaufst)
-
-Jeder Verkauf deklariert seinen **Lieferungstyp**, und der Beweis, den die Richter sehen, ändert sich entsprechend:
-
-| Lieferungstyp | Erforderlicher Beweis | Garantie | Wie ein Streitfall entschieden wird |
-|---|---|---|---|
-| **Physischer Versand** | Video der Verpackung+Versand (Verkaeufer) + Video der Offenung (Kaeufer) | Ware entspricht Beschreibung | Videos sind der Hauptbeweis |
-| **Digitaler Code** (Softwarelizenzen, Schluessel, Zugänge) | Der Verkaeufer posted den Code in den Transaktionsnotizen; der Kaeufer testet ihn bis zur Frist | Gueltigkeit und Funktion des Codes | Die Gueltigkeit des Codes (dokumentierter Test) entscheidet |
-| **Uebergabe in Handen** | Live-Funktionstest zwischen den Parteien | Nur Funktion (keine Ruegabe bei "Andersmeinung") | Der Richter prueft den Testbeweis |
-
-Der Lieferungs- und Kanal (E-Mail, WhatsApp, Telegram, Hand, Paketdienst) werden **on-chain** in der Transaktion gespeichert: Richter und Kaeufer koennen sie jederzeit lesen.
-
-**Goldene Regel: Die Garantie folgt dem Lieferungsyp.** Ein Softwarecode wird nicht "kaputt zurueckgesendet": er wird auf Funktion geprueft. Ein physischer Artikel wird geschuetzt versendet: das Video entscheidet. Die Uebergabe in Handen wird vor Ort getestet: die Garantie deckt nur die Funktion ab.
 
 ---
 
@@ -154,13 +137,13 @@ PROBLEM bei der Bestellung
 [1] KOSTENLOSE KI-MEDIATION (Abschnitt 4) ──→ nehmen beide an? ──→ FALL GESCHLOSSEN, Gebühr null
         │ eine Seite lehnt ab
         ▼
-[2] ERSTE INSTANZ: 5 Richter (KI 8B) ── Gebühr: mindestens 5 USDT oder 3% der Bestellung
+[2] ERSTE INSTANZ: 5 Richter (KI 8B) ── Gebühr: mindestens 5 USDC oder 3% der Bestellung
         │ Urteil der 5 Richter
         ▼
 [3] FLECHTEST DU das Urteil an? ── nein ──→ ENDGÜLTIGES Urteil, die Gelder gehen, wie entschieden
         │ ja (Berufung einlegen)
         ▼
-[4] BERUFUNG: 5 weitere Richter (KI ~27B) ── Gebühr: mindestens 15 USDT oder 5% der Bestellung
+[4] BERUFUNG: 5 weitere Richter (KI ~27B) ── Gebühr: mindestens 15 USDC oder 5% der Bestellung
         │
         ▼
 [5] BERUFUNGSURTEIL = ENDGÜLTIG. Keine weitere Möglichkeit. Ende.
@@ -168,21 +151,21 @@ PROBLEM bei der Bestellung
 
 ### STUFE 1 — ERSTE INSTANZ (5 Richter, KI-Modell 8B)
 
-- **Woher die Gebühr kommt:** direkt **aus dem Escrow**. Die Gebühr (**mindestens 5 USDT oder 3% des Bestellwerts**) wird von den Bestellgeldern abgezogen: der Escrow wird um diesen Betrag gemindert, und der Rest folgt dem Urteil. Es lohnt sich, nur dann ein Verfahren zu eröffnen, wenn man recht hat: die Gebühr ist ein Zusatzkostenpunkt.
+- **Woher die Gebühr kommt:** direkt **aus dem Escrow**. Die Gebühr (**mindestens 5 USDC oder 3% des Bestellwerts**) wird von den Bestellgeldern abgezogen: der Escrow wird um diesen Betrag gemindert, und der Rest folgt dem Urteil. Es lohnt sich, nur dann ein Verfahren zu eröffnen, wenn man recht hat: die Gebühr ist ein Zusatzkostenpunkt.
 - **Was passiert:** das System zieht **5 Richter** aus der Community (gewichtet nach objektiver Reputation). Jeder analysiert die Beweise: Angebot, Bedingungen, Versendungsvideo, Auspackvideo, Nachrichten zwischen den Parteien.
 - **Wie entschieden wird:** die 5 Modell-Urteile werden gesammelt; die Mehrheit siegt. Der Vertrag vollstreckt das Urteil: die Escrow-Gelder gehen an den Verkäufer oder zurück an den Käufer, je nach Entscheidung.
 - **Richter-Belohnung:** 100 GPTOK, aufgeteilt unter die 5 (20 jeder), gewichtet nach Reputation.
 
 ### STUFE 2 — BERUFUNG (5 weitere Richter, KI-Modell ~27B)
 
-- **Woher die Gebühr kommt:** direkt **aus dem Escrow**. Die Gebühr (**mindestens 15 USDT oder 5% des Bestellwerts**) wird von den Bestellgeldern abgezogen.
+- **Woher die Gebühr kommt:** direkt **aus dem Escrow**. Die Gebühr (**mindestens 15 USDC oder 5% des Bestellwerts**) wird von den Bestellgeldern abgezogen.
 - **Was sich im Vergleich zur ersten Instanz ändert:** der Fall geht an **5 andere Richter**, die ein **mächtigeres KI-Modell (~27B Parameter)** nutzen: sie verstehen mehr, analysieren die Beweise tiefer. Es ist wie der Wechsel von einem Amtsgericht zu einem Berufungsgericht.
 - **Richter-Belohnung:** höher als bei den Richtern der ersten Instanz (Vorschlag: 250 GPTOK, aufgeteilt unter die 5, 50 jeder) — denn ein 27B-Modell laufen zu lassen kostet mehr GPU.
 - **Das Berufungsurteil ist ENDGÜLTIG.** Es gibt keine dritte Stufe: dies schließt den Fall, und der Vertrag vollstreckt.
 
 ### GOLDENE REGELN (sich nicht verletzen)
 
-1. **Gebühren werden nicht separat bezahlt: sie werden immer vom Escrow abgezogen.** Systemgebühr: 2% (mindestens 3 USDT, maximal 15 USDT) nur einmal, bei der Annahme des Angebots. Danach nur bei Streitfällen: Mediation kostenlos, erste Instanz mindestens 5 USDT oder 3%, Berufung mindestens 15 USDT oder 5%.
+1. **Gebühren werden nicht separat bezahlt: sie werden immer vom Escrow abgezogen.** Systemgebühr: 2% (mindestens 3 USDC, maximal 15 USDC) nur einmal, bei der Annahme des Angebots. Danach nur bei Streitfällen: Mediation kostenlos, erste Instanz mindestens 5 USDC oder 3%, Berufung mindestens 15 USDC oder 5%.
 2. **Werden die Gebühren in GPTOK oder USDC bezahlt?** — dem Asset, mit dem der Angebotspreis festgelegt ist (der Verkäufer entscheidet bei der Angebotserstellung).
 3. **Videobeweise sind Pflicht.** Wer sie nicht hochlädt, verliert automatisch: die Richter entscheiden gegen denjenigen, der seine Version nicht beweist.
 4. **Die Berufung wird NUR eröffnet, wenn das erste Urteil angefochten wird.** Wenn dir das Urteil passt, zahle keine Berufung.
@@ -192,10 +175,10 @@ PROBLEM bei der Bestellung
 
 | Schritt | Gebühr (vom Escrow abgezogen) | Richter | KI-Modell | Gesamtbelohnung |
 |-----------|----------------------------|---------|------------|-------------------|
-| Annahme | 2% (min. 3 USDT, max. 15 USDT) | keiner | — | — |
+| Annahme | 2% (min. 3 USDC, max. 15 USDC) | keiner | — | — |
 | Mediation | 0 | keiner | 8B (nur Vorschlag) | — |
-| Erste Instanz | mindestens 5 USDT oder 3% | 5 | 8B | 100 GPTOK |
-| Berufung | mindestens 15 USDT oder 5% | 5 (andere) | ~27B | 250 GPTOK (Vorschlag) |
+| Erste Instanz | mindestens 5 USDC oder 3% | 5 | 8B | 100 GPTOK |
+| Berufung | mindestens 15 USDC oder 5% | 5 (andere) | ~27B | 250 GPTOK (Vorschlag) |
 
 ---
 
@@ -214,7 +197,7 @@ Wenn das Urteil feststellt, dass der Käufer zu Recht Beanstandung erhoben hat (
 
 - **Du empfiehlst einen neuen Nutzer** (Link mit deinem Empfehlungscode).
 - **Du verdienst 100 GPTOK, wenn der Eingeladene seine ERSTE Transaktion abschließt.**
-- **Dann verdienst du 3% auf die ersten 10 Transaktionen dieses Eingeladenen (max. 15 USD pro Bestellung).**
+- **Dann verdienst du 5% auf die nächsten 25 Transaktionen dieses Eingeladenen.**
 - Anti-Betrugs-Regeln: ein Empfehlunggeber pro eingeladenem Nutzer, keine Selbstempfehlung.
 
 ---
@@ -225,12 +208,10 @@ Wer eine Schwachstelle in den Verträgen **vor dem Mainnet-Launch** findet, wird
 
 | Schwere | Belohnung       |
 |----------|------------------|
-| Kritisch | 10.000 USD in GPTOK |
-| Hoch | 2.500 USD in GPTOK |
-| Mittel | 1.000 USD in GPTOK |
+| Kritisch | 100.000 GPTOK |
+| Hoch     | 25.000 GPTOK   |
+| Mittel   | 10.000 GPTOK    |
 | Niedrig  | 1.000 GPTOK     |
-
-Signalement / Meldungen: **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
 
 Die Belohnungen sind **erst nach dem Mainnet-Launch** zahlbar. Öffentliche Seite: BUG_BOUNTY.html (bereits online).
 
@@ -238,11 +219,11 @@ Die Belohnungen sind **erst nach dem Mainnet-Launch** zahlbar. Öffentliche Seit
 
 ## 9. DER GPTOK-TOKEN
 
-- **Maximale Versorgung: 100.000.000 GPTOK** (100 Millionen). Referenzpreis beim Launch: 0,10 USDT → Marktkapitalisierung 10 Millionen USDT.
-- **Bestimmung der Gebühren (Option C — gemischt):** 50% der Gebühren (in GPTOK, nach Konvertierung aus USDT) werden **VERBRANNT** (erhöht die Knappheit → der Token ist mehr wert); 50% gehen in die **PROJEKTSCHATZKASSE** (Entwicklung, Marketing, Liquidität).
+- **Maximale Versorgung: 100.000.000 GPTOK** (100 Millionen). Referenzpreis beim Launch: 0,10 USDC → Marktkapitalisierung 10 Millionen USDC.
+- **Bestimmung der Gebühren (Option C — gemischt):** 50% der Gebühren (in GPTOK, nach Konvertierung aus USDC) werden **VERBRANNT** (erhöht die Knappheit → der Token ist mehr wert); 50% gehen in die **PROJEKTSCHATZKASSE** (Entwicklung, Marketing, Liquidität).
 - **Gründer: 15% der Versorgung (15.000.000 GPTOK), mit VERPFLICHTENDEM VESTING, das im Vertrag steht**: das Gründer-Wallet kann **höchstens 5% der Versorgung pro Jahr** freischalten und verkaufen (5.000.000 GPTOK/Jahr, vom On-Chain-Vertrag freigeschaltet, nicht vom Gründer). Der Vertrag VERBIETET den Rest: technisch kann er nicht mehr verkaufen. Dies macht den Gründerbestand transparent und nicht verfolgbar: kein Massenverkauf, kein Pump, alles öffentlich und on-chain überprüfbar.
 - GPTOK ist der **Projekt-Token**: er dient für **Belohnungen** (Richter, Empfehlung, Bounty).
-- Referenzpreis beim Launch: 0,10 USDT pro GPTOK (orientierungswert; der echte Preis wird vom Markt entschieden).
+- Referenzpreis beim Launch: 0,10 USDC pro GPTOK (orientierungswert; der echte Preis wird vom Markt entschieden).
 - GPTOK ist nicht die Währung, mit der der Käufer dem Verkäufer zahlt: im Escrow zirkuliert das Asset, mit dem der Verkäufer den Angebotspreis festgelegt hat.
 - GPTOK gewinnt nur durch **Knappheit und Nachfrage** an Wert: je mehr das Projekt wächst, desto mehr GPTOK wird benötigt (Belohnungen, Bounty, künftige Nutzung) und desto weniger gibt es im Umlauf.
 
@@ -266,9 +247,9 @@ Die Belohnungen sind **erst nach dem Mainnet-Launch** zahlbar. Öffentliche Seit
 
 **Kann der Käufer die Ware erhalten und nicht zahlen?** Nein: das Geld liegt vor dem Versand bereits im Escrow.
 
-**Was kostet mich kaufen/verkaufen?** Eine einzige Systemgebühr: 2% (mindestens 3 USDT, maximal 15 USDT), vom Escrow abgezogen bei der Annahme des Angebots. Dann ist es erledigt, außer es werden Streitfälle eröffnet.
+**Was kostet mich kaufen/verkaufen?** Eine einzige Systemgebühr: 2% (mindestens 3 USDC, maximal 15 USDC), vom Escrow abgezogen bei der Annahme des Angebots. Dann ist es erledigt, außer es werden Streitfälle eröffnet.
 
-**Was kostet die Eröffnung eines Streitfalls?** Mindestens 5 USDT oder 3% (erste Instanz), vom Escrow abgezogen. Berufung: mindestens 15 USDT oder 5%, immer vom Escrow abgezogen.
+**Was kostet die Eröffnung eines Streitfalls?** Mindestens 5 USDC oder 3% (erste Instanz), vom Escrow abgezogen. Berufung: mindestens 15 USDC oder 5%, immer vom Escrow abgezogen.
 
 **Was passiert, wenn der Verkäufer die Rückware nicht haben will?** Er erklärt „ich verzichte auf die Ware", der Käufer erhält sofort das Geld zurück und behält die Ware.
 

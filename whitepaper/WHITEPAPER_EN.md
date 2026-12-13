@@ -29,7 +29,7 @@ Founding principles:
 ## 3. THE PURCHASE FLOW
 
 1. The **seller** publishes a proposal: what they sell, price, conditions, shipping time.
-2. The **buyer** accepts and pays: funds enter escrow. The **system fee is deducted: 2% of the order value, minimum 3 USDT, maximum 15 USDT** (+10% every 4 years: 2026–2029: 2% → 2030–2033: 2.2% → 2034–2037: 2.42%). This is the project's only fee on the order.
+2. The **buyer** accepts and pays: funds enter escrow. The **system fee is deducted: 2% of the order value, minimum 3 USDC, maximum 15 USDC** (+10% every 4 years: 2026–2029: 2% → 2030–2033: 2.2% → 2034–2037: 2.42%). This is the project's only fee on the order.
 3. The seller **ships** and uploads the tracking number in the terminal.
 4. The buyer **receives** the package.
 5. If no dispute is opened (buyer confirmation or deadline expiry), **remaining funds go automatically to the seller**.
@@ -69,8 +69,8 @@ Judges are community members who lend their own GPU. Registering as a judge is f
 | Parameter | Value |
 |-----------|-------|
 | Max supply | 100,000,000 GPTOK |
-| Reference launch price | 0.10 USDT (cap 10M USDT) |
-| System fee | 2% (min 3, max 15 USDT), +10% every 4 years |
+| Reference launch price | 0.10 USDC (cap 10M USDC) |
+| System fee | 2% (min 3, max 15 USDC), +10% every 4 years |
 | Fee destination | 50% BURNED (scarcity → value) + 50% TREASURY |
 | Founder | 15% of supply, on-chain vesting: max 5%/year unlockable |
 

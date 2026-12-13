@@ -1,11 +1,8 @@
 # GPTOK — OFFICIAL INSTRUCTIONS (ENGLISH — APPROVED)
 
-> Version: 2026-12-13 — OFFICIAL
+> Version: 2026-12-11 — contains ALL corrections agreed in chat.
 
 ---
-> 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
-> 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. WHAT IS GPTOK
 
@@ -23,7 +20,7 @@ In one sentence: **the seller publishes an offer, the buyer pays, the money stay
 
 1. **The SELLER prepares the offer**: what they sell, price, conditions, shipping time.
 2. **The BUYER sees the offer and accepts it**: pays. The money goes into the escrow (contract), locked.
-   At this moment the **system fee is deducted from the escrow: 2% of the order value, minimum 3 USDT, maximum 15 USDT** (+10% every 4 years: 2026–2029: 2% → 2030–2033: 2.2% → 2034–2037: 2.42%). **This is the ONLY project fee on the order**: after acceptance you pay nothing more, unless a dispute is opened.
+   At this moment the **system fee is deducted from the escrow: 2% of the order value, minimum 3 USDC, maximum 15 USDC** (+10% every 4 years: 2026–2029: 2% → 2030–2033: 2.2% → 2034–2037: 2.42%). **This is the ONLY project fee on the order**: after acceptance you pay nothing more, unless a dispute is opened.
 3. **The seller ships** and uploads the **tracking number** in the terminal (see section 2-ter).
 4. **The buyer receives** the package.
 5. **All good? Done.** If nobody opens a dispute (the buyer confirms delivery or the times set in the offer expire), **the remaining escrow funds go automatically to the seller**. The system fee (point 2) was already deducted at acceptance: here the contract holds nothing, it just releases.
@@ -34,20 +31,6 @@ Videos are **never uploaded for an order that goes well**: they cost storage spa
 - **Seller**: shipping video — product, sealing, shipping label.
 - **Buyer**: unboxing video — continuous, no cuts, from the sealed package to the full contents.
 - The judges watch THOSE videos: they are the main evidence. Whoever opens a step without uploading their own evidence loses automatically.
-
-### DELIVERY TYPES (the proof changes based on what you sell)
-
-Every sale declares its **delivery type**, and the proof judges will see changes accordingly:
-
-| Delivery type | Required proof | Warranty | How a dispute is decided |
-|---|---|---|---|
-| **Physical shipment** | Video of packaging+shipping (seller) + video of unboxing (buyer) | Goods conform to description | Videos are the main evidence |
-| **Digital code** (software licenses, keys, access) | Seller posts the code in the transaction notes; buyer tests it within the deadline | Code validity and operation | Code validity (documented test) decides |
-| **Hand to hand** | Live working test between the parties | Working condition only (no returns for "changed mind") | Judge verifies the test evidence |
-
-The delivery type and channel (email, WhatsApp, Telegram, hand, carrier) are recorded **on-chain** in the transaction: judges and buyer can read them at any time.
-
-**Golden rule: the warranty follows the delivery type.** A software code is not "returned broken": it is verified to work. A physical item ships protected: the video decides. Hand to hand is tested on the spot: the warranty covers working condition only.
 
 ---
 
@@ -154,13 +137,13 @@ PROBLEM with the purchase
 [1] FREE AI MEDIATION (section 4) ──→ both accept? ──→ CASE CLOSED, zero fees
         │ one party refuses
         ▼
-[2] FIRST INSTANCE: 5 judges (AI 8B) ── fee: minimum 5 USDT or 3% of the order
+[2] FIRST INSTANCE: 5 judges (AI 8B) ── fee: minimum 5 USDC or 3% of the order
         │ verdict of the 5 judges
         ▼
 [3] DO YOU CONTEST the verdict? ── no ──→ FINAL verdict, funds go where decided
         │ yes (open appeal)
         ▼
-[4] APPEAL: another 5 judges (AI ~27B) ── fee: minimum 15 USDT or 5% of the order
+[4] APPEAL: another 5 judges (AI ~27B) ── fee: minimum 15 USDC or 5% of the order
         │
         ▼
 [5] APPEAL VERDICT = FINAL. No further possibility. Done.
@@ -168,21 +151,21 @@ PROBLEM with the purchase
 
 ### STEP 1 — FIRST INSTANCE (5 judges, AI model 8B)
 
-- **Where the fee comes from:** directly **from the escrow**. The fee (**minimum 5 USDT or 3% of the order value**) is deducted from the order funds: the escrow is reduced by this amount and the rest follows the verdict. It pays to open disputes only when you are right: the fee is an extra cost.
+- **Where the fee comes from:** directly **from the escrow**. The fee (**minimum 5 USDC or 3% of the order value**) is deducted from the order funds: the escrow is reduced by this amount and the rest follows the verdict. It pays to open disputes only when you are right: the fee is an extra cost.
 - **What happens:** the system draws **5 judges** from the community (weighted by objective reputation). Each one analyses the evidence: offer, conditions, shipping video, unboxing video, messages between the parties.
 - **How the decision is made:** the 5 model verdicts are collected; the majority prevails. The contract executes the verdict: the escrow funds go to the seller or back to the buyer according to the decision.
 - **Judge reward:** 100 GPTOK split among the 5 (20 each), weighted by reputation.
 
 ### STEP 2 — APPEAL (another 5 judges, AI model ~27B)
 
-- **Where the fee comes from:** directly **from the escrow**. The fee (**minimum 15 USDT or 5% of the order value**) is deducted from the order funds.
+- **Where the fee comes from:** directly **from the escrow**. The fee (**minimum 15 USDC or 5% of the order value**) is deducted from the order funds.
 - **What changes compared to first instance:** the case goes to **5 different judges**, using a **more powerful AI model (~27B parameters)**: they understand more, analyse the evidence in greater depth. It is like going from a magistrate court to a court of appeal.
 - **Judge reward:** higher than first-instance judges (proposal: 250 GPTOK split among the 5, 50 each) — because running a 27B model costs more GPU.
 - **The appeal verdict is FINAL.** There is no third step: this closes the case and the contract executes.
 
 ### GOLDEN RULES (to not get hurt)
 
-1. **Fees are not paid separately: they are always deducted from the escrow.** System fee: 2% (minimum 3 USDT, maximum 15 USDT) once only, at offer acceptance. Then only if disputes are opened: mediation free, first instance minimum 5 USDT or 3%, appeal minimum 15 USDT or 5%.
+1. **Fees are not paid separately: they are always deducted from the escrow.** System fee: 2% (minimum 3 USDC, maximum 15 USDC) once only, at offer acceptance. Then only if disputes are opened: mediation free, first instance minimum 5 USDC or 3%, appeal minimum 15 USDC or 5%.
 2. **Are fees paid in GPTOK or USDC?** — the asset with which the offer price is set (the seller decides when creating the offer).
 3. **Video evidence is mandatory.** Whoever does not upload it loses automatically: the judges decide against whoever does not prove their version.
 4. **The appeal is opened ONLY if you contest the first verdict.** If the verdict suits you, do not pay for the appeal.
@@ -192,10 +175,10 @@ PROBLEM with the purchase
 
 | Step | Fee (deducted from escrow) | Judges | AI model | Total reward |
 |-----------|----------------------------|---------|------------|-------------------|
-| Acceptance | 2% (min 3 USDT, max 15 USDT) | none | — | — |
+| Acceptance | 2% (min 3 USDC, max 15 USDC) | none | — | — |
 | Mediation | 0 | none | 8B (proposal only) | — |
-| First instance | minimum 5 USDT or 3% | 5 | 8B | 100 GPTOK |
-| Appeal | minimum 15 USDT or 5% | 5 (different) | ~27B | 250 GPTOK (proposal) |
+| First instance | minimum 5 USDC or 3% | 5 | 8B | 100 GPTOK |
+| Appeal | minimum 15 USDC or 5% | 5 (different) | ~27B | 250 GPTOK (proposal) |
 
 ---
 
@@ -230,19 +213,17 @@ Whoever finds a vulnerability in the contracts **before the mainnet launch** is 
 | Medium   | 10,000 GPTOK    |
 | Low      | 1,000 GPTOK     |
 
-Segnalazioni / Reports: **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
-
 Rewards are payable **only after the mainnet launch**. Public page: BUG_BOUNTY.html (already online).
 
 ---
 
 ## 9. THE GPTOK TOKEN
 
-- **Maximum supply: 100,000,000 GPTOK** (100 million). Reference launch price: 0.10 USDT → market cap 10 million USDT.
-- **Fee destination (option C — mixed):** 50% of the fees (in GPTOK, after conversion from USDT) is **BURNT** (increases scarcity → the token is worth more); 50% goes to the **project TREASURY** (development, marketing, liquidity).
+- **Maximum supply: 100,000,000 GPTOK** (100 million). Reference launch price: 0.10 USDC → market cap 10 million USDC.
+- **Fee destination (option C — mixed):** 50% of the fees (in GPTOK, after conversion from USDC) is **BURNT** (increases scarcity → the token is worth more); 50% goes to the **project TREASURY** (development, marketing, liquidity).
 - **Founder: 15% of the supply (15,000,000 GPTOK), with MANDATORY VESTING written in the contract**: the founder's wallet can unlock and sell **at most 5% of the supply per year** (5,000,000 GPTOK/year, unlocked by the on-chain contract, not by the founder). The contract FORBIDS the rest: technically they cannot sell more. This makes the founder's holding transparent and non-prosecutable: no mass selling, no pump, everything public and verifiable on-chain.
 - GPTOK is the **project token**: it is used for **rewards** (judges, referral, bounty).
-- Reference launch price: 0.10 USDT per GPTOK (indicative value; the real price is decided by the market).
+- Reference launch price: 0.10 USDC per GPTOK (indicative value; the real price is decided by the market).
 - GPTOK is not the currency the buyer pays the seller with: the escrow circulates the asset with which the seller set the offer price.
 - GPTOK gains value only through **scarcity and demand**: the more the project grows, the more GPTOK is required (rewards, bounty, future utility) and the fewer are in circulation.
 
@@ -266,9 +247,9 @@ Rewards are payable **only after the mainnet launch**. Public page: BUG_BOUNTY.h
 
 **Can the buyer receive the goods and not pay?** No: the money is already in the escrow before shipping.
 
-**How much does it cost me to buy/sell?** A single system fee: 2% (minimum 3 USDT, maximum 15 USDT), deducted from the escrow when you accept the offer. Then that's it, unless disputes are opened.
+**How much does it cost me to buy/sell?** A single system fee: 2% (minimum 3 USDC, maximum 15 USDC), deducted from the escrow when you accept the offer. Then that's it, unless disputes are opened.
 
-**How much does it cost to open a dispute?** Minimum 5 USDT or 3% (first instance), deducted from the escrow. Appeal: minimum 15 USDT or 5%, always deducted from the escrow.
+**How much does it cost to open a dispute?** Minimum 5 USDC or 3% (first instance), deducted from the escrow. Appeal: minimum 15 USDC or 5%, always deducted from the escrow.
 
 **What happens if the seller does not want the returned goods?** They declare "I waive the goods", the buyer immediately recovers the money and keeps the goods.
 

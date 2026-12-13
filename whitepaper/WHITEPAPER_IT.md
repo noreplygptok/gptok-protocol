@@ -25,13 +25,13 @@ Il venditore ha il potere di impostare il **tempo di garanzia** che ritiene oppo
 Non paghi commissioni nascoste. Le uniche spese sono:
 
 **Fee di sistema (sull'ordine):**
-- **2% del valore dell'ordine, con un minimo di 3 USDT e un massimo di 15 USDT.**
-- Esempio: su un ordine da 100 USDT il 2% sarebbe 2 USDT, ma poiché il minimo è 3 USDT, pagherai **3 USDT**. Su un ordine da 1.000 USDT il 2% sarebbe 20 USDT, ma poiché il massimo è 15 USDT, pagherai **15 USDT**.
+- **2% del valore dell'ordine, con un minimo di 3 USDC e un massimo di 15 USDC.**
+- Esempio: su un ordine da 100 USDC il 2% sarebbe 2 USDC, ma poiché il minimo è 3 USDC, pagherai **3 USDC**. Su un ordine da 1.000 USDC il 2% sarebbe 20 USDC, ma poiché il massimo è 15 USDC, pagherai **15 USDC**.
 - Dove finiscono: **PRIMI 1000 CONTRATTI 100% IN TESORERIA**, poi **50% BRUCIATO** (token distrutto on-chain, meno GPTOK in circolazione = più valore) + **50% TESORERIA** (sviluppo, marketing, liquidità, ricompense).
 
 **Fee di disputa (solo se apri una contestazione):**
-- **Primo grado:** 3% del valore dell'ordine, con un minimo di 5 USDT.
-- **Appello:** 3% del valore dell'ordine, con un minimo di 15 USDT.
+- **Primo grado:** 3% del valore dell'ordine, con un minimo di 5 USDC.
+- **Appello:** 3% del valore dell'ordine, con un minimo di 15 USDC.
 - Anche queste fee vengono detratte **dal contratto dentro il wallet escrow** e seguono la stessa destinazione: **PRIME 1000 DISPUTE 100% IN TESORERIA**, poi 50% bruciato, 50% tesoreria.
 
 ### 2.3 Giustizia Incontestabile (Il Sistema a 3 Livelli)
@@ -95,8 +95,8 @@ Chi blocca i propri GPTOK nella **StakingPool** guadagna ricompense proporzional
 - **Sicurezza**: il contratto NON ha alcuna funzione per toccare gli stake degli utenti. Il multisig può solo regolare il rewardRate e finanziare la reward pool. Le ricompense mature restano dovute per sempre.
 - **Da dove vengono le ricompense:** dalla reward pool finanziata dalla Tesoreria con i GPTOK delle fee del marketplace (vedi Sezione 10).
 
-## 10. COME SI MUOVONO I SOLDI: USDT, GPTOK, TESORERIA E BUDGET RICOMPENSE
-Questa sezione risponde alla domanda: "come si trasformano gli USDT in GPTOK e cosa succede se finiscono le ricompense?"
+## 10. COME SI MUOVONO I SOLDI: USDC, GPTOK, TESORERIA E BUDGET RICOMPENSE
+Questa sezione risponde alla domanda: "come si trasformano gli USDC in GPTOK e cosa succede se finiscono le ricompense?"
 
 **Le tre parole, spiegate semplice:**
 - **On-chain** = tutto quello che sta sulla blockchain Polygon: il "luogo" dove vivono contratti, token e transazioni. È pubblico, verificabile su PolygonScan, e nessuno può cancellarlo.
@@ -104,9 +104,9 @@ Questa sezione risponde alla domanda: "come si trasformano gli USDT in GPTOK e c
 - **Budget Ricompense** = un contatore scritto dentro il contratto (una variabile tipo rewardBudget = 1.000.000 USD). Dice al contratto quanto può ancora distribuire come ricompense **misurato in USD**; il pagamento avviene in GPTOK convertite al cambio corrente. Non è una tasca: è un numero che il contratto controlla da solo.
 
 **Il flusso reale di ogni ordine:**
-1. L'acquirente paga 100 USDT → i soldi entrano nel contratto dentro il wallet escrow.
+1. L'acquirente paga 100 USDC → i soldi entrano nel contratto dentro il wallet escrow.
 2. La fee di sistema (2%, min 3, max 15) viene detratta dall'escrow: prime 1000 transazioni 100% in tesoreria, poi 50% bruciato + 50% tesoreria.
-3. Il venditore riceve i restanti USDT direttamente sul suo wallet. **Gli USDT non diventano mai GPTOK per gli utenti normali.**
+3. Il venditore riceve i restanti USDC direttamente sul suo wallet. **Gli USDC non diventano mai GPTOK per gli utenti normali.**
 
 **Da dove vengono i GPTOK delle ricompense (giudici, referral, bug bounty, staking)?**
 Sempre e solo dal **Budget Ricompense**, finanziato dalla Tesoreria. La Tesoreria si riempie con le fee del marketplace. Il circolo è vizioso (in bene): più utenti → più fee → più tesoreria → più giudici pagati → più dispute risolte → più fiducia → più utenti.
@@ -124,10 +124,10 @@ Perché il valore del token può cambiare nel tempo. Se una ricompensa fosse "50
 | Parametro | Valore |
 |-----------|--------|
 | Supply massima | 100.000.000 GPTOK |
-| Prezzo di riferimento al lancio | 0,10 USDT (cap. 10M USDT) |
-| Fee di sistema | 2% (min 3, max 15 USDT) |
-| Fee primo grado | 3% (min 5 USDT) |
-| Fee appello | 3% (min 15 USDT) |
+| Prezzo di riferimento al lancio | 0,10 USDC (cap. 10M USDC) |
+| Fee di sistema | 2% (min 3, max 15 USDC) |
+| Fee primo grado | 3% (min 5 USDC) |
+| Fee appello | 3% (min 15 USDC) |
 | Destinazione fee | Prime 1000 transazioni/dispute 100% tesoreria, poi 50% bruciato + 50% tesoreria |
 | Budget Ricompense iniziale | 1.000.000 USD (equivalenti a 10.000.000 GPTOK al cambio di lancio 0,10), regolabile dal multisig |
 

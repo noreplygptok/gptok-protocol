@@ -1,11 +1,8 @@
 # GPTOK — INSTRUCTIONS OFFICIELLES (FRANÇAIS — APPROUVÉ)
 
-> Version: 2026-12-13 — OFFICIAL
+> Version : 2026-12-11 — contient TOUTES les corrections convenues dans le chat.
 
 ---
-> 🌐 Sito ufficiale: https://noreplygptok.github.io/gptok-protocol/
-> 📦 Codice sorgente: https://github.com/noreplygptok/gptok-protocol
-> ✉️ Contatti: gptok-mail@proton.me | Telegram: https://t.me/GPTOK_official
 
 ## 1. CE QU'EST GPTOK
 
@@ -23,7 +20,7 @@ En une phrase : **le vendeur publie une offre, l'acheteur paie, l'argent reste b
 
 1. **Le VENDEUR prépare l'offre** : ce qu'il vend, le prix, les conditions, le délai d'expédition.
 2. **L'ACHETEUR voit l'offre et l'accepte** : il paie. L'argent va dans le séquestre (contrat), bloqué.
-   À ce moment, **la commission système est déduite du séquestre : 2% de la valeur de la commande, minimum 3 USDT, maximum 15 USDT** (+10% tous les 4 ans : 2026–2029 : 2% → 2030–2033 : 2,2% → 2034–2037 : 2,42%). **C'est la SEULE commission du projet sur la commande** : après l'acceptation, vous ne payez plus rien, sauf en cas de litige.
+   À ce moment, **la commission système est déduite du séquestre : 2% de la valeur de la commande, minimum 3 USDC, maximum 15 USDC** (+10% tous les 4 ans : 2026–2029 : 2% → 2030–2033 : 2,2% → 2034–2037 : 2,42%). **C'est la SEULE commission du projet sur la commande** : après l'acceptation, vous ne payez plus rien, sauf en cas de litige.
 3. **Le vendeur expédie** et téléverse le **numéro de suivi** dans le terminal (voir section 2-ter).
 4. **L'acheteur reçoit** le colis.
 5. **Tout va bien ? Fin.** Si personne n'ouvre de litige (l'acheteur confirme la livraison ou les délais de l'offre expirent), **les fonds restants du séquestre vont automatiquement au vendeur**. La commission système (point 2) a déjà été déduite à l'acceptation : ici le contrat ne retient rien, il libère simplement.
@@ -34,20 +31,6 @@ Les vidéos **ne sont jamais téléversées pour une commande qui se passe bien*
 - **Vendeur** : vidéo de l'expédition — produit, scellage, étiquette d'expédition.
 - **Acheteur** : vidéo de l'ouverture du colis — vidéo continue, sans coupures, du colis scellé au contenu complet.
 - Les juges regardent CES vidéos : ce sont les preuves principales. Qui ouvre une étape sans téléverser sa preuve perd automatiquement.
-
-### TYPES DE LIVRAISON (la preuve change selon ce que vous vendez)
-
-Chaque vente declare son **type de livraison**, et la preuve que les juges verront change en consequence:
-
-| Type de livraison | Preuve requise | Garantie | Comment un litige est decide |
-|---|---|---|---|
-| **Envoi physique** | Video de l'emballage+envoi (vendeur) + video de l'ouverture (acheteur) | Marche conforme a la description | Les videos sont la preuve principale |
-| **Code digital** (licences logicielles, cles, acces) | Le vendeur publie le code dans les notes de la transaction; l'acheteur le teste avant l'echeance | Validite et fonctionnement du code | La validite du code (test documente) decide |
-| **Remise en main propre** | Test de fonctionnement en direct entre les parties | Fonctionnement uniquement (pas de retour pour "changement d'avis") | Le juge verifie la preuve du test |
-
-Le type de livraison et le canal (email, WhatsApp, Telegram, main propre, transporteur) sont enregistres **on-chain** dans la transaction: les juges et l'acheteur peuvent les lire a tout moment.
-
-**Regle d'or: la garantie suit le type de livraison.** Un code logiciel ne se "retourne pas casse": on verifie qu'il fonctionne. Un objet physique voyage protege: la video decide. La remise en main propre se teste sur place: la garantie ne couvre que le fonctionnement.
 
 ---
 
@@ -154,13 +137,13 @@ PROBLÈME sur l'achat
 [1] MÉDIATION IA GRATUITE (section 4) ──→ les deux acceptent ? ──→ DOSSIER CLOS, commission zéro
         │ une partie refuse
         ▼
-[2] PREMIER DEGRÉ : 5 juges (IA 8B) ── commission : minimum 5 USDT ou 3% de la commande
+[2] PREMIER DEGRÉ : 5 juges (IA 8B) ── commission : minimum 5 USDC ou 3% de la commande
         │ verdict des 5 juges
         ▼
 [3] CONTESTEZ-VOUS le verdict ? ── non ──→ verdict DÉFINITIF, les fonds vont où il a été décidé
         │ oui (ouvrir l'appel)
         ▼
-[4] APPEL : 5 autres juges (IA ~27B) ── commission : minimum 15 USDT ou 5% de la commande
+[4] APPEL : 5 autres juges (IA ~27B) ── commission : minimum 15 USDC ou 5% de la commande
         │
         ▼
 [5] VERDICT D'APPEL = DÉFINITIF. Aucune autre possibilité. Fin.
@@ -168,21 +151,21 @@ PROBLÈME sur l'achat
 
 ### DEGRÉ 1 — PREMIER DEGRÉ (5 juges, modèle IA 8B)
 
-- **D'où sort la commission :** directement **du séquestre**. La commission (**minimum 5 USDT ou 3% de la valeur de la commande**) est déduite des fonds de la commande : le séquestre est réduit de ce montant et le reste suit le verdict. Il vaut mieux ouvrir un contentieux seulement quand on a raison : la commission est un coût supplémentaire.
+- **D'où sort la commission :** directement **du séquestre**. La commission (**minimum 5 USDC ou 3% de la valeur de la commande**) est déduite des fonds de la commande : le séquestre est réduit de ce montant et le reste suit le verdict. Il vaut mieux ouvrir un contentieux seulement quand on a raison : la commission est un coût supplémentaire.
 - **Ce qui se passe :** le système tire **5 juges** de la communauté (pondérés par réputation objective). Chacun analyse les preuves : offre, conditions, vidéo d'expédition, vidéo d'ouverture du colis, messages entre les parties.
 - **Comment la décision est prise :** les 5 verdicts du modèle sont recueillis ; la majorité l'emporte. Le contrat exécute le verdict : les fonds du séquestre vont au vendeur ou reviennent à l'acheteur selon la décision.
 - **Récompense des juges :** 100 GPTOK répartis entre les 5 (20 chacun), pondérés par réputation.
 
 ### DEGRÉ 2 — APPEL (5 autres juges, modèle IA ~27B)
 
-- **D'où sort la commission :** directement **du séquestre**. La commission (**minimum 15 USDT ou 5% de la valeur de la commande**) est déduite des fonds de la commande.
+- **D'où sort la commission :** directement **du séquestre**. La commission (**minimum 15 USDC ou 5% de la valeur de la commande**) est déduite des fonds de la commande.
 - **Ce qui change par rapport au premier degré :** le dossier va à **5 juges différents**, qui utilisent un **modèle IA plus puissant (~27B de paramètres)** : ils comprennent davantage, analysent les preuves en profondeur. C'est comme passer d'un tribunal de proximité à une cour d'appel.
 - **Récompense des juges :** plus élevée que celle des juges de premier degré (proposition : 250 GPTOK répartis entre les 5, 50 chacun) — car faire tourner un modèle 27B coûte plus de GPU.
 - **Le verdict d'appel est DÉFINITIF.** Il n'existe pas de troisième degré : cela clôt le dossier et le contrat exécute.
 
 ### RÈGLES D'OR (pour ne pas se faire mal)
 
-1. **Les commissions ne se paient pas à part : elles sont toujours déduites du séquestre.** Commission système : 2% (minimum 3 USDT, maximum 15 USDT) une seule fois, à l'acceptation de l'offre. Ensuite seulement en cas de litiges : médiation gratuite, premier degré minimum 5 USDT ou 3%, appel minimum 15 USDT ou 5%.
+1. **Les commissions ne se paient pas à part : elles sont toujours déduites du séquestre.** Commission système : 2% (minimum 3 USDC, maximum 15 USDC) une seule fois, à l'acceptation de l'offre. Ensuite seulement en cas de litiges : médiation gratuite, premier degré minimum 5 USDC ou 3%, appel minimum 15 USDC ou 5%.
 2. **Les commissions se paient-elles en GPTOK ou USDC ?** — l'actif avec lequel le prix de l'offre est fixé (le vendeur décide en créant l'offre).
 3. **Les preuves vidéo sont obligatoires.** Qui ne les téléverse pas perd automatiquement : les juges décident contre celui qui ne prouve pas sa version.
 4. **L'appel ne s'ouvre QUE si l'on conteste le premier verdict.** Si le verdict vous convient, ne payez pas l'appel.
@@ -192,10 +175,10 @@ PROBLÈME sur l'achat
 
 | Étape | Commission (déduite du séquestre) | Juges | Modèle IA | Récompense totale |
 |-----------|----------------------------|---------|------------|-------------------|
-| Acceptation | 2% (min 3 USDT, max 15 USDT) | aucun | — | — |
+| Acceptation | 2% (min 3 USDC, max 15 USDC) | aucun | — | — |
 | Médiation | 0 | aucun | 8B (proposition seule) | — |
-| Premier degré | minimum 5 USDT ou 3% | 5 | 8B | 100 GPTOK |
-| Appel | minimum 15 USDT ou 5% | 5 (différents) | ~27B | 250 GPTOK (proposition) |
+| Premier degré | minimum 5 USDC ou 3% | 5 | 8B | 100 GPTOK |
+| Appel | minimum 15 USDC ou 5% | 5 (différents) | ~27B | 250 GPTOK (proposition) |
 
 ---
 
@@ -214,7 +197,7 @@ Si le verdict établit que l'acheteur avait raison de contester (marchandise dé
 
 - **Vous parrainez un nouvel utilisateur** (lien avec votre code de parrainage).
 - **Vous gagnez 100 GPTOK quand l'invité complète sa PREMIÈRE transaction.**
-- **Ensuite vous gagnez 3% sur les 10 premières transactions de cet invité (max. 15 USD par commande).**
+- **Ensuite vous gagnez 5% sur les 25 transactions suivantes de cet invité.**
 - Règles anti-fraude : un seul parrain par invité, pas d'auto-parrainage.
 
 ---
@@ -225,24 +208,22 @@ Toute personne trouvant une vulnérabilité dans les contrats **avant le lanceme
 
 | Sévérité | Récompense       |
 |----------|------------------|
-| Critique | 10.000 USD en GPTOK |
-| Élevée | 2.500 USD en GPTOK |
-| Moyenne | 1.000 USD en GPTOK |
-| Faible | 100 USD en GPTOK |
+| Critique | 100.000 GPTOK |
+| Élevée   | 25.000 GPTOK   |
+| Moyenne  | 10.000 GPTOK    |
+| Faible   | 1.000 GPTOK     |
 
 Les récompenses ne sont payables **qu'après le lancement mainnet**. Page publique : BUG_BOUNTY.html (déjà en ligne).
-
-Signalement : **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
 
 ---
 
 ## 9. LE TOKEN GPTOK
 
-- **Approvisionnement maximum : 100.000.000 GPTOK** (100 millions). Prix de référence au lancement : 0,10 USDT → capitalisation 10 millions d'USDT.
-- **Destination des commissions (option C — mixte) :** 50% des commissions (en GPTOK, après conversion depuis USDT) sont **BRÛLÉS** (augmente la rareté → le token vaut plus) ; 50% va à la **TRÉSORERIE du projet** (développement, marketing, liquidité).
+- **Approvisionnement maximum : 100.000.000 GPTOK** (100 millions). Prix de référence au lancement : 0,10 USDC → capitalisation 10 millions d'USDC.
+- **Destination des commissions (option C — mixte) :** 50% des commissions (en GPTOK, après conversion depuis USDC) sont **BRÛLÉS** (augmente la rareté → le token vaut plus) ; 50% va à la **TRÉSORERIE du projet** (développement, marketing, liquidité).
 - **Fondateur : 15% de l'approvisionnement (15.000.000 GPTOK), avec VESTING obligatoire écrit dans le contrat** : le wallet du fondateur peut débloquer et vendre **au maximum 5% de l'approvisionnement par an** (5.000.000 GPTOK/an, débloqués par le contrat on-chain, non par le fondateur). Le contrat INTERDIT le reste : techniquement, il ne peut pas vendre plus. Cela rend la détention du fondateur transparente et non poursivable : pas de vente massive, pas de pump, tout est public et vérifiable on-chain.
 - GPTOK est le **token du projet** : il sert aux **récompenses** (juges, parrainage, bounty).
-- Prix de référence au lancement : 0,10 USDT par GPTOK (valeur indicative ; le vrai prix est décidé par le marché).
+- Prix de référence au lancement : 0,10 USDC par GPTOK (valeur indicative ; le vrai prix est décidé par le marché).
 - GPTOK n'est pas la monnaie avec laquelle l'acheteur paie le vendeur : le séquestre fait circuler l'actif avec lequel le vendeur a fixé le prix de l'offre.
 - GPTOK ne prend de la valeur que par la **rareté et la demande** : plus le projet grandit, plus GPTOK est demandé (récompenses, bounty, utilité future) et moins il y en a en circulation.
 
@@ -266,9 +247,9 @@ Signalement : **gptok-mail@proton.me** | Telegram: https://t.me/GPTOK_official
 
 **L'acheteur peut-il recevoir la marchandise et ne pas payer ?** Non : l'argent est déjà dans le séquestre avant l'expédition.
 
-**Combien cela me coûte-t-il d'acheter/vendre ?** Une seule commission système : 2% (minimum 3 USDT, maximum 15 USDT), déduite du séquestre à l'acceptation de l'offre. Ensuite c'est fini, sauf en cas de litiges.
+**Combien cela me coûte-t-il d'acheter/vendre ?** Une seule commission système : 2% (minimum 3 USDC, maximum 15 USDC), déduite du séquestre à l'acceptation de l'offre. Ensuite c'est fini, sauf en cas de litiges.
 
-**Combien coûte l'ouverture d'un litige ?** Minimum 5 USDT ou 3% (premier degré), déduits du séquestre. Appel : minimum 15 USDT ou 5%, toujours déduits du séquestre.
+**Combien coûte l'ouverture d'un litige ?** Minimum 5 USDC ou 3% (premier degré), déduits du séquestre. Appel : minimum 15 USDC ou 5%, toujours déduits du séquestre.
 
 **Que se passe-t-il si le vendeur ne veut pas la marchandise retournée ?** Il déclare « je renonce à la marchandise », l'acheteur récupère immédiatement l'argent et garde la marchandise.
 
