@@ -144,3 +144,20 @@ Perché il valore del token può cambiare nel tempo. Se una ricompensa fosse "50
 
 
 *Le regole descritte in questo whitepaper sono quelle applicate dai contratti on-chain. In caso di discrepanza tra questo documento e il codice deployato, fa fede il codice.*
+
+## 14. CONTRATTI LIVE SU POLYGON MAINNET (chainId 137)
+
+Verificabili su https://polygonscan.com/address/<indirizzo>
+
+| Contratto | Indirizzo |
+|---|---|
+| GPTOK Token | 0xec91f30468c86ceeae324876162c08ce32f76dc1 |
+| EscrowProtocol | 0x7Cb1d990Be1Fe1e61A177c477694EaC480f9e1EA |
+| PriceOracle | 0x56e36AA4B3D1E04A84968f2F69493ed004Ee8302 |
+| MinerRegistry | 0x707a4007db78eDCFd4df9BE85376fD5D65282EB7 |
+| ReferralRegistry | 0xCd44Ca777f09eb840ef339A1Ae361db9dCfe180E |
+| StakingPool | 0x8D33a2014e3223C2C7809a0F15EE206DC530fCbd |
+| WarrantyPolicy | 0x674A8FeBd28F5d080AbF53a4873ba6a1965d5EcE |
+
+Valuta escrow: USDC nativo Circle (0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359).
+Frontend: https://noreplygptok.github.io/gptok-protocol/frontend/

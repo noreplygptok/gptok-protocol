@@ -125,3 +125,20 @@ Payable only after mainnet launch.
 
 
 *The rules described in this whitepaper are the ones enforced by the on-chain contracts. In case of discrepancy between this document and the deployed code, the code prevails.*
+
+## 12. LIVE CONTRACTS ON POLYGON MAINNET (chainId 137)
+
+Verifiable at https://polygonscan.com/address/<address>
+
+| Contract | Address |
+|---|---|
+| GPTOK Token | 0xec91f30468c86ceeae324876162c08ce32f76dc1 |
+| EscrowProtocol | 0x7Cb1d990Be1Fe1e61A177c477694EaC480f9e1EA |
+| PriceOracle | 0x56e36AA4B3D1E04A84968f2F69493ed004Ee8302 |
+| MinerRegistry | 0x707a4007db78eDCFd4df9BE85376fD5D65282EB7 |
+| ReferralRegistry | 0xCd44Ca777f09eb840ef339A1Ae361db9dCfe180E |
+| StakingPool | 0x8D33a2014e3223C2C7809a0F15EE206DC530fCbd |
+| WarrantyPolicy | 0x674A8FeBd28F5d080AbF53a4873ba6a1965d5EcE |
+
+Escrow currency: native Circle USDC (0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359).
+Frontend: https://noreplygptok.github.io/gptok-protocol/frontend/
